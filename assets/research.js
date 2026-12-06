@@ -88,7 +88,22 @@
     const event = validateEvent(raw);
     return event.schema_version === 2 ? '05-knowledge/learning/'+BRANCHES[event.course_id[0]].name+'/'+event.course_id : '00-inbox/learning-events';
   }
-  function notePath(raw) { return noteFolder(raw)+'/'+validateEvent(raw).event_id+'.md'; }
+  function noteTitle(question) {
+    const replacements = {'/':'／', '\\':'＼', ':':'：', '*':'＊', '?':'？', '"':'＂', '<':'＜', '>':'＞', '|':'｜', '#':'＃', '[':'［', ']':'］', '^':'＾'};
+    const clean = question.normalize('NFC').replace(/[\\/:*?"<>|#\[\]^]/g, char => replacements[char]).replace(/[\r\n\t]+/g, ' ').replace(/ +/g, ' ').trim();
+    let title = '';
+    for (const char of clean) {
+      if (new TextEncoder().encode(title+char).length > 180) break;
+      title += char;
+    }
+    title = title.replace(/[. ]+$/g, '') || '研究問題';
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(title)) title = '＿'+title;
+    return title;
+  }
+  function notePath(raw) {
+    const event = validateEvent(raw);
+    return noteFolder(event)+'/'+event.event_id+'/'+noteTitle(event.research_question)+'.md';
+  }
   async function eventDigest(raw) {
     const event = validateEvent(raw);
     const canonical = JSON.stringify(event, Object.keys(event).sort());
@@ -98,7 +113,7 @@
   const markdown = value => value.replace(/([\\`*_{}\[\]<>#|])/g, '\\$1');
   async function obsidianNote(raw) {
     const event = validateEvent(raw);
-    const properties = {type: 'learning-search-event', ...event, source_event_sha256: await eventDigest(event), source_repository: 'https://github.com/evavesun/ipas-ai-learning', status: 'captured', tags: ['learning','research']};
+    const properties = {type: 'learning-search-event', title: event.research_question, ...event, source_event_sha256: await eventDigest(event), source_repository: 'https://github.com/evavesun/ipas-ai-learning', status: 'captured', tags: ['learning','research']};
     const courseLink = event.schema_version === 2 ? noteFolder(event)+'/_index' : null;
     if (courseLink) properties.course_note = '[['+courseLink+']]';
     if (event.schema_version === 2) properties.curriculum_note = '[[05-knowledge/learning/課綱版本/'+event.curriculum_version+']]';
@@ -155,7 +170,7 @@
     storage.setItem(KEY, serialized);
     return clean;
   }
-  return {KEY, VAULT_KEY, BRANCHES, validateEvent, validateBundle, read, prepare, commit, curriculumFields, noteFolder, notePath, eventDigest, obsidianNote, obsidianUri};
+  return {KEY, VAULT_KEY, BRANCHES, validateEvent, validateBundle, read, prepare, commit, curriculumFields, noteFolder, noteTitle, notePath, eventDigest, obsidianNote, obsidianUri};
 });
 
 if (typeof window !== 'undefined') {

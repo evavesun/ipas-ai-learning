@@ -84,9 +84,21 @@ test('storage failure rolls back partially applied backup values', () => {
 });
 test('course prefixes route to exactly one stable learning branch', () => {
   for (const [id, branch] of [['C01','共同核心'],['I01','iPAS專屬'],['A01','AWS專屬'],['M01','Microsoft專屬']]) {
-    assert.equal(research.notePath(mappedEvent(id)), '05-knowledge/learning/'+branch+'/'+id+'/lr-test-event-001.md');
+    assert.equal(research.notePath(mappedEvent(id)), '05-knowledge/learning/'+branch+'/'+id+'/lr-test-event-001/如何評估分類模型？.md');
   }
-  assert.equal(research.notePath(event()), '00-inbox/learning-events/lr-test-event-001.md');
+  assert.equal(research.notePath(event()), '00-inbox/learning-events/lr-test-event-001/如何評估分類模型？.md');
+});
+test('question titles stay readable and distinct events can share the same title', async () => {
+  const first = mappedEvent(), second = {...first, event_id:'lr-another-event-002'};
+  assert.notEqual(research.notePath(first), research.notePath(second));
+  assert.equal(path.posix.basename(research.notePath(first)), first.research_question+'.md');
+  assert.equal(research.noteTitle('../RAG: A/B? #1 [test]'), '..／RAG： A／B？ ＃1 ［test］');
+  assert.equal(research.noteTitle('CON'), '＿CON');
+  const long = '學'.repeat(100);
+  assert.ok(Buffer.byteLength(research.noteTitle(long)) <= 180);
+  const note = await research.obsidianNote({...first,research_question:long});
+  assert.ok(note.includes('title: '+JSON.stringify(long)));
+  assert.ok(note.includes('# '+long));
 });
 test('shared core keeps all syllabus mappings without duplicating the note', () => {
   const value = mappedEvent();

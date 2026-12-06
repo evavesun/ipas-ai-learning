@@ -17,7 +17,9 @@ python3 tools/setup_learning_curriculum.py --vault /path/to/vault
 
 會新增 30 個課程索引、4 個分支索引、學習首頁與一份課綱快照。共同核心課程保留一份，Properties 同時記錄 iPAS、AWS、Microsoft 對應；這些是平台規劃對照，沒有宣稱官方考綱已逐項驗證。初始化不覆寫既有索引。
 
-送出前頁面會顯示目標資料夾與課綱碼。瀏覽器可能詢問是否開啟 Obsidian；送出要求不等於已確認寫入，請在 Obsidian 查看結果。以事件 ID 固定檔名，不使用覆寫或追加參數。資料較長而超過本版 URI 上限時，完整紀錄仍留在瀏覽器，可改用 JSON 匯入。
+送出前頁面會顯示目標資料夾與課綱碼。瀏覽器可能詢問是否開啟 Obsidian；送出要求不等於已確認寫入，請在 Obsidian 查看結果。筆記檔名使用研究問題，每筆事件有獨立資料夾，讓相同問題的不同研究仍能保留相同標題。不使用覆寫或追加參數。資料較長而超過本版 URI 上限時，完整紀錄仍留在瀏覽器，可改用 JSON 匯入。
+
+一般問題會直接成為 Obsidian 標題，例如 `如何評估分類模型？.md`。檔名不允許的字元轉成全形，換行轉空白；過長檔名縮至 180 UTF-8 位元組內。完整問題保存在 YAML `title`、`research_question` 及內文標題。既有 ID 檔名不自動搬移或改名，JSON 匯入仍會辨識並保留。
 
 ## 研究紀錄與備份
 
@@ -43,8 +45,8 @@ python3 tools/import_learning_events.py /path/to/ai-learning-research.json --vau
 
 | 輸出 | 路徑 |
 |---|---|
-| 新版研究問題 | `05-knowledge/learning/<學習分支>/<課程ID>/<event_id>.md` |
-| 舊版研究問題 | `00-inbox/learning-events/<event_id>.md` |
+| 新版研究問題 | `05-knowledge/learning/<學習分支>/<課程ID>/<event_id>/<研究問題>.md` |
+| 舊版研究問題 | `00-inbox/learning-events/<event_id>/<研究問題>.md` |
 | 課程來源索引 | `05-knowledge/booklets/courses/ipas-<course_id>.md` |
 | 參考網址索引 | `05-knowledge/booklets/reference/source-<URL雜湊>.md` |
 

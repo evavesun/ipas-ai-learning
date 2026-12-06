@@ -36,7 +36,7 @@ class ImportTests(unittest.TestCase):
         self.write_export()
         result = importer.import_file(self.export, self.vault)
         self.assertEqual(result['new_files'], 3)
-        event_path = self.vault/'00-inbox/learning-events/lr-test-event-001.md'
+        event_path = self.vault/importer.note_path(self.event)
         note = event_path.read_text()
         self.assertIn('2026-12-06T10:30:00+08:00', note)
         self.assertIn('[[05-knowledge/booklets/courses/ipas-C01]]', note)
@@ -45,6 +45,47 @@ class ImportTests(unittest.TestCase):
         before = self.notes()
         self.assertEqual(importer.import_file(self.export, self.vault)['new_files'], 0)
         self.assertEqual(before, self.notes())
+
+    def test_old_id_filename_is_recognized_without_renaming(self):
+        self.write_export()
+        importer.import_file(self.export, self.vault)
+        current = self.vault/importer.note_path(self.event)
+        legacy = self.vault/'00-inbox/learning-events/lr-test-event-001.md'
+        current.rename(legacy)
+        before = self.notes()
+        self.assertEqual(importer.import_file(self.export,self.vault)['new_files'],0)
+        self.assertEqual(before,self.notes())
+
+    def test_repeated_questions_use_same_title_without_overwriting(self):
+        second = {**self.event,'event_id':'lr-next-event-002'}
+        self.write_export([self.event,second])
+        importer.import_file(self.export,self.vault)
+        for event in [self.event,second]:
+            path = self.vault/importer.note_path(event)
+            self.assertTrue(path.is_file())
+            self.assertEqual(path.stem,event['research_question'])
+            self.assertEqual(importer.property_value(path,'title'),event['research_question'])
+        self.assertEqual(importer.import_file(self.export,self.vault)['new_files'],0)
+
+    def test_title_filename_conflicts_and_edits_are_detected(self):
+        self.write_export()
+        importer.import_file(self.export,self.vault)
+        original = self.vault/importer.note_path(self.event)
+        renamed = original.with_name('自訂標題.md')
+        original.rename(renamed)
+        before = self.notes()
+        self.assertEqual(importer.import_file(self.export,self.vault)['new_files'],0)
+        self.assertEqual(before,self.notes())
+        self.write_export([{**self.event,'research_question':'變更後的問題'}])
+        with self.assertRaises(ValueError):
+            importer.import_file(self.export,self.vault)
+        self.assertEqual(before,self.notes())
+
+    def test_titles_match_javascript_for_unicode_and_filename_constraints(self):
+        questions = ['一般研究問題？','../RAG: A/B? #1 [test]', 'CON', '學'*100,'第一行\n第二行','Cafe\u0301']
+        script = "const R=require('./assets/research.js'); console.log(JSON.stringify(JSON.parse(process.argv[1]).map(R.noteTitle)));"
+        result = subprocess.run(['node','-e',script,json.dumps(questions)],cwd=Path(__file__).parents[1],capture_output=True,text=True,check=True)
+        self.assertEqual(json.loads(result.stdout),[importer.note_title(q) for q in questions])
 
     def test_dry_run_does_not_create_directories(self):
         self.write_export()
@@ -125,6 +166,7 @@ const event={schema_version:2,event_id:'lr-browser-python-001',searched_at:'2026
         value = json.loads(result.stdout)
         setup(self.vault, repo/'tools/learning-curriculum.json')
         uri_note = self.vault/value['path']
+        uri_note.parent.mkdir(parents=True,exist_ok=True)
         uri_note.write_text(value['note'])
         self.assertEqual(importer.property_value(uri_note,'source_event_sha256'), importer.digest(importer.validate_event(value['event'])))
         self.write_export([value['event']])

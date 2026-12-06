@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -90,6 +91,24 @@ def note_folder(event):
     if event['schema_version'] == 2:
         return f"05-knowledge/learning/{BRANCHES[event['course_id'][0]][1]}/{event['course_id']}"
     return '00-inbox/learning-events'
+
+
+def note_title(question):
+    replacements = str.maketrans(dict(zip('/\\:*?"<>|#[]^', '／＼：＊？＂＜＞｜＃［］＾')))
+    clean = re.sub(r' +', ' ', re.sub(r'[\r\n\t]+', ' ', unicodedata.normalize('NFC', question).translate(replacements))).strip()
+    title = ''
+    for char in clean:
+        if len((title+char).encode('utf-8')) > 180:
+            break
+        title += char
+    title = title.rstrip('. ') or '研究問題'
+    if re.match(r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)', title, re.I):
+        title = '＿'+title
+    return title
+
+
+def note_path(event):
+    return f"{note_folder(event)}/{event['event_id']}/{note_title(event['research_question'])}.md"
 
 
 def load_events(path):
@@ -179,11 +198,21 @@ def plan_import(events, root):
 
     for event in events:
         event_hash = digest(event)
-        relative = f"{note_folder(event)}/{event['event_id']}.md"
+        relative = note_path(event)
         path = safe_path(root, relative)
-        event_exists = path.exists()
-        if path.exists():
-            if property_value(path, 'source_event_sha256') != event_hash:
+        legacy = safe_path(root, f"{note_folder(event)}/{event['event_id']}.md")
+        existing = {candidate for candidate in [legacy, path] if candidate.exists()}
+        record_dir = path.parent
+        if record_dir.is_dir():
+            for candidate in record_dir.glob('*.md'):
+                candidate = safe_path(root, str(candidate.relative_to(root)))
+                if property_value(candidate, 'event_id') == event['event_id']:
+                    existing.add(candidate)
+        if len(existing) > 1:
+            raise ValueError('Multiple notes already exist for this event; no files were changed')
+        event_exists = bool(existing)
+        if event_exists:
+            if property_value(next(iter(existing)), 'source_event_sha256') != event_hash:
                 raise ValueError('An event ID exists with different content; no files were changed')
             skipped += 1
         course_link = f"{note_folder(event)}/_index" if event['schema_version'] == 2 else f"05-knowledge/booklets/courses/ipas-{event['course_id']}"
@@ -198,7 +227,7 @@ def plan_import(events, root):
             properties = {'type': 'url-bookmark', 'category': 'reference', 'url': reference, 'domain': urlsplit(reference).hostname, 'date_saved': now[:10], 'status': 'unread', 'tags': ['learning', 'reference']}
             add(link+'.md', frontmatter(properties)+'# 參考來源\n\n'+f'[開啟來源](<{reference}>)\n\n此頁僅登錄來源，尚未擷取或查核網頁內容。\n', 'url', reference)
             references.append(f'- [[{link}]]')
-        properties = {'type': 'learning-search-event', **event, 'imported_at': now, 'source_event_sha256': event_hash, 'source_repository': REPOSITORY, 'status': 'captured', 'tags': ['learning', 'research'], 'course_note': f'[[{course_link}]]'}
+        properties = {'type': 'learning-search-event', 'title': event['research_question'], **event, 'imported_at': now, 'source_event_sha256': event_hash, 'source_repository': REPOSITORY, 'status': 'captured', 'tags': ['learning', 'research'], 'course_note': f'[[{course_link}]]'}
         if event['schema_version'] == 2:
             properties['curriculum_note'] = f"[[05-knowledge/learning/課綱版本/{event['curriculum_version']}]]"
         body = '# '+markdown(event['research_question'])+'\n\n## 搜尋情境\n\n'
