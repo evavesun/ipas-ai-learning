@@ -107,13 +107,13 @@ def import_one(path,root,dry=False):
     # Manually edited files are never overwritten; a separate conflict copy is created.
     counts={"new":0,"updated":0,"unchanged":0,"conflicts":0}
     for rel,body in notes.items():
-        p=safe(root,rel); content="<!-- ai-learning-generated-sha256: "+sha(body.encode())+" -->\n"+body
+        p=safe(root,rel); content=body+"\n<!-- ai-learning-generated-sha256: "+sha(body.encode())+" -->\n"
         if p.exists():
             prev=p.read_text(encoding="utf-8")
             if prev==content: counts["unchanged"]+=1; continue
-            first,_,rest=prev.partition("\n")
-            m=re.fullmatch(r"<!-- ai-learning-generated-sha256: ([0-9a-f]{64}) -->",first)
-            if not m or m[1]!=sha(rest.encode()):
+            rest,sep,marker=prev.rpartition("\n<!-- ai-learning-generated-sha256: ")
+            m=re.fullmatch(r"([0-9a-f]{64}) -->\n",marker)
+            if not sep or not m or m[1]!=sha(rest.encode()):
                 counts["conflicts"]+=1; p=safe(root,"_review/"+rel.removesuffix(".md")+"-"+sha(body.encode())[:12]+".md")
                 if p.exists(): continue
             else: counts["updated"]+=1
