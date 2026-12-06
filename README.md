@@ -1,6 +1,318 @@
 # AI Professional Learning Hub
 
-以瀏覽器儲存進度、作答及研究紀錄的個人學習網站。保留目前主分支的四張證照、36 門課程、研究知識庫與互動教材。網站為靜態 HTML 與 JavaScript，個人紀錄保存在目前瀏覽器，不會提交到 GitHub。
+> 以「一套共同核心 × 四條 AI 證照路線 × 持續研究」為架構的個人 AI 學習、考照與知識管理網站。將正式課程、互動實驗、情境測驗、研究歷程及 Obsidian 筆記整合成可持續累積的學習流程。
+
+**[開啟線上學習網站](https://evavesun.github.io/ipas-ai-learning/)** · **[GitHub 專案](https://github.com/evavesun/ipas-ai-learning)** · **[研究教材編寫規格](docs/research-authoring.md)**
+
+**目前基準（2026-12-06）：** 網站導覽 V2.1／課綱資料版本 2026-12-06.2；4 張證照、36 門規劃課程，其中 **20 門已上架，16 門尚未上架**。本專案為**非官方自製備考平台**，不是認證機構的官方教材或題庫。
+
+## README 導覽
+
+- [網站功能與入口](#網站功能與入口)
+- [如何開始學習](#如何開始學習)
+- [四張證照與課程規劃](#四張證照與課程規劃)
+- [36 門完整課程索引](#36-門完整課程索引)
+- [研究中心與完整互動教材](#研究中心與完整互動教材)
+- [測驗、錯題與學習證據](#測驗錯題與學習證據)
+- [個人資料、備份及匯出途徑](#個人資料備份及匯出途徑)
+- [技術架構與專案檔案](#技術架構與專案檔案)
+- [教材維護及發布流程](#教材維護及發布流程)
+- [已知限制與後續方向](#已知限制與後續方向)
+- [直接送到 Obsidian](#直接送到-obsidian)
+- [匯入 COG／Obsidian](#匯入-cogobsidian)
+- [本地預覽與檢查](#本地預覽與檢查)
+
+## 網站功能與入口
+
+網站以 GitHub Pages 提供靜態 HTML／CSS／JavaScript，開啟後即可學習；不需要註冊，也沒有後端帳號或雲端學習進度同步服務。
+
+| 模組 | 網站入口 | 已實作的核心能力 |
+| --- | --- | --- |
+| 學習儀表板 | [#dashboard](https://evavesun.github.io/ipas-ai-learning/#dashboard) | 繼續學習、課程完成統計、四張證照路徑概覽 |
+| 互動知識地圖 | [#knowledge](https://evavesun.github.io/ipas-ai-learning/#knowledge) | 可操作關聯圖譜；證照、考綱、知識點、課程、模考的關聯探索；亦可切換清單 |
+| 課程中心 | [#courses](https://evavesun.github.io/ipas-ai-learning/#courses) | 36 門課程、分支篩選、關鍵字搜尋、上架狀態與教材入口 |
+| 證照專區 | [#certs](https://evavesun.github.io/ipas-ai-learning/#certs) | 各認證領域、官方資源、課程對照及個人完成進度 |
+| 考綱對照 | [#mapping](https://evavesun.github.io/ipas-ai-learning/#mapping) | 同一課程對應 iPAS、AIF-C01、AB-731、AIB-C01 的規劃矩陣 |
+| 考照時程 | [#schedule](https://evavesun.github.io/ipas-ai-learning/#schedule) | 自訂目標日期、預約註記、每週可學習時數與參考順序 |
+| AIB-C01 模考中心 | [開啟模考](https://evavesun.github.io/ipas-ai-learning/pages/aib-mock.html) | 英文診斷、三回模考、計時、領域分析、信心標記、錯因分類 |
+| 錯題與複習 | [#review](https://evavesun.github.io/ipas-ai-learning/#review) | 正式課最近一次錯題／低信心題、解析及已複習標記；模考另有逐題檢討 |
+| 研究紀錄中心 | [#research](https://evavesun.github.io/ipas-ai-learning/#research) | 公開研究主題、完整教材入口、時間軸、主題關聯、自評、私人研究紀錄 |
+| 學習紀錄 | [#progress](https://evavesun.github.io/ipas-ai-learning/#progress) | 章節進度、歷次測驗、模考紀錄、完整 JSON 備份／匯入 |
+| 顧問知識庫 | [#library](https://evavesun.github.io/ipas-ai-learning/#library) | 顧問理論與 AI 商業、零售案例的延伸閱讀索引 |
+
+> **狀態說明：**「規劃中」代表課程已有目錄與考綱對照，**不代表完整教材已發布**。完成某堂教材，也不等於已達官方考試通過標準。
+
+## 如何開始學習
+
+1. 開啟[學習儀表板](https://evavesun.github.io/ipas-ai-learning/)，查看下一堂建議課程與進度。
+2. 在[證照專區](https://evavesun.github.io/ipas-ai-learning/#certs)選擇目標證照，或從[課程中心](https://evavesun.github.io/ipas-ai-learning/#courses)依主題搜尋；跨證照的共同核心只需學習一次。
+3. 進入已上架教材，閱讀原理、零售應用、模型比較與互動實驗，依進度勾選已完成章節。
+4. 完成課後測驗並標註「沒有把握」的題目，再到[錯題與複習](https://evavesun.github.io/ipas-ai-learning/#review)查漏補缺。
+5. 遇到想深入研究的問題，進入[研究中心](https://evavesun.github.io/ipas-ai-learning/#research)，使用公開互動教材或另存私人研究問題。
+6. 在[學習紀錄](https://evavesun.github.io/ipas-ai-learning/#progress)匯出 JSON 備份；若使用 Obsidian，可依後文的筆記匯出方式整理知識。
+
+本機預覽請在專案根目錄執行下方「本地預覽與檢查」指令。**本機網址與正式 GitHub Pages 的瀏覽器資料彼此獨立**，不會自動互通。
+
+## 四張證照與課程規劃
+
+| 證照 | 代碼 | 課程定位 | 官方資訊 |
+| --- | --- | --- | --- |
+| iPAS AI 應用規劃師初級 | L11 / L12 | AI 基本觀念、資料、機器學習與導入應用 | [iPAS](https://www.ipas.org.tw/AIAP) |
+| AWS Certified AI Practitioner | AIF-C01 | AWS AI／GenAI 核心知識、服務、治理與安全 | [AWS Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html) |
+| Microsoft AI Transformation Leader | AB-731 | AI 商業價值、Microsoft AI 服務與組織導入 | [Microsoft Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731) |
+| AWS Certified AI Business Strategist | AIB-C01 | AI 商業策略、價值、治理、準備度及變革 | [AWS Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/) |
+
+考綱領域、權重、考試形式及 Beta 狀態可能變動。網站中 iPAS／AWS／Microsoft 的代碼對照包含**平台自訂學習映射**，並非保證逐項對應所有官方細節；例如 AIB-C01 Domain 3 細項仍有待再核對，請以報考當時的官方資訊為準。
+
+### 五大課程分支
+
+| 分支 | 編號 | 規劃 | 已上架 | 說明 |
+| --- | --- | ---: | ---: | --- |
+| 共同核心 | C01–C14 | 14 | 14 | ML、GenAI、RAG、Agent、模型評估、治理與 AI 導入 |
+| iPAS 專屬 | I01–I04 | 4 | 0 | 台灣政策、No Code／Low Code、生成式 AI 工具及導入規劃 |
+| AWS AIF-C01 專屬 | A01–A07 | 7 | 0 | AWS 雲端、AI 服務、Bedrock、SageMaker 與治理 |
+| Microsoft 專屬 | M01–M05 | 5 | 0 | Copilot、Foundry、商業策略與組織採用 |
+| AWS AIB-C01 專屬 | B01–B06 | 6 | 6 | AI 商業服務選型、策略、ROI、治理、準備度、變革 |
+| **合計** | | **36** | **20** | **16 門仍為規劃索引** |
+
+## 36 門完整課程索引
+
+以下列表直接根據目前 main 分支的 assets/hub-data.js 編列。點選已上架課程會開啟教材；規劃中課程則前往現有大綱頁。
+
+### 共同核心 C01–C14
+
+| ID | 課程與入口 | 規劃時數 | 目前狀態 |
+| --- | --- | ---: | --- |
+| C01 | [機器學習基礎](https://evavesun.github.io/ipas-ai-learning/lessons/day01.html) | 1.5 小時 | 已上架 |
+| C02 | [機器學習演算法](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C02) | 2 小時 | 已上架 |
+| C03 | [資料科學與特徵工程](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C03) | 2.5 小時 | 已上架 |
+| C04 | [模型評估與驗證](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C04) | 2.5 小時 | 已上架 |
+| C05 | [AI 技術全貌與模型架構](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C05) | 2 小時 | 已上架 |
+| C06 | [生成式 AI 與基礎模型](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C06) | 2 小時 | 已上架 |
+| C07 | [Prompt 與 Context Engineering](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C07) | 2 小時 | 已上架 |
+| C08 | [RAG 與知識檢索](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C08) | 2 小時 | 已上架 |
+| C09 | [模型客製化與評估](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C09) | 2 小時 | 已上架 |
+| C10 | [AI Agent 與工作流程](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C10) | 2 小時 | 已上架 |
+| C11 | [AI 系統架構與生命週期](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C11) | 2 小時 | 已上架 |
+| C12 | [Responsible AI](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C12) | 2 小時 | 已上架 |
+| C13 | [AI 資安與治理](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C13) | 2 小時 | 已上架 |
+| C14 | [AI 商業導入與效益評估](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C14) | 1.5 小時 | 已上架 |
+
+### iPAS 專屬 I01–I04
+
+| ID | 課程與入口 | 規劃時數 | 目前狀態 |
+| --- | --- | ---: | --- |
+| I01 | [台灣 AI 治理及政策指引](https://evavesun.github.io/ipas-ai-learning/#course/I01) | 2 小時 | 規劃中，僅有課綱大綱 |
+| I02 | [No Code／Low Code](https://evavesun.github.io/ipas-ai-learning/#course/I02) | 1 小時 | 規劃中，僅有課綱大綱 |
+| I03 | [生成式 AI 工具應用](https://evavesun.github.io/ipas-ai-learning/#course/I03) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+| I04 | [台灣企業 AI 導入規劃](https://evavesun.github.io/ipas-ai-learning/#course/I04) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+
+### AWS AI Practitioner 專屬 A01–A07
+
+| ID | 課程與入口 | 規劃時數 | 目前狀態 |
+| --- | --- | ---: | --- |
+| A01 | [AWS 雲端架構基礎](https://evavesun.github.io/ipas-ai-learning/#course/A01) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+| A02 | [AWS AI 服務選型](https://evavesun.github.io/ipas-ai-learning/#course/A02) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+| A03 | [Amazon SageMaker AI](https://evavesun.github.io/ipas-ai-learning/#course/A03) | 2 小時 | 規劃中，僅有課綱大綱 |
+| A04 | [Amazon Bedrock](https://evavesun.github.io/ipas-ai-learning/#course/A04) | 2 小時 | 規劃中，僅有課綱大綱 |
+| A05 | [AWS RAG 與 Agent 架構](https://evavesun.github.io/ipas-ai-learning/#course/A05) | 2 小時 | 規劃中，僅有課綱大綱 |
+| A06 | [AWS Responsible AI 與模型評估](https://evavesun.github.io/ipas-ai-learning/#course/A06) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+| A07 | [AWS AI 安全與合規](https://evavesun.github.io/ipas-ai-learning/#course/A07) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+
+### Microsoft 專屬 M01–M05
+
+| ID | 課程與入口 | 規劃時數 | 目前狀態 |
+| --- | --- | ---: | --- |
+| M01 | [Microsoft AI 生態與產品定位](https://evavesun.github.io/ipas-ai-learning/#course/M01) | 2 小時 | 規劃中，僅有課綱大綱 |
+| M02 | [Copilot Studio 與企業 Agent](https://evavesun.github.io/ipas-ai-learning/#course/M02) | 2 小時 | 規劃中，僅有課綱大綱 |
+| M03 | [Microsoft Foundry 與 AI 服務](https://evavesun.github.io/ipas-ai-learning/#course/M03) | 2 小時 | 規劃中，僅有課綱大綱 |
+| M04 | [企業 AI 商業策略與方案選型](https://evavesun.github.io/ipas-ai-learning/#course/M04) | 2 小時 | 規劃中，僅有課綱大綱 |
+| M05 | [AI Adoption 與組織治理](https://evavesun.github.io/ipas-ai-learning/#course/M05) | 2 小時 | 規劃中，僅有課綱大綱 |
+
+### AWS AI Business Strategist 專屬 B01–B06
+
+| ID | 課程與入口 | 規劃時數 | 目前狀態 |
+| --- | --- | ---: | --- |
+| B01 | [AWS AI 商業服務選型](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B01) | 2 小時 | 已上架 |
+| B02 | [AI 策略、投資組合與競爭優勢](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B02) | 2 小時 | 已上架 |
+| B03 | [AI 商業價值與衡量](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B03) | 1.5 小時 | 已上架 |
+| B04 | [AI 治理與責任領導](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B04) | 2 小時 | 已上架 |
+| B05 | [企業 AI 準備度與資料基礎](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B05) | 2 小時 | 已上架 |
+| B06 | [AI 組織變革與規模化](https://evavesun.github.io/ipas-ai-learning/lessons/strategist/lesson.html?id=B06) | 2 小時 | 已上架 |
+## 研究中心與完整互動教材
+
+本專案將「可以公開分享的結構化研究教材」和「個人搜尋、提問及心得」明確分開：
+
+| 資料類型 | 內容 | 保存位置 | 入口／匯出 |
+| --- | --- | --- | --- |
+| **公開研究知識庫** | 研究主題、知識關係、公式摘要、問題歷程、參考來源、完整 HTML／SVG／JS 教材 | GitHub 倉庫 | [研究中心](https://evavesun.github.io/ipas-ai-learning/#research)、Markdown 索引、Obsidian JSON 資料包 |
+| **個人研究紀錄** | 原始關鍵字、提問、時間、課程、參考連結、私人筆記 | 目前瀏覽器的 localStorage | 研究表單、研究 JSON、完整學習備份、Obsidian URI |
+| **研究掌握度** | 每個公開主題的 0–5 階自評 | 目前瀏覽器的 localStorage | 研究中心的待複習篩選與完整備份 |
+
+### 已發布的研究教材
+
+- [Day 1 完整互動研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-day01-20261206.html)：機器學習任務、K-means、決策樹、隨機森林、CNN、RNN、Transformer、分類與回歸評估指標等研究內容。
+- [C02 完整互動研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-c02-20261206.html)：KNN、SVM、DBSCAN、RF Regressor、Logistic Regression；包含可操作實驗與 20 題研究測驗。
+- [研究中心入口](https://evavesun.github.io/ipas-ai-learning/#research)：固定顯示「完整研究教材」入口，不受下方的關鍵字或課程篩選影響。可切換**研究主題／時間軸／知識關聯／待複習**。
+
+公開研究主題的穩定 ID、教材連結、摘要、關聯與歷程維護於 assets/research-catalog.js；研究中心畫面由 assets/research-archive.js 產生。相同主題應沿用原 ID 並增補研究歷程，不應只用新內容覆蓋舊資料。
+
+### Obsidian 匯出不是單一功能
+
+- **研究中心的「匯出至 Obsidian」：** 下載 ai-learning-obsidian.json，內含公開主題、關聯、歷程及教材網址，並可選擇包含私人紀錄與掌握度。下載不等於已寫入 Vault；需配合本機匯入工具或既有自動歸檔流程。
+- **私人研究表單的「儲存並送到 Obsidian」：** 先儲存在瀏覽器，並使用 Obsidian 官方 URI 請本機 Obsidian 建立單筆筆記。網站無法單靠 URI 確認筆記已成功建立，請在 Vault 核對。
+- **研究 JSON／完整學習備份：** 適合離線備份、跨瀏覽器搬移及批次匯入，並非即時同步。
+
+後續章節保留各種方式的完整參數、目錄結構、刪除安全措施與相容格式。
+
+## 測驗、錯題與學習證據
+
+| 類型 | 目前內容 | 紀錄與檢討 |
+| --- | --- | --- |
+| C01（Day 1） | 10 題課後測驗 | 章節完成、作答、低信心、最近一次成績 |
+| C02–C14 | 每堂 15 題課後測驗及互動實驗 | 可重新測驗、保留歷次提交、跨課程錯題 |
+| B01–B06 | 每堂 15 題英文情境測驗（10 單選、5 多選） | 中文解析、信心標記、歷史紀錄與錯題複習 |
+| AIB-C01 模考 | 40 題英文診斷＋3 回各 85 題模考 | 兩種計時設定、領域得分、逐題中文解析、錯題分類、弱項教材建議 |
+
+**模考題庫揭露：** 雖然頁面提供 295 個題目位置（40＋85×3），題庫以 **42 個原創情境模板及變體**構成，並非 295 個彼此獨立的考點；多次重考可能熟悉題型。分數顯示原始正確率，不是 AWS 官方量尺分數，不應換算成官方及格分數。題目與教材均為自製，並非真題。
+
+目前 iPAS、AIF-C01、AB-731 的獨立完整模考尚未上架；研究教材中的單獨測驗也不應誤認為正式課程的學分或官方考試成績。研究主題的自評目前不會自動與正式課測驗同步。
+
+## 個人資料、備份及匯出途徑
+
+網站不設帳號資料庫，學習進度、目標考日、答題、信心與私人研究資料主要保留在**目前瀏覽器與目前網站來源（origin）**的 localStorage。部署到 GitHub Pages 的公開程式碼及研究教材，不包含個人答題結果或私人聊天資料。
+
+常用的本機資料識別碼（供維護與問題排除）：
+
+| 儲存鍵 | 用途 |
+| --- | --- |
+| aihub.v1 | 考照目標、學習時數、錯題複習註記 |
+| ipas.d1.* | C01 章節、測驗、信心狀態 |
+| aihub.core.C02 等 | C02–C14、B01–B06 的章節及歷次測驗 |
+| aihub.research.v1 | 私人研究搜尋事件 |
+| aihub.research.mastery.v1 | 公開研究主題掌握度自評 |
+| aihub.aib.mock.v1 | AIB-C01 模考進行中與歷史作答 |
+
+**建議習慣：** 每完成一個主題或一回模考，就在[學習紀錄](https://evavesun.github.io/ipas-ai-learning/#progress)匯出完整 ai-learning-backup.json。備份內含作答等個人資料，請勿提交到公開 GitHub。匯入備份會覆寫學習進度，研究紀錄則依事件 ID 合併；操作前請保留舊檔。
+
+沒有內建自動跨裝置同步或雲端還原。更換網域、瀏覽器、裝置，或清除網站資料，都可能令原紀錄無法讀取。
+
+## 技術架構與專案檔案
+
+系統採**無框架依賴的靜態前端**：GitHub Pages 發布 HTML／CSS／JavaScript；可互動的課程、知識圖譜、模考與研究資料由前端程式處理。Python 工具只在使用者自己的電腦執行，用於 Obsidian 初始化、JSON 批次匯入及安全的本機筆記刪除橋接。
+
+
+### 資料流與隱私界線
+
+```mermaid
+flowchart TB
+    Repo["GitHub 公開教材與前端程式"] --> Pages["GitHub Pages 靜態網站"]
+    Pages --> Browser["瀏覽器：互動教材／測驗／研究中心"]
+    Browser <--> Storage["localStorage：個人進度與研究資料"]
+    Storage --> Export["使用者手動匯出 JSON"]
+    Export --> Import["本機 Python 匯入工具"]
+    Import --> Vault["個人 Obsidian Vault"]
+    Browser --> URI["Obsidian 官方 URI（單筆傳送請求）"]
+    URI --> Vault
+```
+
+> 圖中的 JSON 匯出、URI 傳送都是使用者主動操作，並非持續背景同步。從瀏覽器傳送 URI 或下載檔案，也不代表 Obsidian 端已完成寫入。
+
+### 目錄速覽
+
+~~~text
+.
+├── index.html                    # 正式網站入口、側欄導覽
+├── hub-preview.html              # 歷史預覽入口；功能與版本以 index.html 為準
+├── assets/
+│   ├── hub-data.js               # 36 門課程、4 張證照及考綱規劃資料
+│   ├── hub.js / hub.css          # 主畫面、路由、介面
+│   ├── core-lessons.js           # C02–C14 教材內容
+│   ├── core-engine.js            # 共同核心教材與互動測驗
+│   ├── strategist-lessons.js     # B01–B06 商業策略教材
+│   ├── strategist-engine.js      # 商業策略實驗與測驗
+│   ├── aib-mock-data.js          # AIB-C01 題庫
+│   ├── aib-mock.js               # 模考計時、作答、分析及歷史
+│   ├── knowledge-detail.js       # 考綱知識層級與對照
+│   ├── knowledge-graph.js        # 跨證照互動知識圖譜
+│   ├── research-catalog.js       # 公開研究主題、穩定 ID、關聯
+│   ├── research-archive.js       # 研究中心索引、時間軸與自評
+│   ├── research.js               # 私人研究資料與 Obsidian URI
+│   ├── backup.js                 # 完整學習備份驗證與匯入
+│   └── vault-bridge.js           # 本機 Obsidian 刪除橋接
+├── lessons/
+│   ├── day01.html                # C01
+│   ├── core/lesson.html          # C02–C14（以 ?id= 指定）
+│   └── strategist/lesson.html    # B01–B06（以 ?id= 指定）
+├── pages/
+│   ├── aib-mock.html             # AIB-C01 模考中心
+│   ├── research-day01-20261206.html
+│   └── research-c02-20261206.html
+├── docs/research-authoring.md    # Research Hub V2.1 編寫規格
+├── tools/                        # Obsidian 匯入、課綱初始化、本機橋接
+├── tests/                        # Node 與 Python 測試
+└── README.md
+~~~
+
+## 教材維護及發布流程
+
+### 新增課程教材
+
+1. 以 assets/hub-data.js 的課程 ID 與證照映射為準，避免建立重複的正式課程。
+2. 在對應教材內容與引擎中新增完整教學、互動實驗、零售案例、測驗與解析，並確認該 ID 的教材網址可正常使用。
+3. 原先尚未上架的課程，只有在完整內容可開啟且可運作時，才將課程資料的 url 改為正式入口；不能僅因存在大綱就算已上架。
+4. 驗證章節進度、作答紀錄、錯題複習、備份匯出與舊資料相容性。
+
+### 新增或更新研究主題
+
+請**先閱讀[Research Hub V2.1 教材新增規格](docs/research-authoring.md)**，以該文件的最新版為準：
+
+1. 在 assets/research-catalog.js 建立或更新 topic（穩定 id、course、title、question、tags、history、references、lesson 等）。
+2. 相同主題**沿用原 ID、追加研究歷程**；不得移除既有有價值的圖表、公式、考點或題目。
+3. 將原理、公式、可操作的 HTML／SVG／JavaScript、百貨零售案例、模型比較及測驗實作於 pages/research-*.html。
+4. 若新增跨主題關聯，確認 edges 的兩端 ID 都存在，並檢查列表、時間軸、關聯、搜尋及 Obsidian 匯出。
+5. 更新 index.html 載入 research-catalog.js 的快取版本；不應把公開研究資料誤寫入私人 localStorage 或將私人對話放進公開檔案。
+6. 完成語法、資料格式、既有測試與頁面互動檢查，並另外確認 GitHub Pages **實際部署可訪問**；提交成功不等同部署成功。
+
+### 本地環境與測試
+
+- 一般網站預覽：Python 3 的內建 HTTP server 即可；不需要安裝前端框架。
+- 測試：使用 Node.js 的內建 test runner 與 Python unittest，具體指令見後面的「本地預覽與檢查」。
+- Obsidian 批次工具：Python 3.9 以上；對本機 Vault 的寫入與刪除應先使用 --dry-run（支援的工具適用）。
+- GitHub Pages：以專案正式入口 index.html 為準。此倉庫目前沒有 .github/workflows 自動 CI／部署驗證流程可供 README 宣稱。
+
+## 已知限制與後續方向
+
+- **未上架課程：** I01–I04、A01–A07、M01–M05 共 16 門，目前只有規劃索引，沒有完整互動課。
+- **模考覆蓋：** 現有完整模考集中在 AIB-C01；iPAS、AIF-C01、AB-731 的多回完整模考尚待實作。
+- **模考多樣性：** AIB-C01 的 295 題位置有模板變體，應補更多獨立情境；自製測驗不能代替官方樣題。
+- **考綱精度：** 部分細部映射屬學習規劃，官方考試大綱與 Beta 資訊須定期核對。
+- **複習整合：** 研究主題掌握度、正式課測驗與模考錯因尚未整合成同一套自動化複習排程。
+- **資料同步：** 無帳號、後端或跨裝置同步；Obsidian URI／JSON 匯出需使用者確認目標端成功接收。
+- **授權：** 倉庫目前未提供 LICENSE 檔；公開可瀏覽不代表已授權任意重製或再散布。
+
+## 常見問題
+
+**Q：為什麼課程在目錄裡，卻沒有「進入教材」？**  
+A：該課程仍在規劃中，目錄提供先修與考綱定位；是否上架請以課程中心狀態與實際教材頁為準。
+
+**Q：找不到 C02 的完整互動研究教材入口？**  
+A：到[研究中心](https://evavesun.github.io/ipas-ai-learning/#research)頂端「完整研究教材」區塊，或[直接開啟 C02 研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-c02-20261206.html)。它與[正式 C02 課程](https://evavesun.github.io/ipas-ai-learning/lessons/core/lesson.html?id=C02)是不同入口，互為補充。
+
+**Q：同一門課用手機或另一台電腦，進度怎麼不見了？**  
+A：網站資料儲存在原裝置、原瀏覽器與原網站來源中。請用[學習紀錄](https://evavesun.github.io/ipas-ai-learning/#progress)匯出 JSON，再在另一端匯入。
+
+**Q：按「匯出至 Obsidian」後，為什麼沒有看到筆記？**  
+A：先確認使用的是公開研究中心的 JSON 資料包，還是私人研究表單的 Obsidian URI。前者需執行本機匯入流程；後者需 Obsidian 接受 URI，兩者都應到目標 Vault 核對。
+
+**Q：網站內容是否為官方認證教材？**  
+A：不是。課程、研究例題、評估結果及考綱映射均為自製學習資源；正式考試規格請以各認證機構最新公告為準。
+
+---
+
+## Obsidian 研究資料整合與本機工具
+
+以下保留原有 README 的詳細操作說明，包括單筆事件、批次匯入、Vault 路徑、事件格式、刪除保護與舊版相容性。
 
 ## 直接送到 Obsidian
 
