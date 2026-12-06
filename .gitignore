@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+exports/
+ai-learning-backup*.json
+ai-learning-research*.json
+ai-learning-research-recovery*.txt
