@@ -42,6 +42,11 @@
       if (new TextEncoder().encode(serialized).length > 2000000) throw Error('合併後的研究紀錄超過儲存上限。');
       writes.push([research.KEY, serialized]);
     }
+    if (p.researchMastery !== undefined) {
+      const m = p.researchMastery;
+      if (!object(m) || Object.keys(m).length > 1000 || !Object.entries(m).every(([k,v])=>/^[-a-z0-9]{1,64}$/.test(k) && Number.isInteger(v) && v>=0 && v<=5)) throw Error('研究掌握度備份格式不正確。');
+      writes.push(['aihub.research.mastery.v1', JSON.stringify(m)]);
+    }
     if(p.aibMock!==undefined){if(!context.mockAPI)throw Error('此版本無法驗證模考備份。');const mock=context.mockAPI.validate(p.aibMock);writes.push([context.mockAPI.KEY,JSON.stringify(mock)]);}
     writes.push(['aihub.v1', JSON.stringify(hub)]);
     return {hub, writes};
