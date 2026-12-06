@@ -1,0 +1,99 @@
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+spec = importlib.util.spec_from_file_location('importer', Path(__file__).parents[1]/'tools/import_learning_events.py')
+importer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(importer)
+
+
+class ImportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.vault = self.root/'vault'
+        (self.vault/'.obsidian').mkdir(parents=True)
+        self.export = self.root/'export.json'
+        self.event = {'schema_version': 1, 'event_id': 'lr-test-event-001', 'searched_at': '2026-12-06T10:30:00+08:00', 'timezone': 'Asia/Taipei', 'search_keywords': ['分類', 'Recall'], 'course_id': 'C01', 'source_platform': 'ipas-ai-learning', 'source_course': '機器學習基礎', 'source_course_url': 'https://example.com/lesson?id=C01', 'research_question': '如何評估分類模型？', 'reference_urls': ['https://example.com/reference'], 'notes': '測試資料'}
+
+    def write_export(self, events=None, full=False):
+        bundle = {'schema_version': 1, 'events': events if events is not None else [self.event]}
+        payload = {'version': 1, 'research': bundle} if full else {'format': 'ai-learning-research', **bundle}
+        self.export.write_text(json.dumps(payload, ensure_ascii=False))
+
+    def notes(self):
+        return {str(p.relative_to(self.vault)): p.read_bytes() for p in self.vault.rglob('*.md')}
+
+    def test_round_trip_links_dedup_and_preserves_user_edits(self):
+        self.write_export()
+        result = importer.import_file(self.export, self.vault)
+        self.assertEqual(result['new_files'], 3)
+        event_path = self.vault/'00-inbox/learning-events/lr-test-event-001.md'
+        note = event_path.read_text()
+        self.assertIn('2026-12-06T10:30:00+08:00', note)
+        self.assertIn('[[05-knowledge/booklets/courses/ipas-C01]]', note)
+        self.assertIn('https://example.com/lesson?id=C01', (self.vault/'05-knowledge/booklets/courses/ipas-C01.md').read_text())
+        event_path.write_text(note+'\n手動補充筆記\n')
+        before = self.notes()
+        self.assertEqual(importer.import_file(self.export, self.vault)['new_files'], 0)
+        self.assertEqual(before, self.notes())
+
+    def test_dry_run_does_not_create_directories(self):
+        self.write_export()
+        result = importer.import_file(self.export, self.vault, True)
+        self.assertEqual(result['new_files'], 3)
+        self.assertEqual(list(self.vault.iterdir()), [self.vault/'.obsidian'])
+
+    def test_conflicting_event_stops_entire_batch(self):
+        self.write_export()
+        importer.import_file(self.export, self.vault)
+        before = self.notes()
+        self.write_export([{**self.event, 'event_id': 'lr-new-event-002'}, {**self.event, 'research_question': '衝突內容'}])
+        with self.assertRaises(ValueError):
+            importer.import_file(self.export, self.vault)
+        self.assertEqual(before, self.notes())
+
+    def test_duplicate_sources_reused_across_distinct_search_events(self):
+        self.write_export([self.event, {**self.event, 'event_id': 'lr-next-event-002', 'searched_at': '2026-12-07T10:30:00+08:00'}])
+        self.assertEqual(importer.import_file(self.export, self.vault)['new_files'], 4)
+
+    def test_invalid_record_cannot_write_outside_vault(self):
+        for override in [{'event_id': '../../outside'}, {'reference_urls': ['javascript:alert(1)']}, {'searched_at': '2026-02-30T10:00:00Z'}, {'schema_version': True}]:
+            self.write_export([{**self.event, **override}])
+            with self.assertRaises(ValueError):
+                importer.import_file(self.export, self.vault)
+            self.assertFalse(self.notes())
+
+    def test_symlink_destination_rejected(self):
+        (self.vault/'00-inbox').mkdir()
+        outside = self.root/'outside'
+        outside.mkdir()
+        (self.vault/'00-inbox/learning-events').symlink_to(outside, target_is_directory=True)
+        self.write_export()
+        with self.assertRaises(ValueError):
+            importer.import_file(self.export, self.vault)
+        self.assertEqual(list(outside.iterdir()), [])
+        self.assertFalse((self.vault/'05-knowledge').exists())
+
+    def test_full_backup_supported_and_legacy_backup_explained(self):
+        self.write_export(full=True)
+        self.assertEqual(importer.import_file(self.export, self.vault)['events'], 1)
+        self.export.write_text('{"version":1,"hub":{},"day1":{}}')
+        with self.assertRaisesRegex(ValueError, 'legacy backup'):
+            importer.import_file(self.export, self.vault)
+
+    def test_existing_unrelated_note_is_never_overwritten(self):
+        path = self.vault/'00-inbox/learning-events/lr-test-event-001.md'
+        path.parent.mkdir(parents=True)
+        path.write_text('這是既有筆記')
+        self.write_export()
+        with self.assertRaises(ValueError):
+            importer.import_file(self.export, self.vault)
+        self.assertEqual(path.read_text(), '這是既有筆記')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Import Learning Hub research exports into a local COG/Obsidian Vault."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+MAX_BYTES = 5_000_000
+REPOSITORY = 'https://github.com/evavesun/ipas-ai-learning'
+
+
+def text(value, label, limit, optional=False):
+    if optional and value is None:
+        return ''
+    if not isinstance(value, str) or (not optional and not value.strip()) or len(value) > limit or re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', value):
+        raise ValueError(f'{label}: invalid value or length')
+    return value.strip()
+
+
+def url(value):
+    value = text(value, 'URL', 2000)
+    try:
+        parsed = urlsplit(value)
+        _ = parsed.port
+        if parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username or parsed.password or any(c.isspace() for c in value) or any(c in value for c in '<>"\\'):
+            raise ValueError()
+    except ValueError:
+        raise ValueError('URL must be an http(s) address without credentials') from None
+    return value
+
+
+def string_list(value, label, validator, required=False):
+    if not isinstance(value, list) or len(value) > 20 or (required and not value):
+        raise ValueError(f'{label}: expected a list with at most 20 items')
+    return list(dict.fromkeys(validator(item) for item in value))
+
+
+def validate_event(raw):
+    if not isinstance(raw, dict) or type(raw.get('schema_version')) is not int or raw['schema_version'] != 1:
+        raise ValueError('Unsupported event schema_version')
+    event_id = text(raw.get('event_id'), 'event_id', 84)
+    if not re.fullmatch(r'lr-[A-Za-z0-9_-]{8,80}', event_id):
+        raise ValueError('Invalid event_id')
+    course_id = text(raw.get('course_id'), 'course_id', 3)
+    if not re.fullmatch(r'[CIAM]\d{2}', course_id):
+        raise ValueError('Invalid course_id')
+    searched_at = text(raw.get('searched_at'), 'searched_at', 50)
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})', searched_at):
+        raise ValueError('searched_at must include a timezone')
+    datetime.fromisoformat(searched_at.replace('Z', '+00:00'))
+    tz = text(raw.get('timezone'), 'timezone', 80)
+    try:
+        ZoneInfo(tz)
+    except (ZoneInfoNotFoundError, ValueError):
+        raise ValueError('Unknown timezone') from None
+    if raw.get('source_platform') != 'ipas-ai-learning':
+        raise ValueError('Unknown source_platform')
+    return {
+        'schema_version': 1, 'event_id': event_id, 'searched_at': searched_at,
+        'timezone': tz,
+        'search_keywords': string_list(raw.get('search_keywords'), 'search_keywords', lambda x: text(x, 'keyword', 200), True),
+        'course_id': course_id, 'source_platform': 'ipas-ai-learning',
+        'source_course': text(raw.get('source_course'), 'source_course', 200),
+        'source_course_url': url(raw.get('source_course_url')),
+        'research_question': text(raw.get('research_question'), 'research_question', 4000),
+        'reference_urls': string_list(raw.get('reference_urls'), 'reference_urls', url),
+        'notes': text(raw.get('notes'), 'notes', 4000, True),
+    }
+
+
+def load_events(path):
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError('Export is larger than 5 MB')
+    payload = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(payload, dict):
+        raise ValueError('Expected an export object')
+    if payload.get('format') == 'ai-learning-research':
+        bundle = payload
+    elif type(payload.get('version')) is int and payload['version'] == 1:
+        if 'research' not in payload:
+            raise ValueError('This legacy backup has no research records; export records from the research page')
+        bundle = payload['research']
+    else:
+        raise ValueError('Unsupported export format')
+    if not isinstance(bundle, dict) or type(bundle.get('schema_version')) is not int or bundle['schema_version'] != 1 or not isinstance(bundle.get('events'), list) or len(bundle['events']) > 1000:
+        raise ValueError('Invalid research bundle or more than 1000 events')
+    events = {}
+    for raw in bundle['events']:
+        event = validate_event(raw)
+        previous = events.get(event['event_id'])
+        if previous is not None and previous != event:
+            raise ValueError('Conflicting duplicate event IDs in export')
+        events[event['event_id']] = event
+    return list(events.values())
+
+
+def digest(event):
+    return hashlib.sha256(json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def frontmatter(properties):
+    return '---\n' + ''.join(f'{key}: {json.dumps(value, ensure_ascii=False)}\n' for key, value in properties.items()) + '---\n\n'
+
+
+def markdown(value):
+    return re.sub(r'([\\`*_{}\[\]<>#|])', r'\\\1', value)
+
+
+def safe_path(root, relative):
+    path = root / relative
+    for component in [path, *path.parents]:
+        if component == root:
+            break
+        if component.is_symlink():
+            raise ValueError('A destination path contains a symbolic link')
+        if component != path and component.exists() and not component.is_dir():
+            raise ValueError('A destination parent is not a directory')
+    if path.exists() and not path.is_file():
+        raise ValueError('A destination is not a regular file')
+    return path
+
+
+def property_value(path, key):
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError('Existing destination is unexpectedly large')
+    source = path.read_text(encoding='utf-8')
+    if not source.startswith('---\n') or '\n---\n' not in source[4:]:
+        return None
+    header = source[4:].split('\n---\n', 1)[0]
+    match = re.search(r'^' + re.escape(key) + r': (.+)$', header, re.M)
+    if not match:
+        return None
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return None
+
+
+def plan_import(events, root):
+    pending = {}
+    skipped = 0
+    now = datetime.now(timezone.utc).isoformat()
+
+    def add(relative, content, identity_key, identity):
+        nonlocal skipped
+        path = safe_path(root, relative)
+        if path.exists():
+            if property_value(path, identity_key) != identity:
+                raise ValueError('Existing destination conflicts with imported data; no files were changed')
+            skipped += 1
+            return
+        if relative in pending:
+            return
+        pending[relative] = content
+
+    for event in events:
+        event_hash = digest(event)
+        relative = f"00-inbox/learning-events/{event['event_id']}.md"
+        path = safe_path(root, relative)
+        if path.exists():
+            if property_value(path, 'source_event_sha256') != event_hash:
+                raise ValueError('An event ID exists with different content; no files were changed')
+            skipped += 1
+            continue
+        course_link = f"05-knowledge/booklets/courses/ipas-{event['course_id']}"
+        course_properties = {'type': 'course-source', 'course_id': event['course_id'], 'source_platform': event['source_platform'], 'title': event['source_course'], 'url': event['source_course_url'], 'source_repository': REPOSITORY, 'created': now, 'tags': ['learning', 'course']}
+        add(course_link+'.md', frontmatter(course_properties)+'# '+markdown(event['source_course'])+'\n\n'+f"[課程來源](<{event['source_course_url']}>)\n\n研究紀錄會透過此頁的反向連結彙整。\n", 'course_id', event['course_id'])
+        references = []
+        for reference in event['reference_urls']:
+            source_id = hashlib.sha256(reference.encode()).hexdigest()[:24]
+            link = f'05-knowledge/booklets/reference/source-{source_id}'
+            properties = {'type': 'url-bookmark', 'category': 'reference', 'url': reference, 'domain': urlsplit(reference).hostname, 'date_saved': now[:10], 'status': 'unread', 'tags': ['learning', 'reference']}
+            add(link+'.md', frontmatter(properties)+'# 參考來源\n\n'+f'[開啟來源](<{reference}>)\n\n此頁僅登錄來源，尚未擷取或查核網頁內容。\n', 'url', reference)
+            references.append(f'- [[{link}]]')
+        properties = {'type': 'learning-search-event', **event, 'imported_at': now, 'source_event_sha256': event_hash, 'source_repository': REPOSITORY, 'status': 'captured', 'tags': ['learning', 'research'], 'course_note': f'[[{course_link}]]'}
+        body = '# '+markdown(event['research_question'])+'\n\n## 搜尋情境\n\n'
+        body += '- 搜尋時間：'+markdown(event['searched_at'])+'\n- 時區：'+markdown(event['timezone'])+'\n- 關鍵字：'+markdown('、'.join(event['search_keywords']))+f'\n- 課程：[[{course_link}]]\n'
+        body += '\n## 研究問題\n\n'+markdown(event['research_question'])+'\n\n## 參考來源\n\n'+('\n'.join(references) if references else '尚未加入參考網址。')+'\n'
+        if event['notes']:
+            body += '\n## 原始筆記\n\n'+markdown(event['notes'])+'\n'
+        pending[relative] = frontmatter(properties)+body
+    return pending, skipped
+
+
+def import_file(export, vault, dry_run=False):
+    root = vault.resolve(strict=True)
+    if not root.is_dir() or not ((root/'.obsidian').is_dir() or (root/'COG-VERSION').is_file()):
+        raise ValueError('Destination must be an existing Obsidian/COG Vault')
+    events = load_events(export)
+    pending, skipped = plan_import(events, root)
+    created = []
+    if not dry_run:
+        try:
+            for relative, content in pending.items():
+                path = safe_path(root, relative)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with path.open('x', encoding='utf-8') as output:
+                    created.append(path)
+                    output.write(content)
+        except Exception:
+            # Only remove files exclusively created by this invocation.
+            for path in reversed(created):
+                path.unlink()
+            raise
+    return {'events': len(events), 'new_files': len(pending), 'skipped': skipped, 'dry_run': dry_run}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('export', type=Path, help='Research JSON or full Learning Hub backup')
+    parser.add_argument('--vault', required=True, type=Path, help='Existing Vault root')
+    parser.add_argument('--dry-run', action='store_true', help='Validate and preview counts without writing')
+    args = parser.parse_args()
+    try:
+        print(json.dumps(import_file(args.export, args.vault, args.dry_run), ensure_ascii=False))
+    except (ValueError, OSError, UnicodeError) as error:
+        print('Import failed: '+str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
