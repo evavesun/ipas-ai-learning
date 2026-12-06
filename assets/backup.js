@@ -16,7 +16,7 @@
       targets: Object.fromEntries(context.certIds.filter(id => typeof h.targets?.[id] === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(h.targets[id])).map(id => [id, h.targets[id]])),
       booked: Object.fromEntries(context.certIds.map(id => [id, h.booked?.[id] === true])),
       hours: Number.isFinite(Number(h.hours)) ? Math.min(40, Math.max(1, Math.round(Number(h.hours) || 8))) : 8,
-      review: Object.fromEntries(Object.entries(object(h.review) ? h.review : {}).filter(([k, v]) => /^(?:[0-9]|C0[234]-(?:[0-9]|1[0-4]))$/.test(k) && typeof v?.date === 'string' && typeof v?.signature === 'string').map(([k, v]) => [k, {date: v.date.slice(0, 20), signature: v.signature.slice(0, 100)}]))
+      review: Object.fromEntries(Object.entries(object(h.review) ? h.review : {}).filter(([k, v]) => /^(?:[0-9]|C0[2-8]-(?:[0-9]|1[0-4]))$/.test(k) && typeof v?.date === 'string' && typeof v?.signature === 'string').map(([k, v]) => [k, {date: v.date.slice(0, 20), signature: v.signature.slice(0, 100)}]))
     };
     const writes = Object.entries(p.day1).filter(([k]) => ['done', 'answers', 'unsure', 'submitted'].includes(k)).map(([k, v]) => ['ipas.d1.'+k, JSON.stringify(v)]);
     if (p.core !== undefined) {
