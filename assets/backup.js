@@ -42,6 +42,7 @@
       if (new TextEncoder().encode(serialized).length > 2000000) throw Error('合併後的研究紀錄超過儲存上限。');
       writes.push([research.KEY, serialized]);
     }
+    if(p.aibMock!==undefined){if(!context.mockAPI)throw Error('此版本無法驗證模考備份。');const mock=context.mockAPI.validate(p.aibMock);writes.push([context.mockAPI.KEY,JSON.stringify(mock)]);}
     writes.push(['aihub.v1', JSON.stringify(hub)]);
     return {hub, writes};
   }
