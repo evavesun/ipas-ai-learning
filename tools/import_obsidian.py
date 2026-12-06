@@ -4,6 +4,7 @@ import argparse, hashlib, json, os, re, tempfile, time
 from pathlib import Path
 from urllib.parse import urlsplit
 from datetime import datetime
+from import_learning_events import validate_event, digest as event_digest, note_path as learning_note_path, note_title, property_value
 
 PREFIX = "05-knowledge/learning"
 PATTERN = re.compile(r"ai-learning-obsidian(?: \(\d+\)|-\d+)?\.json$")
@@ -80,6 +81,7 @@ def plan(payload):
         r=payload["research"]; check(isinstance(r,dict) and r.get("schema_version")==1 and isinstance(r.get("events"),list) and len(r["events"])<=1000,"Invalid private events")
         seen={}
         for e in r["events"]:
+            e=validate_event(e)
             check(isinstance(e,dict),"Invalid event"); i=txt(e.get("event_id"),84); c=txt(e.get("course_id"),3)
             check(re.fullmatch(r"lr-[A-Za-z0-9_-]{8,80}",i) and COURSE.fullmatch(c),"Invalid event ID")
             check(i not in seen or seen[i]==e,"Conflicting event"); seen[i]=e
@@ -89,7 +91,8 @@ def plan(payload):
             for x in keys: txt(x,200)
             src=url(e.get("source_course_url")); source=txt(e.get("source_course"),200)
             if c not in courses and f"courses/{c}.md" not in notes: notes[f"courses/{c}.md"]=fm({"type":"ai-learning-course","course_id":c})+"# "+md(source)+"\n\n[課程來源](<"+src+">)\n"
-            notes[f"research-events/{c}/{i}.md"]=fm({"type":"ai-learning-event","event_id":i,"course_id":c,"searched_at":ts,"tags":["ai-learning","research"]})+"# "+md(q)+"\n\n課程："+note_link(f"courses/{c}.md",source)+"\n\n關鍵字："+md("、".join(keys))+"\n\n## 原始筆記\n\n"+md(txt(e.get("notes","")))+"\n\n## 參考來源\n\n"+"\n".join("- "+note_link(ref(u)) for u in urls)+"\n"
+            rel=learning_note_path(e).removeprefix(PREFIX+"/") if e['schema_version']==2 else f"research-events/{c}/{i}/{note_title(q)}.md"
+            notes[rel]=fm({"type":"learning-search-event","title":q,**e,"source_event_sha256":event_digest(e),"tags":["ai-learning","research"]})+"# "+md(q)+"\n\n課程："+note_link(f"courses/{c}.md",source)+"\n\n關鍵字："+md("、".join(keys))+"\n\n## 原始筆記\n\n"+md(txt(e.get("notes","")))+"\n\n## 參考來源\n\n"+"\n".join("- "+note_link(ref(u)) for u in urls)+"\n"
     notes.update(refs)
     return notes
 
@@ -110,6 +113,8 @@ def import_one(path,root,dry=False):
         p=safe(root,rel); content=body+"\n<!-- ai-learning-generated-sha256: "+sha(body.encode())+" -->\n"
         if p.exists():
             prev=p.read_text(encoding="utf-8")
+            identity=re.search(r'^source_event_sha256: "([0-9a-f]{64})"$',body,re.M)
+            if identity and property_value(p,'source_event_sha256')==identity[1]: counts['unchanged']+=1; continue
             if prev==content: counts["unchanged"]+=1; continue
             rest,sep,marker=prev.rpartition("\n<!-- ai-learning-generated-sha256: ")
             m=re.fullmatch(r"([0-9a-f]{64}) -->\n",marker)

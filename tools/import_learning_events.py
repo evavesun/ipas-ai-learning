@@ -9,11 +9,13 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 MAX_BYTES = 5_000_000
 REPOSITORY = 'https://github.com/evavesun/ipas-ai-learning'
+BRANCHES = {'C': ('common-core', '共同核心'), 'I': ('ipas', 'iPAS專屬'), 'A': ('aws', 'AWS專屬'), 'M': ('microsoft', 'Microsoft專屬'), 'B':('aws-aib','AWS AIB專屬')}
 
 
 def text(value, label, limit, optional=False):
@@ -43,13 +45,13 @@ def string_list(value, label, validator, required=False):
 
 
 def validate_event(raw):
-    if not isinstance(raw, dict) or type(raw.get('schema_version')) is not int or raw['schema_version'] != 1:
+    if not isinstance(raw, dict) or type(raw.get('schema_version')) is not int or raw['schema_version'] not in {1, 2}:
         raise ValueError('Unsupported event schema_version')
     event_id = text(raw.get('event_id'), 'event_id', 84)
     if not re.fullmatch(r'lr-[A-Za-z0-9_-]{8,80}', event_id):
         raise ValueError('Invalid event_id')
     course_id = text(raw.get('course_id'), 'course_id', 3)
-    if not re.fullmatch(r'[CIAM]\d{2}', course_id):
+    if not re.fullmatch(r'[CIAMB]\d{2}', course_id):
         raise ValueError('Invalid course_id')
     searched_at = text(raw.get('searched_at'), 'searched_at', 50)
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})', searched_at):
@@ -62,8 +64,8 @@ def validate_event(raw):
         raise ValueError('Unknown timezone') from None
     if raw.get('source_platform') != 'ipas-ai-learning':
         raise ValueError('Unknown source_platform')
-    return {
-        'schema_version': 1, 'event_id': event_id, 'searched_at': searched_at,
+    event = {
+        'schema_version': raw['schema_version'], 'event_id': event_id, 'searched_at': searched_at,
         'timezone': tz,
         'search_keywords': string_list(raw.get('search_keywords'), 'search_keywords', lambda x: text(x, 'keyword', 200), True),
         'course_id': course_id, 'source_platform': 'ipas-ai-learning',
@@ -73,6 +75,43 @@ def validate_event(raw):
         'reference_urls': string_list(raw.get('reference_urls'), 'reference_urls', url),
         'notes': text(raw.get('notes'), 'notes', 4000, True),
     }
+    if raw['schema_version'] == 2:
+        if raw.get('learning_branch') != BRANCHES[course_id[0]][0] or raw.get('curriculum_id') != 'ai-professional-learning-hub' or raw.get('curriculum_mapping_status') != 'platform-planning':
+            raise ValueError('Invalid learning branch or curriculum source')
+        event.update({'learning_branch': raw['learning_branch'], 'curriculum_id': raw['curriculum_id'], 'curriculum_version': text(raw.get('curriculum_version'), 'curriculum_version', 100), 'curriculum_mapping_status': 'platform-planning'})
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}\.\d+', event['curriculum_version']):
+            raise ValueError('Invalid curriculum_version')
+        for track in ['ipas', 'aws', 'microsoft']:
+            event[track+'_objectives'] = string_list(raw.get(track+'_objectives'), 'objectives', lambda x: text(x, 'objective', 100))
+            event[track+'_syllabus_version'] = text(raw.get(track+'_syllabus_version'), 'syllabus_version', 200)
+        if 'aib_objectives' in raw or 'aib_syllabus_version' in raw or course_id[0] == 'B':
+            event['aib_objectives'] = string_list(raw.get('aib_objectives'), 'aib_objectives', lambda x:text(x,'objective',100))
+            event['aib_syllabus_version'] = text(raw.get('aib_syllabus_version'),'aib_syllabus_version',200)
+    return event
+
+
+def note_folder(event):
+    if event['schema_version'] == 2:
+        return f"05-knowledge/learning/{BRANCHES[event['course_id'][0]][1]}/{event['course_id']}"
+    return '00-inbox/learning-events'
+
+
+def note_title(question):
+    replacements = str.maketrans(dict(zip('/\\:*?"<>|#[]^', '／＼：＊？＂＜＞｜＃［］＾')))
+    clean = re.sub(r' +', ' ', re.sub(r'[\r\n\t]+', ' ', unicodedata.normalize('NFC', question).translate(replacements))).strip()
+    title = ''
+    for char in clean:
+        if len((title+char).encode('utf-8')) > 180:
+            break
+        title += char
+    title = title.rstrip('. ') or '研究問題'
+    if re.match(r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)', title, re.I):
+        title = '＿'+title
+    return title
+
+
+def note_path(event):
+    return f"{note_folder(event)}/{event['event_id']}/{note_title(event['research_question'])}.md"
 
 
 def load_events(path):
@@ -162,15 +201,27 @@ def plan_import(events, root):
 
     for event in events:
         event_hash = digest(event)
-        relative = f"00-inbox/learning-events/{event['event_id']}.md"
+        relative = note_path(event)
         path = safe_path(root, relative)
-        if path.exists():
-            if property_value(path, 'source_event_sha256') != event_hash:
+        legacy = safe_path(root, f"{note_folder(event)}/{event['event_id']}.md")
+        existing = {candidate for candidate in [legacy, path] if candidate.exists()}
+        record_dir = path.parent
+        if record_dir.is_dir():
+            for candidate in record_dir.glob('*.md'):
+                candidate = safe_path(root, str(candidate.relative_to(root)))
+                if property_value(candidate, 'event_id') == event['event_id']:
+                    existing.add(candidate)
+        if len(existing) > 1:
+            raise ValueError('Multiple notes already exist for this event; no files were changed')
+        event_exists = bool(existing)
+        if event_exists:
+            if property_value(next(iter(existing)), 'source_event_sha256') != event_hash:
                 raise ValueError('An event ID exists with different content; no files were changed')
             skipped += 1
-            continue
-        course_link = f"05-knowledge/booklets/courses/ipas-{event['course_id']}"
+        course_link = f"{note_folder(event)}/_index" if event['schema_version'] == 2 else f"05-knowledge/booklets/courses/ipas-{event['course_id']}"
         course_properties = {'type': 'course-source', 'course_id': event['course_id'], 'source_platform': event['source_platform'], 'title': event['source_course'], 'url': event['source_course_url'], 'source_repository': REPOSITORY, 'created': now, 'tags': ['learning', 'course']}
+        if event['schema_version'] == 2:
+            course_properties.update({key: value for key, value in event.items() if key.startswith(('curriculum_', 'learning_branch')) or key.endswith(('_objectives', '_syllabus_version'))})
         add(course_link+'.md', frontmatter(course_properties)+'# '+markdown(event['source_course'])+'\n\n'+f"[課程來源](<{event['source_course_url']}>)\n\n研究紀錄會透過此頁的反向連結彙整。\n", 'course_id', event['course_id'])
         references = []
         for reference in event['reference_urls']:
@@ -179,13 +230,16 @@ def plan_import(events, root):
             properties = {'type': 'url-bookmark', 'category': 'reference', 'url': reference, 'domain': urlsplit(reference).hostname, 'date_saved': now[:10], 'status': 'unread', 'tags': ['learning', 'reference']}
             add(link+'.md', frontmatter(properties)+'# 參考來源\n\n'+f'[開啟來源](<{reference}>)\n\n此頁僅登錄來源，尚未擷取或查核網頁內容。\n', 'url', reference)
             references.append(f'- [[{link}]]')
-        properties = {'type': 'learning-search-event', **event, 'imported_at': now, 'source_event_sha256': event_hash, 'source_repository': REPOSITORY, 'status': 'captured', 'tags': ['learning', 'research'], 'course_note': f'[[{course_link}]]'}
+        properties = {'type': 'learning-search-event', 'title': event['research_question'], **event, 'imported_at': now, 'source_event_sha256': event_hash, 'source_repository': REPOSITORY, 'status': 'captured', 'tags': ['learning', 'research'], 'course_note': f'[[{course_link}]]'}
+        if event['schema_version'] == 2:
+            properties['curriculum_note'] = f"[[05-knowledge/learning/課綱版本/{event['curriculum_version']}]]"
         body = '# '+markdown(event['research_question'])+'\n\n## 搜尋情境\n\n'
         body += '- 搜尋時間：'+markdown(event['searched_at'])+'\n- 時區：'+markdown(event['timezone'])+'\n- 關鍵字：'+markdown('、'.join(event['search_keywords']))+f'\n- 課程：[[{course_link}]]\n'
         body += '\n## 研究問題\n\n'+markdown(event['research_question'])+'\n\n## 參考來源\n\n'+('\n'.join(references) if references else '尚未加入參考網址。')+'\n'
         if event['notes']:
             body += '\n## 原始筆記\n\n'+markdown(event['notes'])+'\n'
-        pending[relative] = frontmatter(properties)+body
+        if not event_exists:
+            pending[relative] = frontmatter(properties)+body
     return pending, skipped
 
 
@@ -194,6 +248,12 @@ def import_file(export, vault, dry_run=False):
     if not root.is_dir() or not ((root/'.obsidian').is_dir() or (root/'COG-VERSION').is_file()):
         raise ValueError('Destination must be an existing Obsidian/COG Vault')
     events = load_events(export)
+    for event in events:
+        if event['schema_version'] == 2:
+            snapshot = safe_path(root, f"05-knowledge/learning/課綱版本/{event['curriculum_version']}.md")
+            course_index = safe_path(root, note_folder(event)+'/_index.md')
+            if not snapshot.is_file() or not course_index.is_file():
+                raise ValueError('Run setup_learning_curriculum.py for this curriculum version before importing mapped events')
     pending, skipped = plan_import(events, root)
     created = []
     if not dry_run:
