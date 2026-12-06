@@ -142,7 +142,7 @@ class ImportTests(unittest.TestCase):
 
     def test_curriculum_setup_and_shared_course_indexes_are_idempotent(self):
         manifest = Path(__file__).parents[1]/'tools/learning-curriculum.json'
-        self.assertEqual(setup(self.vault, manifest)['new_indexes'], 36)
+        self.assertEqual(setup(self.vault, manifest)['new_indexes'], 43)
         before = self.notes()
         self.assertEqual(setup(self.vault, manifest)['new_indexes'], 0)
         self.assertEqual(before, self.notes())

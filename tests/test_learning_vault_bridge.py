@@ -10,6 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).parents[1]/'tools'))
 from import_learning_events import digest, frontmatter
 from learning_vault_bridge import handler_for, trash_event, valid_origin
+import import_obsidian
+from import_learning_events import validate_event, note_path
 
 
 class BridgeTests(unittest.TestCase):
@@ -122,6 +124,27 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(valid_origin('http://127.0.0.1:8765'),'http://127.0.0.1:8765')
         for invalid in ['*','http://remote.example','https://example.com/path','https://user:pass@example.com']:
             with self.assertRaises(ValueError):valid_origin(invalid)
+
+    def test_archive_imported_events_use_verified_identity_and_can_be_trashed(self):
+        event={'schema_version':1,'event_id':'lr-archive-test-001','searched_at':'2026-12-06T10:30:00+08:00','timezone':'Asia/Taipei','search_keywords':['測試'],'course_id':'B01','source_platform':'ipas-ai-learning','source_course':'AIB 課程','source_course_url':'https://example.com/course','research_question':'AIB 研究問題？','reference_urls':[],'notes':'手動內容'}
+        event=validate_event(event)
+        payload={'format':'ai-learning-obsidian','schema_version':1,'topics':[],'edges':[],'research':{'schema_version':1,'events':[event]}}
+        export=Path(self.temp.name)/'archive.json';export.write_text(json.dumps(payload))
+        root=self.root/'05-knowledge/learning'
+        result=import_obsidian.import_one(export,root)
+        self.assertGreater(result['new'],0)
+        request={'vault':self.root.name,'schema_version':1,'course_id':'B01','event_id':event['event_id'],'source_event_sha256':digest(event)}
+        self.assertEqual(trash_event(self.root,request)['moved'],1)
+        self.assertTrue((root/'courses/B01.md').exists())
+
+    def test_archive_import_preserves_existing_direct_note_with_matching_identity(self):
+        event={'schema_version':2,'event_id':'lr-archive-match-001','searched_at':'2026-12-06T10:30:00+08:00','timezone':'Asia/Taipei','search_keywords':['測試'],'course_id':'B01','source_platform':'ipas-ai-learning','source_course':'AIB 課程','source_course_url':'https://example.com/course','research_question':'AIB 研究問題？','reference_urls':[],'notes':'原始內容','learning_branch':'aws-aib','curriculum_id':'ai-professional-learning-hub','curriculum_version':'2026-12-06.2','curriculum_mapping_status':'platform-planning','ipas_objectives':[],'aws_objectives':[],'microsoft_objectives':[],'aib_objectives':['1.1'],'ipas_syllabus_version':'1','aws_syllabus_version':'1','microsoft_syllabus_version':'1','aib_syllabus_version':'1'}
+        path=self.root/note_path(event);path.parent.mkdir(parents=True)
+        content=frontmatter({'type':'learning-search-event',**event,'source_event_sha256':digest(event)})+'使用者的補充內容'
+        path.write_text(content)
+        export=Path(self.temp.name)/'archive.json';export.write_text(json.dumps({'format':'ai-learning-obsidian','schema_version':1,'topics':[],'edges':[],'research':{'schema_version':1,'events':[event]}}))
+        import_obsidian.import_one(export,self.root/'05-knowledge/learning')
+        self.assertEqual(path.read_text(),content)
 
 
 if __name__=='__main__':unittest.main()

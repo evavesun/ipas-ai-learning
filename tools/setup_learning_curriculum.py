@@ -22,7 +22,7 @@ def setup(vault, manifest, dry_run=False):
         raise ValueError('Invalid curriculum identity')
     courses = data['courses']
     certs = {cert['id']: cert for cert in data['certs']}
-    if len(courses) != 30 or len({c['id'] for c in courses}) != 30 or any(not re.fullmatch(r'[CIAM]\d{2}', c['id']) for c in courses):
+    if not 1 <= len(courses) <= 500 or len({c['id'] for c in courses}) != len(courses) or any(not re.fullmatch(r'[CIAMB]\d{2}', c['id']) for c in courses):
         raise ValueError('Invalid course catalog')
     for course in courses:
         if not isinstance(course.get('title'), str) or any(not isinstance(course.get(key), list) for key in ['ipas','aws','ms']):
@@ -45,6 +45,8 @@ def setup(vault, manifest, dry_run=False):
     branch_links = []
     for prefix, (branch_id, branch_name) in BRANCHES.items():
         branch_courses = [course for course in courses if course['id'].startswith(prefix)]
+        if not branch_courses:
+            continue
         branch_links.append(f'- [[{base}/{branch_name}/_index|{branch_name}]]')
         course_links = []
         for course in branch_courses:
@@ -53,7 +55,7 @@ def setup(vault, manifest, dry_run=False):
             course_links.append(f'- [[{link}|{markdown(title)}]]')
             properties = {**common, 'type': 'learning-course', 'learning_branch': branch_id, 'course_id': course['id'], 'title': course['title'], 'topics': course['topics'], 'published': bool(course.get('url'))}
             rows = []
-            for track, field in [('ipas','ipas'), ('aws','aws'), ('microsoft','ms')]:
+            for track, field in [('ipas','ipas'), ('aws','aws'), ('microsoft','ms'), *([('aib','aib')] if 'aib' in certs else [])]:
                 cert = certs[field]
                 properties[track+'_objectives'] = course[field]
                 properties[track+'_syllabus_version'] = cert['version']
@@ -68,10 +70,10 @@ def setup(vault, manifest, dry_run=False):
     root_body = '# 課程學習\n\n課程結構沿用 Learning Hub；跨證照共用課程保留一份，以 Properties 記錄各路徑對應碼與版本。\n\n'+'\n'.join(branch_links)+'\n'
     root_body += '\n## 使用方式\n\n網站選擇課程後，使用「儲存並送到 Obsidian」建立筆記。平台課綱版本與官方證照版本分開記錄，舊版研究資料不補造歷史對應。\n'
     add(base+'/_index.md', {**common, 'type': 'learning-index'}, root_body)
-    snapshot = '# 平台課綱結構 '+curriculum['version']+'\n\n此版本記錄平台的課程分類與考綱對照，未獨立驗證官方考綱完整性。\n\n| 課程 | 分支 | iPAS | AWS | Microsoft |\n|---|---|---|---|---|\n'
+    snapshot = '# 平台課綱結構 '+curriculum['version']+'\n\n此版本記錄平台的課程分類與考綱對照，未獨立驗證官方考綱完整性。\n\n| 課程 | 分支 | iPAS | AWS AIF | Microsoft | AWS AIB |\n|---|---|---|---|---|---|\n'
     for course in courses:
         branch = BRANCHES[course['id'][0]][1]
-        snapshot += '| [[%s/%s/%s/_index\|%s]] | %s | %s | %s | %s |\n' % (base, branch, course['id'], markdown(course['id']+' '+course['title']), branch, '、'.join(course['ipas']), '、'.join(course['aws']), '、'.join(course['ms']))
+        snapshot += '| [[%s/%s/%s/_index\|%s]] | %s | %s | %s | %s | %s |\n' % (base, branch, course['id'], markdown(course['id']+' '+course['title']), branch, '、'.join(course['ipas']), '、'.join(course['aws']), '、'.join(course['ms']), '、'.join(course.get('aib',[])))
     add(snapshot_link+'.md', {**common, 'type': 'curriculum-snapshot', 'source_catalog_sha256': catalog_hash}, snapshot)
     created = []
     if not dry_run:

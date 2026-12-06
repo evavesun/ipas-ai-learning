@@ -95,7 +95,7 @@ test('storage failure rolls back partially applied backup values', () => {
   assert.deepEqual(new Map(s.items), original);
 });
 test('course prefixes route to exactly one stable learning branch', () => {
-  for (const [id, branch] of [['C01','共同核心'],['I01','iPAS專屬'],['A01','AWS專屬'],['M01','Microsoft專屬']]) {
+  for (const [id, branch] of [['C01','共同核心'],['I01','iPAS專屬'],['A01','AWS專屬'],['M01','Microsoft專屬'],['B01','AWS AIB專屬']]) {
     assert.equal(research.notePath(mappedEvent(id)), '05-knowledge/learning/'+branch+'/'+id+'/lr-test-event-001/如何評估分類模型？.md');
   }
   assert.equal(research.notePath(event()), '00-inbox/learning-events/lr-test-event-001/如何評估分類模型？.md');
@@ -127,7 +127,7 @@ test('native URI encodes the Vault, branch, complete note and fingerprint', asyn
   assert.equal(uri.hostname, 'new');
   assert.equal(uri.searchParams.get('vault'), '第二大腦');
   assert.equal(uri.searchParams.get('file'), research.notePath(record));
-  assert.match(uri.searchParams.get('content'), /課綱版本\/2026-12-06\.1/);
+  assert.ok(uri.searchParams.get('content').includes('課綱版本/'+catalog.curriculum.version));
   assert.ok(uri.searchParams.get('content').includes('source_event_sha256: "'+await research.eventDigest(record)+'"'));
   assert.match(uri.searchParams.get('content'), /如何評估分類模型/);
   assert.ok(!uri.href.includes('+'), 'spaces use percent encoding for the native URI handler');
@@ -155,4 +155,22 @@ test('installed curriculum manifest matches website course structure', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/learning-curriculum.json'), 'utf8'));
   assert.deepEqual(manifest.courses, catalog.courses);
   assert.deepEqual(manifest.curriculum, catalog.curriculum);
+});
+test('new main catalog retains published core and strategist courses with AIB mappings',()=>{
+  assert.equal(catalog.courses.length,36);
+  assert.equal(catalog.courses.filter(c=>/^C/.test(c.id)&&c.url).length,14);
+  assert.equal(catalog.courses.filter(c=>/^B/.test(c.id)&&c.url).length,6);
+  assert.equal(catalog.certs.length,4);
+  assert.ok(mappedEvent('B01').aib_objectives.length);
+  assert.deepEqual(research.validateEvent(mappedEvent('B01')).aib_objectives,mappedEvent('B01').aib_objectives);
+  const old = mappedEvent(); delete old.aib_objectives; delete old.aib_syllabus_version;
+  assert.deepEqual(research.validateEvent(old),old);
+});
+test('backup retains main branch multi-answer grading, C14 review keys and research mastery',()=>{
+  const s=storage(), current={...context,coreMeta:{B01:{sections:1,questions:1,answerSpecs:[{count:4,multi:2}]}}};
+  const p={...legacy(),hub:{review:{'C14-14':{date:'2026-12-06',signature:'test'}}},core:{B01:{done:{},answers:{0:[0,2]},unsure:{},submitted:true,history:[]}},researchMastery:{'sample-topic':4}};
+  backup.apply(s,backup.prepare(p,current,s,research).writes);
+  assert.deepEqual(JSON.parse(s.getItem('aihub.core.B01')).answers,{0:[0,2]});
+  assert.equal(JSON.parse(s.getItem('aihub.v1')).review['C14-14'].signature,'test');
+  assert.equal(JSON.parse(s.getItem('aihub.research.mastery.v1'))['sample-topic'],4);
 });

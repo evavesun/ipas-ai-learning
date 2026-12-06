@@ -7,7 +7,7 @@
   const KEY = 'aihub.research.v1';
   const MAX_EVENTS = 1000;
   const VAULT_KEY = 'aihub.obsidian.vault';
-  const BRANCHES = {C: {id: 'common-core', name: '共同核心'}, I: {id: 'ipas', name: 'iPAS專屬'}, A: {id: 'aws', name: 'AWS專屬'}, M: {id: 'microsoft', name: 'Microsoft專屬'}};
+  const BRANCHES = {C: {id: 'common-core', name: '共同核心'}, I: {id: 'ipas', name: 'iPAS專屬'}, A: {id: 'aws', name: 'AWS專屬'}, M: {id: 'microsoft', name: 'Microsoft專屬'}, B: {id:'aws-aib', name:'AWS AIB專屬'}};
   const object = x => x && typeof x === 'object' && !Array.isArray(x);
   function text(value, label, limit, optional = false) {
     if (optional && value === undefined) return '';
@@ -39,7 +39,7 @@
     const id = text(value.event_id, '紀錄 ID', 84);
     if (!/^lr-[A-Za-z0-9_-]{8,80}$/.test(id)) throw Error('研究紀錄 ID 格式不正確。');
     const course = text(value.course_id, '課程 ID', 3);
-    if (!/^[CIAM]\d{2}$/.test(course)) throw Error('課程 ID 格式不正確。');
+    if (!/^[CIAMB]\d{2}$/.test(course)) throw Error('課程 ID 格式不正確。');
     const timezone = text(value.timezone, '時區', 80);
     try { new Intl.DateTimeFormat('en', {timeZone: timezone}); } catch { throw Error('研究紀錄的時區不正確。'); }
     if (value.source_platform !== 'ipas-ai-learning') throw Error('研究紀錄來源平台不正確。');
@@ -70,6 +70,10 @@
         event[track+'_objectives'] = stringList(value[track+'_objectives'], '課綱對應', x => text(x, '課綱碼', 100));
         event[track+'_syllabus_version'] = text(value[track+'_syllabus_version'], '證照課綱版本', 200);
       }
+      if ('aib_objectives' in value || 'aib_syllabus_version' in value || course[0] === 'B') {
+        event.aib_objectives = stringList(value.aib_objectives, 'AIB 課綱對應', x => text(x, '課綱碼', 100));
+        event.aib_syllabus_version = text(value.aib_syllabus_version, 'AIB 證照課綱版本', 200);
+      }
     }
     return event;
   }
@@ -82,6 +86,8 @@
       result[field+'_objectives'] = course[id].slice();
       result[field+'_syllabus_version'] = cert.version;
     }
+    const aib = certs.find(c => c.id === 'aib');
+    if (aib) { result.aib_objectives = (course.aib || []).slice(); result.aib_syllabus_version = aib.version; }
     return result;
   }
   function noteFolder(raw) {
@@ -123,7 +129,7 @@
     if (event.schema_version === 2) {
       body += '\n## 課綱對應\n\n平台版本：'+markdown(event.curriculum_version)+'。以下為平台規劃對照，尚非官方逐項認證。\n';
       body += '課綱結構：[[05-knowledge/learning/課綱版本/'+event.curriculum_version+']]\n';
-      for (const track of ['ipas','aws','microsoft']) if (event[track+'_objectives'].length) body += '- '+track+': '+markdown(event[track+'_objectives'].join('、'))+'（'+markdown(event[track+'_syllabus_version'])+'）\n';
+      for (const track of ['ipas','aws','microsoft','aib']) if (event[track+'_objectives']?.length) body += '- '+track+': '+markdown(event[track+'_objectives'].join('、'))+'（'+markdown(event[track+'_syllabus_version'])+'）\n';
     }
     body += '\n## 參考來源\n\n'+(event.reference_urls.length ? event.reference_urls.map(u => '- [開啟來源](<'+u+'>)').join('\n') : '尚未加入參考網址。')+'\n';
     if (event.notes) body += '\n## 原始筆記\n\n'+markdown(event.notes)+'\n';
@@ -200,10 +206,10 @@ if (typeof window !== 'undefined') {
       if (draft.vault !== undefined) vault = draft.vault;
       const targetFolder = courseId => '05-knowledge/learning/'+R.BRANCHES[courseId[0]].name+'/'+courseId;
       const selectedCourse = courses.find(c => c.id === selected) || courses[0];
-      const mappingText = course => [['iPAS',course.ipas],['AWS',course.aws],['Microsoft',course.ms]].filter(([,ids])=>ids.length).map(([name,ids])=>name+' '+ids.join('、')).join(' · ');
+      const mappingText = course => [['iPAS',course.ipas],['AWS AIF',course.aws],['Microsoft',course.ms],['AWS AIB',course.aib||[]]].filter(([,ids])=>ids.length).map(([name,ids])=>name+' '+ids.join('、')).join(' · ');
       const rows = events.slice().sort((a, b) => Date.parse(b.searched_at) - Date.parse(a.searched_at)).slice(0, limit).map(item => '<li><time datetime="'+escape(item.searched_at)+'">'+escape(new Date(item.searched_at).toLocaleString('zh-TW', {timeZone: item.timezone}))+'<br><small>'+escape(item.timezone)+'</small></time><div><small>'+escape(item.course_id+' '+item.source_course)+'</small><details><summary>'+escape(item.research_question)+'</summary><p>關鍵字：'+escape(item.search_keywords.join('、'))+'</p><p><a href="'+escape(item.source_course_url)+'">課程來源</a></p>'+item.reference_urls.map(u => '<p><a href="'+escape(u)+'" target="_blank" rel="noopener">'+escape(u)+'</a></p>').join('')+(item.notes?'<p class="research-notes">'+escape(item.notes)+'</p>':'')+'</details><p class="research-target">'+escape(R.noteFolder(item))+'</p><button data-obsidian-event="'+escape(item.event_id)+'">送到 Obsidian</button> <button data-delete-event="'+escape(item.event_id)+'">刪除紀錄</button></div></li>').join('');
       return '<div class="top"><div><div class="eyebrow">LEARNING RESEARCH</div><h1>研究紀錄</h1><p>記下搜尋目的、課程與來源，匯出後可整理到 Obsidian。</p></div></div>'+
-        '<section class="panel"><h2>新增研究紀錄</h2><p class="muted">完成表單後才會儲存。紀錄僅保存在這個瀏覽器，請定期匯出。</p>'+
+        (window.ResearchArchive?ResearchArchive.page(courses,courseId):'<section class="panel"><h2>個人學習研究中心</h2><p>研究目錄暫時無法載入，原有教材與個人紀錄仍可使用。</p><a href="pages/research-day01-20261206.html">開啟完整 Day 1 互動研究教材 →</a></section>')+'<section class="panel"><h2>新增研究紀錄</h2><p class="muted">完成表單後才會儲存。紀錄僅保存在這個瀏覽器，請定期匯出。</p>'+
         '<form id="research-form"><div class="research-fields"><label for="research-course">來源課程<select id="research-course" name="course_id">'+courses.map(c => '<option value="'+escape(c.id)+'" '+(c.id===selected?'selected':'')+'>'+escape(c.id+' '+c.title)+(c.url?'':'（規劃中）')+'</option>').join('')+'</select></label>'+
         '<label for="research-keywords">搜尋關鍵字<input id="research-keywords" name="keywords" type="text" required maxlength="4000" value="'+escape(draft.keywords)+'" placeholder="例如：RAG 評估、Recall" aria-describedby="keywords-help"><small id="keywords-help">多個詞組以逗號或頓號分隔。</small></label></div>'+
         '<label for="research-question">研究問題<textarea id="research-question" name="question" rows="3" required maxlength="4000" placeholder="這次搜尋想解決什麼問題？">'+escape(draft.question)+'</textarea></label>'+
@@ -216,6 +222,7 @@ if (typeof window !== 'undefined') {
         '<dialog id="research-delete-dialog" aria-labelledby="delete-heading"><h2 id="delete-heading">刪除研究紀錄</h2><p id="delete-question"></p><label class="delete-option"><input id="delete-obsidian" type="checkbox">同時刪除 Obsidian 筆記</label><p id="delete-connection"></p><p id="delete-error" class="research-error" role="alert"></p><div class="row"><button id="delete-cancel" type="button">取消</button><button id="delete-confirm" type="button">確認刪除</button></div></dialog>';
     }
     function bind(app, courses, render, context) {
+      if(window.ResearchArchive) ResearchArchive.bind(app,courses);
       const form = app.querySelector('#research-form');
       const dialog = app.querySelector('#research-delete-dialog');
       dialog.addEventListener('cancel', event => { if (deleting) event.preventDefault(); });
@@ -277,7 +284,7 @@ if (typeof window !== 'undefined') {
         const course = courses.find(c => c.id === values.get('course_id'));
         if (course) {
           app.querySelector('#research-target').textContent = '筆記位置：05-knowledge/learning/'+R.BRANCHES[course.id[0]].name+'/'+course.id;
-          app.querySelector('#research-mapping').textContent = '課綱對應：'+[['iPAS',course.ipas],['AWS',course.aws],['Microsoft',course.ms]].filter(([,ids])=>ids.length).map(([name,ids])=>name+' '+ids.join('、')).join(' · ');
+          app.querySelector('#research-mapping').textContent = '課綱對應：'+[['iPAS',course.ipas],['AWS AIF',course.aws],['Microsoft',course.ms],['AWS AIB',course.aib||[]]].filter(([,ids])=>ids.length).map(([name,ids])=>name+' '+ids.join('、')).join(' · ');
         }
       });
       form.addEventListener('change', event => {

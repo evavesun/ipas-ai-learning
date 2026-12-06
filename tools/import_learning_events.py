@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 MAX_BYTES = 5_000_000
 REPOSITORY = 'https://github.com/evavesun/ipas-ai-learning'
-BRANCHES = {'C': ('common-core', '共同核心'), 'I': ('ipas', 'iPAS專屬'), 'A': ('aws', 'AWS專屬'), 'M': ('microsoft', 'Microsoft專屬')}
+BRANCHES = {'C': ('common-core', '共同核心'), 'I': ('ipas', 'iPAS專屬'), 'A': ('aws', 'AWS專屬'), 'M': ('microsoft', 'Microsoft專屬'), 'B':('aws-aib','AWS AIB專屬')}
 
 
 def text(value, label, limit, optional=False):
@@ -51,7 +51,7 @@ def validate_event(raw):
     if not re.fullmatch(r'lr-[A-Za-z0-9_-]{8,80}', event_id):
         raise ValueError('Invalid event_id')
     course_id = text(raw.get('course_id'), 'course_id', 3)
-    if not re.fullmatch(r'[CIAM]\d{2}', course_id):
+    if not re.fullmatch(r'[CIAMB]\d{2}', course_id):
         raise ValueError('Invalid course_id')
     searched_at = text(raw.get('searched_at'), 'searched_at', 50)
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})', searched_at):
@@ -84,6 +84,9 @@ def validate_event(raw):
         for track in ['ipas', 'aws', 'microsoft']:
             event[track+'_objectives'] = string_list(raw.get(track+'_objectives'), 'objectives', lambda x: text(x, 'objective', 100))
             event[track+'_syllabus_version'] = text(raw.get(track+'_syllabus_version'), 'syllabus_version', 200)
+        if 'aib_objectives' in raw or 'aib_syllabus_version' in raw or course_id[0] == 'B':
+            event['aib_objectives'] = string_list(raw.get('aib_objectives'), 'aib_objectives', lambda x:text(x,'objective',100))
+            event['aib_syllabus_version'] = text(raw.get('aib_syllabus_version'),'aib_syllabus_version',200)
     return event
 
 

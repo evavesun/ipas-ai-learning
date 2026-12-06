@@ -1,6 +1,6 @@
 # AI Professional Learning Hub
 
-以瀏覽器儲存進度、作答及研究紀錄的個人學習網站。網站為靜態 HTML 與 JavaScript，個人紀錄保存在目前瀏覽器，不會提交到 GitHub。
+以瀏覽器儲存進度、作答及研究紀錄的個人學習網站。保留目前主分支的四張證照、36 門課程、研究知識庫與互動教材。網站為靜態 HTML 與 JavaScript，個人紀錄保存在目前瀏覽器，不會提交到 GitHub。
 
 ## 直接送到 Obsidian
 
@@ -15,7 +15,7 @@ python3 tools/setup_learning_curriculum.py --vault /path/to/vault --dry-run
 python3 tools/setup_learning_curriculum.py --vault /path/to/vault
 ```
 
-會新增 30 個課程索引、4 個分支索引、學習首頁與一份課綱快照。共同核心課程保留一份，Properties 同時記錄 iPAS、AWS、Microsoft 對應；這些是平台規劃對照，沒有宣稱官方考綱已逐項驗證。初始化不覆寫既有索引。
+會新增 36 個課程索引、5 個分支索引、學習首頁與一份課綱快照。共同核心課程保留一份，Properties 同時記錄 iPAS、AWS AIF、Microsoft、AWS AIB 對應；這些是平台規劃對照，沒有宣稱官方考綱已逐項驗證。初始化不覆寫既有索引。
 
 送出前頁面會顯示目標資料夾與課綱碼。瀏覽器可能詢問是否開啟 Obsidian；送出要求不等於已確認寫入，請在 Obsidian 查看結果。筆記檔名使用研究問題，每筆事件有獨立資料夾，讓相同問題的不同研究仍能保留相同標題。不使用覆寫或追加參數。資料較長而超過本版 URI 上限時，完整紀錄仍留在瀏覽器，可改用 JSON 匯入。
 
@@ -108,3 +108,7 @@ python3 -B -m unittest discover -s tests -p 'test_*.py'
 請定期下載備份；清除網站資料、使用不同瀏覽器或更換網址都可能讀不到原紀錄。JSON 匯出與 Vault 筆記可能含私人資料，請存放於自己的裝置。網站 Repository 的 `.gitignore` 已排除常見匯出檔名；Vault 的 Git 備份規則需另外管理。
 
 若本機研究資料格式損壞，頁面會停止新增，提供「匯出原始研究資料」以保留內容，避免默默覆蓋。可由使用者點擊直接送出，另保留 JSON 批次匯入；不提供背景常駐同步或跨裝置同步。
+
+課綱平台版本 `2026-12-06.2` 對應整合主分支 `58484cc021b469cdf2b2c5d8af5a9c140e6a4fb9` 的 36 門課程，新增 AWS AIB 分支與對應。既有 `.1` 事件與快照仍相容，不補造舊紀錄的 AIB 歷史欄位。
+
+研究知識庫的 `ai-learning-obsidian` 匯入工具已沿用相同事件指紋；新版帶課綱事件與直接匯入使用相同歸檔位置，保留已存在且身分相符的筆記。更早期缺少來源指紋的事件筆記，會拒絕自動同步刪除，需先人工核對。

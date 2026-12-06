@@ -1,11 +1,11 @@
 {
+  "source_repository": "https://github.com/evavesun/ipas-ai-learning",
+  "source_commit": "58484cc021b469cdf2b2c5d8af5a9c140e6a4fb9",
   "curriculum": {
     "id": "ai-professional-learning-hub",
-    "version": "2026-12-06.1",
+    "version": "2026-12-06.2",
     "mapping_status": "platform-planning"
   },
-  "source_repository": "https://github.com/evavesun/ipas-ai-learning",
-  "source_commit": "160bbc921f62b3dc2d8b8b581c5ab22811b6130b",
   "courses": [
     {
       "id": "C01",
@@ -23,7 +23,11 @@
         "M1"
       ],
       "theory": "預測與因果推論、Bandit",
-      "url": "lessons/day01.html"
+      "url": "lessons/day01.html",
+      "aib": [
+        "1.1",
+        "1.2"
+      ]
     },
     {
       "id": "C02",
@@ -38,7 +42,10 @@
       ],
       "ms": [],
       "theory": "模型選型",
-      "url": "lessons/core/lesson.html?id=C02"
+      "url": "lessons/core/lesson.html?id=C02",
+      "aib": [
+        "1.2"
+      ]
     },
     {
       "id": "C03",
@@ -56,7 +63,11 @@
         "M1"
       ],
       "theory": "CRISP-DM、Feature Store",
-      "url": "lessons/core/lesson.html?id=C03"
+      "url": "lessons/core/lesson.html?id=C03",
+      "aib": [
+        "1.1",
+        "4.2"
+      ]
     },
     {
       "id": "C04",
@@ -76,7 +87,11 @@
         "M1"
       ],
       "theory": "成本敏感學習",
-      "url": "lessons/core/lesson.html?id=C04"
+      "url": "lessons/core/lesson.html?id=C04",
+      "aib": [
+        "1.2",
+        "2.2"
+      ]
     },
     {
       "id": "C05",
@@ -96,7 +111,11 @@
         "M1"
       ],
       "theory": "技術能力地圖",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C05",
+      "aib": [
+        "1.1",
+        "1.2"
+      ]
     },
     {
       "id": "C06",
@@ -116,7 +135,11 @@
         "M1"
       ],
       "theory": "Scaling Laws",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C06",
+      "aib": [
+        "1.1",
+        "1.3"
+      ]
     },
     {
       "id": "C07",
@@ -135,7 +158,10 @@
         "M1"
       ],
       "theory": "Context Engineering",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C07",
+      "aib": [
+        "1.3"
+      ]
     },
     {
       "id": "C08",
@@ -153,7 +179,11 @@
         "M1"
       ],
       "theory": "Information Retrieval",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C08",
+      "aib": [
+        "1.3",
+        "4.2"
+      ]
     },
     {
       "id": "C09",
@@ -174,7 +204,11 @@
         "M1"
       ],
       "theory": "Transfer Learning",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C09",
+      "aib": [
+        "1.3",
+        "2.2"
+      ]
     },
     {
       "id": "C10",
@@ -194,7 +228,12 @@
         "M2"
       ],
       "theory": "ReAct、Headless",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C10",
+      "aib": [
+        "1.2",
+        "1.3",
+        "3"
+      ]
     },
     {
       "id": "C11",
@@ -213,7 +252,11 @@
         "M1"
       ],
       "theory": "MLOps、SLA",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C11",
+      "aib": [
+        "4.2",
+        "4.4"
+      ]
     },
     {
       "id": "C12",
@@ -232,7 +275,10 @@
         "M3"
       ],
       "theory": "Goodhart’s Law",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C12",
+      "aib": [
+        "3"
+      ]
     },
     {
       "id": "C13",
@@ -253,7 +299,11 @@
         "M3"
       ],
       "theory": "NIST AI RMF、ISO 42001",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C13",
+      "aib": [
+        "3",
+        "4.2"
+      ]
     },
     {
       "id": "C14",
@@ -274,7 +324,15 @@
         "M3"
       ],
       "theory": "TAM、UTAUT、Kotter",
-      "url": null
+      "url": "lessons/core/lesson.html?id=C14",
+      "aib": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "4.1",
+        "4.3",
+        "4.4"
+      ]
     },
     {
       "id": "I01",
@@ -288,7 +346,8 @@
       "aws": [],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "I02",
@@ -301,7 +360,8 @@
       "aws": [],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "I03",
@@ -314,7 +374,8 @@
       "aws": [],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "I04",
@@ -327,7 +388,8 @@
       "aws": [],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "A01",
@@ -342,7 +404,8 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "A02",
@@ -356,7 +419,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "1.2"
+      ]
     },
     {
       "id": "A03",
@@ -371,7 +437,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "1.2"
+      ]
     },
     {
       "id": "A04",
@@ -387,7 +456,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "1.3"
+      ]
     },
     {
       "id": "A05",
@@ -401,7 +473,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "1.3"
+      ]
     },
     {
       "id": "A06",
@@ -416,7 +491,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "3"
+      ]
     },
     {
       "id": "A07",
@@ -430,7 +508,10 @@
       ],
       "ms": [],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "3"
+      ]
     },
     {
       "id": "M01",
@@ -443,7 +524,8 @@
         "M2"
       ],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "M02",
@@ -456,7 +538,8 @@
         "M2"
       ],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "M03",
@@ -469,7 +552,8 @@
         "M2"
       ],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": []
     },
     {
       "id": "M04",
@@ -484,7 +568,12 @@
         "M3"
       ],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
     },
     {
       "id": "M05",
@@ -497,30 +586,123 @@
         "M3"
       ],
       "theory": "",
-      "url": null
+      "url": null,
+      "aib": [
+        "4.1",
+        "4.3",
+        "4.4"
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "AWS AI 商業服務選型",
+      "hours": 2,
+      "topics": "Amazon Bedrock、SageMaker AI、Amazon Quick、商業應用與定價選型",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B01"
+    },
+    {
+      "id": "B02",
+      "title": "AI 策略、投資組合與競爭優勢",
+      "hours": 2,
+      "topics": "商業目標、價值／可行性矩陣、Build／Buy／Partner、差異化、AI投資組合",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "2.1",
+        "2.3"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B02"
+    },
+    {
+      "id": "B03",
+      "title": "AI 商業價值與衡量",
+      "hours": 1.5,
+      "topics": "價值樹、KPI、ROI、TCO、效益實現、成本與價值敏感度",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "2.2"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B03"
+    },
+    {
+      "id": "B04",
+      "title": "AI 治理與責任領導",
+      "hours": 2,
+      "topics": "治理營運模式、風險責任、供應商、合規、Responsible AI、監控",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "3"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B04"
+    },
+    {
+      "id": "B05",
+      "title": "企業 AI 準備度與資料基礎",
+      "hours": 2,
+      "topics": "成熟度、AWS CAF、資料治理、技術與人力準備度",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "4.1",
+        "4.2"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B05"
+    },
+    {
+      "id": "B06",
+      "title": "AI 組織變革與規模化",
+      "hours": 2,
+      "topics": "變革管理、人才與技能、試點到規模化、營運模式、持續性",
+      "ipas": [],
+      "aws": [],
+      "ms": [],
+      "aib": [
+        "4.3",
+        "4.4"
+      ],
+      "theory": "AIB-C01 商業顧問專屬補強",
+      "url": "lessons/strategist/lesson.html?id=B06"
     }
   ],
   "certs": [
     {
       "id": "ipas",
       "name": "iPAS AI 應用規劃師初級",
-      "code": "L11 / L12",
-      "version": "規劃基準 115.06；報名前核對",
-      "source": "https://www.ipas.org.tw/AIAP"
+      "version": "規劃基準 115.06；報名前核對"
     },
     {
       "id": "aws",
       "name": "AWS AI Practitioner",
-      "code": "AIF-C01",
-      "version": "AIF-C01；報名前核對",
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+      "version": "AIF-C01；報名前核對"
     },
     {
       "id": "ms",
       "name": "Microsoft AI Transformation Leader",
-      "code": "AB-731",
-      "version": "規劃基準 2026-07-22；報名前核對",
-      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731"
+      "version": "規劃基準 2026-07-22；報名前核對"
+    },
+    {
+      "id": "aib",
+      "name": "AWS AI Business Strategist",
+      "version": "2026-12-06 核對：Beta；領域及部分任務對照，D3細項待核對"
     }
   ]
 }

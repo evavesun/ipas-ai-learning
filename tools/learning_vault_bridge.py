@@ -32,19 +32,22 @@ def trash_event(root, request):
     if not isinstance(request, dict) or request.get('vault') != root.name:
         raise ValueError('Target Vault does not match the connected Vault')
     event_id, course_id, fingerprint = [request.get(key, '') for key in ['event_id', 'course_id', 'source_event_sha256']]
-    if not all(isinstance(value, str) for value in [event_id, course_id, fingerprint]) or not re.fullmatch(r'lr-[A-Za-z0-9_-]{8,80}', event_id) or not re.fullmatch(r'[CIAM]\d{2}', course_id) or not re.fullmatch(r'[a-f0-9]{64}', fingerprint):
+    if not all(isinstance(value, str) for value in [event_id, course_id, fingerprint]) or not re.fullmatch(r'lr-[A-Za-z0-9_-]{8,80}', event_id) or not re.fullmatch(r'[CIAMB]\d{2}', course_id) or not re.fullmatch(r'[a-f0-9]{64}', fingerprint):
         raise ValueError('Invalid event identity')
     if type(request.get('schema_version')) is not int or request['schema_version'] not in {1, 2}:
         raise ValueError('Unsupported event version')
     folder = f'05-knowledge/learning/{BRANCHES[course_id[0]][1]}/{course_id}' if request['schema_version'] == 2 else '00-inbox/learning-events'
-    legacy = safe_path(root, folder+'/'+event_id+'.md')
-    record_dir = safe_path(root, folder+'/'+event_id+'/_probe.md').parent
-    candidates = [legacy] if legacy.exists() else []
-    if record_dir.is_dir():
-        for note in record_dir.glob('*.md'):
-            note = safe_path(root, str(note.relative_to(root)))
-            if property_value(note, 'event_id') == event_id:
-                candidates.append(note)
+    candidates = []
+    for scope in [folder, '05-knowledge/learning/research-events/'+course_id]:
+        legacy = safe_path(root, scope+'/'+event_id+'.md')
+        record_dir = safe_path(root, scope+'/'+event_id+'/_probe.md').parent
+        if legacy.exists():
+            candidates.append(legacy)
+        if record_dir.is_dir():
+            for note in record_dir.glob('*.md'):
+                note = safe_path(root, str(note.relative_to(root)))
+                if property_value(note, 'event_id') == event_id:
+                    candidates.append(note)
     for note in candidates:
         expected = {'type':'learning-search-event', 'source_platform':'ipas-ai-learning', 'course_id':course_id, 'event_id':event_id, 'source_event_sha256':fingerprint}
         if any(property_value(note, key) != value for key, value in expected.items()):
