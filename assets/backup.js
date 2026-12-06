@@ -16,7 +16,7 @@
       targets: Object.fromEntries(context.certIds.filter(id => typeof h.targets?.[id] === 'string' && /^(\d{4}-\d{2}-\d{2})?$/.test(h.targets[id])).map(id => [id, h.targets[id]])),
       booked: Object.fromEntries(context.certIds.map(id => [id, h.booked?.[id] === true])),
       hours: Number.isFinite(Number(h.hours)) ? Math.min(40, Math.max(1, Math.round(Number(h.hours) || 8))) : 8,
-      review: Object.fromEntries(Object.entries(object(h.review) ? h.review : {}).filter(([k, v]) => /^(?:[0-9]|(?:C0[2-9]|C1[0-4])-(?:[0-9]|1[0-4]))$/.test(k) && typeof v?.date === 'string' && typeof v?.signature === 'string').map(([k, v]) => [k, {date: v.date.slice(0, 20), signature: v.signature.slice(0, 100)}]))
+      review: Object.fromEntries(Object.entries(object(h.review) ? h.review : {}).filter(([k, v]) => /^(?:[0-9]|(?:C0[2-9]|C1[0-4]|B0[1-6])-(?:[0-9]|1[0-4]))$/.test(k) && typeof v?.date === 'string' && typeof v?.signature === 'string').map(([k, v]) => [k, {date: v.date.slice(0, 20), signature: v.signature.slice(0, 100)}]))
     };
     const writes = Object.entries(p.day1).filter(([k]) => ['done', 'answers', 'unsure', 'submitted'].includes(k)).map(([k, v]) => ['ipas.d1.'+k, JSON.stringify(v)]);
     if (p.core !== undefined) {
@@ -25,10 +25,11 @@
         const value = p.core[id];
         if (value === undefined) continue;
         if (!object(value)) throw Error(id+' 備份格式不正確。');
+        const validCore = (obj, complete=false) => !meta.answerSpecs ? validAnswers(obj, meta.questions) : object(obj) && Object.entries(obj).every(([k,v])=>{if(!validIndex(k,meta.questions))return false;const spec=meta.answerSpecs[Number(k)];if(v===-1)return true;if(!spec.multi)return Number.isInteger(v)&&v>=0&&v<spec.count;return Array.isArray(v)&&new Set(v).size===v.length&&v.length<=spec.count&&(!complete||v.length===spec.multi)&&v.every(n=>Number.isInteger(n)&&n>=0&&n<spec.count)});
         const done = value.done ?? {}, answers = value.answers ?? {}, unsure = value.unsure ?? {}, history = value.history ?? [];
-        if (!validAnswers(done, meta.sections, true) || !validAnswers(answers, meta.questions) || !validAnswers(unsure, meta.questions, true) || !Array.isArray(history) || history.length > 10000) throw Error(id+' 進度或作答格式不正確。');
+        if (!validAnswers(done, meta.sections, true) || !validCore(answers,value.submitted===true) || !validAnswers(unsure, meta.questions, true) || !Array.isArray(history) || history.length > 10000) throw Error(id+' 進度或作答格式不正確。');
         const cleanHistory = history.map(item => {
-          if (!object(item) || typeof item.date !== 'string' || !Number.isFinite(Date.parse(item.date)) || !validAnswers(item.answers, meta.questions) || Object.keys(item.answers).length !== meta.questions || !validAnswers(item.unsure || {}, meta.questions, true)) throw Error(id+' 歷史作答格式不正確。');
+          if (!object(item) || typeof item.date !== 'string' || !Number.isFinite(Date.parse(item.date)) || !validCore(item.answers,true) || Object.keys(item.answers).length !== meta.questions || !validAnswers(item.unsure || {}, meta.questions, true)) throw Error(id+' 歷史作答格式不正確。');
           return {date: item.date.slice(0, 40), answers: item.answers, unsure: item.unsure || {}};
         });
         if (value.submitted === true && Object.keys(answers).length !== meta.questions) throw Error(id+' 已提交的作答不完整。');
