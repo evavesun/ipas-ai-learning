@@ -39,6 +39,18 @@ test('an ID conflict rejects the batch without changing storage', () => {
   assert.throws(() => research.prepare(s, bundle([event({research_question: '另一個問題'})])));
   assert.equal(s.getItem(research.KEY), before);
 });
+test('deleting one event preserves other research and learning progress', () => {
+  const keep = event({event_id:'lr-keep-event-002',research_question:'保留的問題'});
+  const s = storage({[research.KEY]:JSON.stringify(bundle([event(),keep])), 'aihub.v1':'{"hours":8}'});
+  research.remove(s,event().event_id);
+  assert.deepEqual(research.read(s).events,[keep]);
+  assert.equal(s.getItem('aihub.v1'),'{"hours":8}');
+  research.remove(s,event().event_id);
+  assert.deepEqual(research.read(s).events,[keep]);
+  const broken = storage({[research.KEY]:'{broken'});
+  assert.throws(()=>research.remove(broken,event().event_id));
+  assert.equal(broken.getItem(research.KEY),'{broken');
+});
 test('invalid URLs, dates, and path-like event IDs are rejected', () => {
   for (const invalid of [{reference_urls: ['javascript:alert(1)']}, {reference_urls: ['https://user:password@example.com']}, {searched_at: '2026-02-30T10:00:00Z'}, {searched_at: '2026-12-06T10:00:00'}, {event_id: '../../escape'}]) assert.throws(() => research.validateEvent(event(invalid)));
 });

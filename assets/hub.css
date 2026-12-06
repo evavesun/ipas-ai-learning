@@ -17,3 +17,5 @@ textarea{font:inherit;color:var(--navy);border:1px solid #c5d7e9;background:whit
 
 .research-target{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 #research-form input#obsidian-vault{max-width:420px}
+
+dialog#research-delete-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:24px;border:1px solid var(--line);border-radius:12px;color:var(--navy);background:white}dialog::backdrop{background:rgb(23 49 77 / .3)}#delete-question{overflow-wrap:anywhere}.delete-option{display:flex;align-items:center;gap:8px}.delete-option input{width:auto}#bridge-token{max-width:32rem}#delete-confirm{color:#a32525}

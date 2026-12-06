@@ -170,14 +170,18 @@
     storage.setItem(KEY, serialized);
     return clean;
   }
-  return {KEY, VAULT_KEY, BRANCHES, validateEvent, validateBundle, read, prepare, commit, curriculumFields, noteFolder, noteTitle, notePath, eventDigest, obsidianNote, obsidianUri};
+  function remove(storage, eventId) {
+    const current = read(storage);
+    return commit(storage, {...current, events: current.events.filter(event => event.event_id !== eventId)});
+  }
+  return {KEY, VAULT_KEY, BRANCHES, validateEvent, validateBundle, read, prepare, commit, remove, curriculumFields, noteFolder, noteTitle, notePath, eventDigest, obsidianNote, obsidianUri};
 });
 
 if (typeof window !== 'undefined') {
   window.ResearchUI = (function () {
     'use strict';
     const R = window.LearningResearch;
-    let draft = {}, notice = '', limit = 20;
+    let draft = {}, notice = '', limit = 20, bridgeToken = '', connectedVault = '', deleteId = '', deleting = false;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
     function seed(values) { draft = {...draft, ...values, searched_at: new Date().toISOString()}; }
     function download(payload, name) {
@@ -197,7 +201,7 @@ if (typeof window !== 'undefined') {
       const targetFolder = courseId => '05-knowledge/learning/'+R.BRANCHES[courseId[0]].name+'/'+courseId;
       const selectedCourse = courses.find(c => c.id === selected) || courses[0];
       const mappingText = course => [['iPAS',course.ipas],['AWS',course.aws],['Microsoft',course.ms]].filter(([,ids])=>ids.length).map(([name,ids])=>name+' '+ids.join('、')).join(' · ');
-      const rows = events.slice().sort((a, b) => Date.parse(b.searched_at) - Date.parse(a.searched_at)).slice(0, limit).map(item => '<li><time datetime="'+escape(item.searched_at)+'">'+escape(new Date(item.searched_at).toLocaleString('zh-TW', {timeZone: item.timezone}))+'<br><small>'+escape(item.timezone)+'</small></time><div><small>'+escape(item.course_id+' '+item.source_course)+'</small><details><summary>'+escape(item.research_question)+'</summary><p>關鍵字：'+escape(item.search_keywords.join('、'))+'</p><p><a href="'+escape(item.source_course_url)+'">課程來源</a></p>'+item.reference_urls.map(u => '<p><a href="'+escape(u)+'" target="_blank" rel="noopener">'+escape(u)+'</a></p>').join('')+(item.notes?'<p class="research-notes">'+escape(item.notes)+'</p>':'')+'</details><p class="research-target">'+escape(R.noteFolder(item))+'</p><button data-obsidian-event="'+escape(item.event_id)+'">送到 Obsidian</button></div></li>').join('');
+      const rows = events.slice().sort((a, b) => Date.parse(b.searched_at) - Date.parse(a.searched_at)).slice(0, limit).map(item => '<li><time datetime="'+escape(item.searched_at)+'">'+escape(new Date(item.searched_at).toLocaleString('zh-TW', {timeZone: item.timezone}))+'<br><small>'+escape(item.timezone)+'</small></time><div><small>'+escape(item.course_id+' '+item.source_course)+'</small><details><summary>'+escape(item.research_question)+'</summary><p>關鍵字：'+escape(item.search_keywords.join('、'))+'</p><p><a href="'+escape(item.source_course_url)+'">課程來源</a></p>'+item.reference_urls.map(u => '<p><a href="'+escape(u)+'" target="_blank" rel="noopener">'+escape(u)+'</a></p>').join('')+(item.notes?'<p class="research-notes">'+escape(item.notes)+'</p>':'')+'</details><p class="research-target">'+escape(R.noteFolder(item))+'</p><button data-obsidian-event="'+escape(item.event_id)+'">送到 Obsidian</button> <button data-delete-event="'+escape(item.event_id)+'">刪除紀錄</button></div></li>').join('');
       return '<div class="top"><div><div class="eyebrow">LEARNING RESEARCH</div><h1>研究紀錄</h1><p>記下搜尋目的、課程與來源，匯出後可整理到 Obsidian。</p></div></div>'+
         '<section class="panel"><h2>新增研究紀錄</h2><p class="muted">完成表單後才會儲存。紀錄僅保存在這個瀏覽器，請定期匯出。</p>'+
         '<form id="research-form"><div class="research-fields"><label for="research-course">來源課程<select id="research-course" name="course_id">'+courses.map(c => '<option value="'+escape(c.id)+'" '+(c.id===selected?'selected':'')+'>'+escape(c.id+' '+c.title)+(c.url?'':'（規劃中）')+'</option>').join('')+'</select></label>'+
@@ -207,10 +211,21 @@ if (typeof window !== 'undefined') {
         '<label for="obsidian-vault">Obsidian 儲存庫<input id="obsidian-vault" type="text" maxlength="100" value="'+escape(vault)+'" required><small>填寫 Obsidian 中顯示的儲存庫名稱。</small></label><p class="research-target" id="research-target">筆記位置：'+escape(targetFolder(selected))+'</p><p class="muted" id="research-mapping">課綱對應：'+escape(mappingText(selectedCourse))+'</p>'+ 
         '<p id="research-error" role="alert" class="research-error">'+escape(error)+'</p><div class="row"><button type="submit" class="primary" name="action" value="obsidian"'+(error?' disabled':'')+'>儲存並送到 Obsidian</button><button type="submit" name="action" value="save"'+(error?' disabled':'')+'>僅儲存研究紀錄</button></div><small>搜尋時間：'+escape(new Date(draft.searched_at).toLocaleString('zh-TW'))+'</small></form></section>'+
         '<section class="panel"><div class="row spread"><h2>'+(error?'紀錄讀取失敗':'已儲存 '+events.length+' 筆')+'</h2><button id="research-export"'+(!events.length||error?' disabled':'')+'>匯出研究 JSON</button></div><p role="status" id="research-status">'+escape(notice)+'</p>'+
-        (error?'<p>先保留原始資料，再檢查備份格式。</p><button id="research-recovery">匯出原始研究資料</button>':events.length?'<ol class="research-records">'+rows+'</ol>'+(events.length>limit?'<button id="research-more">顯示更多紀錄</button>':''):'<p class="empty">尚無研究紀錄。先儲存一個想深入了解的問題，再匯出至 Vault。</p>')+'</section>';
+        (error?'<p>先保留原始資料，再檢查備份格式。</p><button id="research-recovery">匯出原始研究資料</button>':events.length?'<ol class="research-records">'+rows+'</ol>'+(events.length>limit?'<button id="research-more">顯示更多紀錄</button>':''):'<p class="empty">尚無研究紀錄。先儲存一個想深入了解的問題，再匯出至 Vault。</p>')+'</section>'+
+        '<details class="panel"><summary>Obsidian 刪除連線設定</summary><p>同時刪除 Obsidian 筆記需先啟動本機工具。筆記會移到 Vault 垃圾桶；課綱及共用來源索引會保留。</p><label for="bridge-token">本機配對碼<input id="bridge-token" type="password" autocomplete="off" value="'+escape(bridgeToken)+'"><small>只在這個頁面的記憶體中使用，重新整理後需再輸入。</small></label><button id="bridge-connect" type="button">連線本機工具</button><p id="bridge-status" role="status">'+escape(connectedVault?'已連線：'+connectedVault:'尚未連線')+'</p></details>'+
+        '<dialog id="research-delete-dialog" aria-labelledby="delete-heading"><h2 id="delete-heading">刪除研究紀錄</h2><p id="delete-question"></p><label class="delete-option"><input id="delete-obsidian" type="checkbox">同時刪除 Obsidian 筆記</label><p id="delete-connection"></p><p id="delete-error" class="research-error" role="alert"></p><div class="row"><button id="delete-cancel" type="button">取消</button><button id="delete-confirm" type="button">確認刪除</button></div></dialog>';
     }
     function bind(app, courses, render, context) {
       const form = app.querySelector('#research-form');
+      const dialog = app.querySelector('#research-delete-dialog');
+      dialog.addEventListener('cancel', event => { if (deleting) event.preventDefault(); });
+      app.querySelector('#bridge-token').oninput = event => { bridgeToken = event.target.value.trim(); connectedVault = ''; app.querySelector('#bridge-status').textContent = '尚未連線'; };
+      app.querySelector('#bridge-connect').onclick = async event => {
+        event.target.disabled = true;
+        try { const status = await window.VaultBridge.connect(bridgeToken); connectedVault = status.vault; app.querySelector('#bridge-status').textContent = '已連線：'+connectedVault; }
+        catch (error) { connectedVault = ''; app.querySelector('#bridge-status').textContent = error.message; }
+        finally { event.target.disabled = false; }
+      };
       async function send(record) {
         try {
           const vault = app.querySelector('#obsidian-vault').value.trim();
@@ -227,9 +242,37 @@ if (typeof window !== 'undefined') {
           catch (error) { app.querySelector('#research-error').textContent = error.message; }
         };
       });
-      form.addEventListener('input', () => {
+      app.querySelectorAll('[data-delete-event]').forEach(button => {
+        button.onclick = () => {
+          const record = R.read(localStorage).events.find(item => item.event_id === button.dataset.deleteEvent);
+          if (!record) return;
+          deleteId = record.event_id;
+          app.querySelector('#delete-question').textContent = record.research_question;
+          const vault = app.querySelector('#obsidian-vault').value.trim(), ready = !!connectedVault && connectedVault === vault;
+          app.querySelector('#delete-obsidian').checked = false;
+          app.querySelector('#delete-obsidian').disabled = !ready;
+          app.querySelector('#delete-connection').textContent = ready ? '目標儲存庫：'+vault+'。勾選後將筆記移到 Vault 垃圾桶。未勾選則只刪網站紀錄。' : '目前只刪網站紀錄。若要一起刪除筆記，請先取消並在下方設定連線相同的儲存庫。';
+          app.querySelector('#delete-error').textContent = '';
+          dialog.showModal(); app.querySelector('#delete-cancel').focus();
+        };
+      });
+      app.querySelector('#delete-cancel').onclick = () => dialog.close();
+      app.querySelector('#delete-confirm').onclick = async event => {
+        deleting = true;
+        event.target.disabled = true; app.querySelector('#delete-cancel').disabled = true;
+        try {
+          const result = await window.VaultBridge.remove(localStorage, deleteId, {includeObsidian:app.querySelector('#delete-obsidian').checked, vault:app.querySelector('#obsidian-vault').value.trim(), token:bridgeToken});
+          notice = result ? result.moved ? '已刪除網站紀錄，並將 '+result.moved+' 份 Obsidian 筆記移到 Vault 垃圾桶。' : '已刪除網站紀錄；本機工具確認沒有找到對應筆記。' : '已刪除網站紀錄，Obsidian 筆記保留。';
+          dialog.close(); render();
+        } catch (error) { app.querySelector('#delete-error').textContent = error.message; }
+        finally { deleting = false; event.target.disabled = false; const cancel=app.querySelector('#delete-cancel'); if(cancel)cancel.disabled=false; }
+      };
+      form.addEventListener('input', event => {
         const values = new FormData(form);
         draft = {...draft, course_id: values.get('course_id'), keywords: values.get('keywords'), question: values.get('question'), references: values.get('references'), notes: values.get('notes'), vault: app.querySelector('#obsidian-vault').value};
+        if (event.target.id === 'obsidian-vault' && draft.vault.trim() && !/[\/\\\r\n]/.test(draft.vault)) {
+          try { localStorage.setItem(R.VAULT_KEY, draft.vault.trim()); } catch {}
+        }
         app.querySelector('#research-references').removeAttribute('aria-invalid');
         const course = courses.find(c => c.id === values.get('course_id'));
         if (course) {
@@ -239,6 +282,13 @@ if (typeof window !== 'undefined') {
       });
       form.addEventListener('change', event => {
         if (event.target.id === 'research-course') location.hash = 'research/'+event.target.value;
+        if (event.target.id === 'obsidian-vault') {
+          try {
+            const vault = event.target.value.trim();
+            if (!vault || vault.length > 100 || /[\/\\\r\n]/.test(vault)) throw Error('請填寫儲存庫名稱，不要填寫本機路徑。');
+            localStorage.setItem(R.VAULT_KEY, vault);
+          } catch (error) { app.querySelector('#research-error').textContent = error.message; }
+        }
       });
       form.addEventListener('submit', async event => {
         event.preventDefault();
