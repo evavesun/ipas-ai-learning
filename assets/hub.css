@@ -14,3 +14,6 @@ textarea{font:inherit;color:var(--navy);border:1px solid #c5d7e9;background:whit
 .research-records summary,.research-records p{overflow-wrap:anywhere}
 .research-records p{margin-top:8px}.research-notes{white-space:pre-wrap}
 @media(max-width:600px){.research-fields,.research-records>li{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.research-target{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#research-form input#obsidian-vault{max-width:420px}

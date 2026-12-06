@@ -2,6 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const research = require('../assets/research.js');
 const backup = require('../assets/backup.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const catalogLine = fs.readFileSync(path.join(__dirname, '../assets/hub-data.js'), 'utf8').split('\n')[0];
+const catalog = JSON.parse(catalogLine.slice(catalogLine.indexOf('=')+1).replace(/;$/, ''));
+function mappedEvent(id = 'C01') {
+  const course = catalog.courses.find(item => item.id === id);
+  return event({schema_version: 2, course_id: course.id, source_course: course.title, source_course_url: new URL(course.url || '#course/'+id, 'https://example.com/').href, ...research.curriculumFields(course, catalog.certs, catalog.curriculum)});
+}
 
 function storage(seed = {}) {
   const items = new Map(Object.entries(seed));
@@ -73,4 +81,54 @@ test('storage failure rolls back partially applied backup values', () => {
   s.setItem = (key, value) => { if (++writes === 2) throw Error('quota'); normalSet(key, value); };
   assert.throws(() => backup.apply(s, backup.prepare(legacy(), context, s, research).writes));
   assert.deepEqual(new Map(s.items), original);
+});
+test('course prefixes route to exactly one stable learning branch', () => {
+  for (const [id, branch] of [['C01','共同核心'],['I01','iPAS專屬'],['A01','AWS專屬'],['M01','Microsoft專屬']]) {
+    assert.equal(research.notePath(mappedEvent(id)), '05-knowledge/learning/'+branch+'/'+id+'/lr-test-event-001.md');
+  }
+  assert.equal(research.notePath(event()), '00-inbox/learning-events/lr-test-event-001.md');
+});
+test('shared core keeps all syllabus mappings without duplicating the note', () => {
+  const value = mappedEvent();
+  assert.deepEqual(value.ipas_objectives, ['L113']);
+  assert.deepEqual(value.aws_objectives, ['1.1','1.2']);
+  assert.deepEqual(value.microsoft_objectives, ['M1']);
+  assert.match(value.microsoft_syllabus_version, /2026-07-22/);
+  assert.equal(research.validateEvent(value).curriculum_mapping_status, 'platform-planning');
+});
+test('native URI encodes the Vault, branch, complete note and fingerprint', async () => {
+  const record = mappedEvent();
+  const uri = new URL(await research.obsidianUri(record, '第二大腦'));
+  assert.equal(uri.protocol, 'obsidian:');
+  assert.equal(uri.hostname, 'new');
+  assert.equal(uri.searchParams.get('vault'), '第二大腦');
+  assert.equal(uri.searchParams.get('file'), research.notePath(record));
+  assert.match(uri.searchParams.get('content'), /課綱版本\/2026-12-06\.1/);
+  assert.ok(uri.searchParams.get('content').includes('source_event_sha256: "'+await research.eventDigest(record)+'"'));
+  assert.match(uri.searchParams.get('content'), /如何評估分類模型/);
+  assert.ok(!uri.href.includes('+'), 'spaces use percent encoding for the native URI handler');
+  assert.equal(decodeURIComponent(uri.search.split('&content=')[1]), await research.obsidianNote(record));
+  assert.match(uri.searchParams.get('content'), /https:\/\/example.com\/lessons\/day01.html/);
+  for (const unsafe of ['overwrite','append','prepend','path']) assert.equal(uri.searchParams.has(unsafe), false);
+  assert.equal((await research.obsidianUri(record, '第二大腦')), (await research.obsidianUri(record, '第二大腦')));
+});
+test('URI does not silently truncate long content or accept Vault paths', async () => {
+  await assert.rejects(() => research.obsidianUri(mappedEvent(), '../Vault'));
+  await assert.rejects(() => research.obsidianUri({...mappedEvent(), notes:'學'.repeat(4000), research_question:'問'.repeat(4000)}, '第二大腦'), /JSON/);
+});
+test('invalid curriculum versions and inconsistent branches are rejected', () => {
+  assert.throws(() => research.validateEvent({...mappedEvent(), curriculum_version:'../escape'}));
+  assert.throws(() => research.validateEvent({...mappedEvent(), learning_branch:'aws'}));
+});
+test('new and old event schemas coexist and survive full backups', () => {
+  const s = storage({[research.KEY]:JSON.stringify(bundle([event()]))});
+  const newer = {...mappedEvent(), event_id:'lr-new-mapped-002'};
+  backup.apply(s, backup.prepare({...legacy(), research:bundle([newer])}, context, s, research).writes);
+  assert.deepEqual(research.read(s).events.map(x=>x.schema_version), [1,2]);
+  assert.equal(research.read(s).events[1].curriculum_version, catalog.curriculum.version);
+});
+test('installed curriculum manifest matches website course structure', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/learning-curriculum.json'), 'utf8'));
+  assert.deepEqual(manifest.courses, catalog.courses);
+  assert.deepEqual(manifest.curriculum, catalog.curriculum);
 });

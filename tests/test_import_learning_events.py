@@ -3,6 +3,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).parents[1]/'tools'))
+from setup_learning_curriculum import setup
 
 spec = importlib.util.spec_from_file_location('importer', Path(__file__).parents[1]/'tools/import_learning_events.py')
 importer = importlib.util.module_from_spec(spec)
@@ -93,6 +98,41 @@ class ImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             importer.import_file(self.export, self.vault)
         self.assertEqual(path.read_text(), '這是既有筆記')
+
+    def test_curriculum_setup_and_shared_course_indexes_are_idempotent(self):
+        manifest = Path(__file__).parents[1]/'tools/learning-curriculum.json'
+        self.assertEqual(setup(self.vault, manifest)['new_indexes'], 36)
+        before = self.notes()
+        self.assertEqual(setup(self.vault, manifest)['new_indexes'], 0)
+        self.assertEqual(before, self.notes())
+        course = self.vault/'05-knowledge/learning/共同核心/C01/_index.md'
+        source = course.read_text()
+        for expected in ['L113', '1.1', 'M1', 'platform-planning']:
+            self.assertIn(expected, source)
+        self.assertEqual(len(list((self.vault/'05-knowledge/learning').rglob('C01/_index.md'))), 1)
+
+    def test_uri_note_and_python_import_share_the_same_identity(self):
+        repo = Path(__file__).parents[1]
+        script = r'''
+const R=require('./assets/research.js'),fs=require('node:fs');
+const line=fs.readFileSync('assets/hub-data.js','utf8').split('\n')[0];
+const data=JSON.parse(line.slice(line.indexOf('=')+1).replace(/;$/,''));
+const c=data.courses.find(x=>x.id==='C01');
+const event={schema_version:2,event_id:'lr-browser-python-001',searched_at:'2026-12-06T10:30:00+08:00',timezone:'Asia/Taipei',search_keywords:['分類','Recall'],course_id:c.id,source_platform:'ipas-ai-learning',source_course:c.title,source_course_url:'https://example.com/lesson?id=C01',research_question:'跨語言驗證？',reference_urls:['https://example.com/reference'],notes:'繁體中文與空格',...R.curriculumFields(c,data.certs,data.curriculum)};
+(async()=>console.log(JSON.stringify({event:R.validateEvent(event),note:await R.obsidianNote(event),path:R.notePath(event)})))();
+'''
+        result = subprocess.run(['node','-e',script], cwd=repo, capture_output=True, text=True, check=True)
+        value = json.loads(result.stdout)
+        setup(self.vault, repo/'tools/learning-curriculum.json')
+        uri_note = self.vault/value['path']
+        uri_note.write_text(value['note'])
+        self.assertEqual(importer.property_value(uri_note,'source_event_sha256'), importer.digest(importer.validate_event(value['event'])))
+        self.write_export([value['event']])
+        before = uri_note.read_bytes()
+        result = importer.import_file(self.export,self.vault)
+        self.assertEqual(result['new_files'], 1)
+        self.assertEqual(uri_note.read_bytes(), before)
+        self.assertEqual(importer.import_file(self.export,self.vault)['new_files'], 0)
 
 
 if __name__ == '__main__':

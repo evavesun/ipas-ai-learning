@@ -1,0 +1,526 @@
+{
+  "curriculum": {
+    "id": "ai-professional-learning-hub",
+    "version": "2026-12-06.1",
+    "mapping_status": "platform-planning"
+  },
+  "source_repository": "https://github.com/evavesun/ipas-ai-learning",
+  "source_commit": "160bbc921f62b3dc2d8b8b581c5ab22811b6130b",
+  "courses": [
+    {
+      "id": "C01",
+      "title": "機器學習基礎",
+      "hours": 1.5,
+      "topics": "監督式、非監督式、強化學習、分類與回歸",
+      "ipas": [
+        "L113"
+      ],
+      "aws": [
+        "1.1",
+        "1.2"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "預測與因果推論、Bandit",
+      "url": "lessons/day01.html"
+    },
+    {
+      "id": "C02",
+      "title": "機器學習演算法",
+      "hours": 2,
+      "topics": "決策樹、RF、SVM、KNN、K-means、DBSCAN",
+      "ipas": [
+        "L113"
+      ],
+      "aws": [
+        "1.2"
+      ],
+      "ms": [],
+      "theory": "模型選型",
+      "url": "lessons/core/lesson.html?id=C02"
+    },
+    {
+      "id": "C03",
+      "title": "資料科學與特徵工程",
+      "hours": 2.5,
+      "topics": "資料型態、統計、清洗、縮放、編碼、降維",
+      "ipas": [
+        "L112"
+      ],
+      "aws": [
+        "1.1",
+        "4.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "CRISP-DM、Feature Store",
+      "url": "lessons/core/lesson.html?id=C03"
+    },
+    {
+      "id": "C04",
+      "title": "模型評估與驗證",
+      "hours": 2.5,
+      "topics": "混淆矩陣、F1、ROC-AUC、RMSE、過擬合、交叉驗證",
+      "ipas": [
+        "L113",
+        "L114"
+      ],
+      "aws": [
+        "1.3",
+        "3.4",
+        "4.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "成本敏感學習",
+      "url": "lessons/core/lesson.html?id=C04"
+    },
+    {
+      "id": "C05",
+      "title": "AI 技術全貌與模型架構",
+      "hours": 2,
+      "topics": "AI、ML、DL、CNN、RNN、Transformer、多模態",
+      "ipas": [
+        "L111",
+        "L113",
+        "L114"
+      ],
+      "aws": [
+        "1.1",
+        "2.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "技術能力地圖",
+      "url": null
+    },
+    {
+      "id": "C06",
+      "title": "生成式 AI 與基礎模型",
+      "hours": 2,
+      "topics": "LLM、Token、Embedding、Diffusion、生命週期",
+      "ipas": [
+        "L114",
+        "L122"
+      ],
+      "aws": [
+        "2.1",
+        "2.2",
+        "3.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "Scaling Laws",
+      "url": null
+    },
+    {
+      "id": "C07",
+      "title": "Prompt 與 Context Engineering",
+      "hours": 2,
+      "topics": "Zero-shot、Few-shot、Temperature、上下文管理",
+      "ipas": [
+        "L122"
+      ],
+      "aws": [
+        "2.1",
+        "3.1",
+        "3.2"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "Context Engineering",
+      "url": null
+    },
+    {
+      "id": "C08",
+      "title": "RAG 與知識檢索",
+      "hours": 2,
+      "topics": "Chunking、向量資料庫、Grounding、檢索生成",
+      "ipas": [
+        "L122"
+      ],
+      "aws": [
+        "3.1",
+        "5.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "Information Retrieval",
+      "url": null
+    },
+    {
+      "id": "C09",
+      "title": "模型客製化與評估",
+      "hours": 2,
+      "topics": "預訓練、Fine-tuning、RLHF、蒸餾、LLM 評估",
+      "ipas": [
+        "L114",
+        "L123"
+      ],
+      "aws": [
+        "2.1",
+        "3.1",
+        "3.3",
+        "3.4"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "Transfer Learning",
+      "url": null
+    },
+    {
+      "id": "C10",
+      "title": "AI Agent 與工作流程",
+      "hours": 2,
+      "topics": "Tool Calling、MCP、Memory、多代理、工作流",
+      "ipas": [
+        "L122",
+        "L123"
+      ],
+      "aws": [
+        "2.1",
+        "3.1"
+      ],
+      "ms": [
+        "M1",
+        "M2"
+      ],
+      "theory": "ReAct、Headless",
+      "url": null
+    },
+    {
+      "id": "C11",
+      "title": "AI 系統架構與生命週期",
+      "hours": 2,
+      "topics": "Pipeline、訓練、推論、API、部署、MLOps",
+      "ipas": [
+        "L113",
+        "L114"
+      ],
+      "aws": [
+        "1.3",
+        "2.1"
+      ],
+      "ms": [
+        "M1"
+      ],
+      "theory": "MLOps、SLA",
+      "url": null
+    },
+    {
+      "id": "C12",
+      "title": "Responsible AI",
+      "hours": 2,
+      "topics": "公平、偏見、可解釋性、透明度、人類監督",
+      "ipas": [
+        "L111",
+        "L123"
+      ],
+      "aws": [
+        "4.1",
+        "4.2"
+      ],
+      "ms": [
+        "M3"
+      ],
+      "theory": "Goodhart’s Law",
+      "url": null
+    },
+    {
+      "id": "C13",
+      "title": "AI 資安與治理",
+      "hours": 2,
+      "topics": "隱私、存取控制、Prompt Injection、稽核",
+      "ipas": [
+        "L112",
+        "L123"
+      ],
+      "aws": [
+        "4.1",
+        "5.1",
+        "5.2"
+      ],
+      "ms": [
+        "M1",
+        "M3"
+      ],
+      "theory": "NIST AI RMF、ISO 42001",
+      "url": null
+    },
+    {
+      "id": "C14",
+      "title": "AI 商業導入與效益評估",
+      "hours": 1.5,
+      "topics": "ROI、TCO、需求、選型、PoC、採用策略",
+      "ipas": [
+        "L123"
+      ],
+      "aws": [
+        "1.2",
+        "1.3",
+        "2.2",
+        "3.4"
+      ],
+      "ms": [
+        "M1",
+        "M3"
+      ],
+      "theory": "TAM、UTAUT、Kotter",
+      "url": null
+    },
+    {
+      "id": "I01",
+      "title": "台灣 AI 治理及政策指引",
+      "hours": 2,
+      "topics": "國內外規範、公部門及金融業指引、系統評測",
+      "ipas": [
+        "L111",
+        "L123"
+      ],
+      "aws": [],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "I02",
+      "title": "No Code／Low Code",
+      "hours": 1,
+      "topics": "基本原理、工具、優劣、自動化",
+      "ipas": [
+        "L121"
+      ],
+      "aws": [],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "I03",
+      "title": "生成式 AI 工具應用",
+      "hours": 1.5,
+      "topics": "文字、圖像、影音工具及 API 整合",
+      "ipas": [
+        "L122"
+      ],
+      "aws": [],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "I04",
+      "title": "台灣企業 AI 導入規劃",
+      "hours": 1.5,
+      "topics": "導入指引、規劃流程、風險應對",
+      "ipas": [
+        "L123"
+      ],
+      "aws": [],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A01",
+      "title": "AWS 雲端架構基礎",
+      "hours": 1.5,
+      "topics": "EC2、S3、Lambda、IAM、共同責任模型",
+      "ipas": [],
+      "aws": [
+        "1.3",
+        "2.3",
+        "5.1"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A02",
+      "title": "AWS AI 服務選型",
+      "hours": 1.5,
+      "topics": "SageMaker AI、Lex、Transcribe、Translate、Comprehend、Polly",
+      "ipas": [],
+      "aws": [
+        "1.2",
+        "2.3"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A03",
+      "title": "Amazon SageMaker AI",
+      "hours": 2,
+      "topics": "JumpStart、訓練、部署、監控、Clarify",
+      "ipas": [],
+      "aws": [
+        "1.3",
+        "3.4",
+        "4.2"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A04",
+      "title": "Amazon Bedrock",
+      "hours": 2,
+      "topics": "基礎模型、選型、推論、成本、客製化",
+      "ipas": [],
+      "aws": [
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A05",
+      "title": "AWS RAG 與 Agent 架構",
+      "hours": 2,
+      "topics": "Knowledge Bases、向量儲存、AgentCore、Strands Agents",
+      "ipas": [],
+      "aws": [
+        "2.3",
+        "3.1"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A06",
+      "title": "AWS Responsible AI 與模型評估",
+      "hours": 1.5,
+      "topics": "Guardrails、Model Evaluation、Model Cards",
+      "ipas": [],
+      "aws": [
+        "3.4",
+        "4.1",
+        "4.2"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "A07",
+      "title": "AWS AI 安全與合規",
+      "hours": 1.5,
+      "topics": "IAM、Macie、PrivateLink、加密、CloudTrail、Config、Audit Manager",
+      "ipas": [],
+      "aws": [
+        "5.1",
+        "5.2"
+      ],
+      "ms": [],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "M01",
+      "title": "Microsoft AI 生態與產品定位",
+      "hours": 2,
+      "topics": "Microsoft 365 Copilot、Copilot Chat、Graph",
+      "ipas": [],
+      "aws": [],
+      "ms": [
+        "M2"
+      ],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "M02",
+      "title": "Copilot Studio 與企業 Agent",
+      "hours": 2,
+      "topics": "Agent、資料來源、Researcher、Analyst、整合",
+      "ipas": [],
+      "aws": [],
+      "ms": [
+        "M2"
+      ],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "M03",
+      "title": "Microsoft Foundry 與 AI 服務",
+      "hours": 2,
+      "topics": "模型選型、Foundry Tools、Azure AI Search、Vision",
+      "ipas": [],
+      "aws": [],
+      "ms": [
+        "M2"
+      ],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "M04",
+      "title": "企業 AI 商業策略與方案選型",
+      "hours": 2,
+      "topics": "Build／Buy／Extend、授權、ROI、流程轉型",
+      "ipas": [],
+      "aws": [],
+      "ms": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "theory": "",
+      "url": null
+    },
+    {
+      "id": "M05",
+      "title": "AI Adoption 與組織治理",
+      "hours": 2,
+      "topics": "AI Council、Adoption Team、Champions、採用障礙",
+      "ipas": [],
+      "aws": [],
+      "ms": [
+        "M3"
+      ],
+      "theory": "",
+      "url": null
+    }
+  ],
+  "certs": [
+    {
+      "id": "ipas",
+      "name": "iPAS AI 應用規劃師初級",
+      "code": "L11 / L12",
+      "version": "規劃基準 115.06；報名前核對",
+      "source": "https://www.ipas.org.tw/AIAP"
+    },
+    {
+      "id": "aws",
+      "name": "AWS AI Practitioner",
+      "code": "AIF-C01",
+      "version": "AIF-C01；報名前核對",
+      "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    },
+    {
+      "id": "ms",
+      "name": "Microsoft AI Transformation Leader",
+      "code": "AB-731",
+      "version": "規劃基準 2026-07-22；報名前核對",
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731"
+    }
+  ]
+}
