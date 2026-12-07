@@ -4,7 +4,7 @@
 
 **[開啟線上學習網站](https://evavesun.github.io/ipas-ai-learning/)** · **[GitHub 專案](https://github.com/evavesun/ipas-ai-learning)** · **[研究教材編寫規格](docs/research-authoring.md)**
 
-**目前基準（2026-12-06）：** 網站導覽 V2.1／課綱資料版本 2026-12-06.2；4 張證照、36 門規劃課程，其中 **20 門已上架，16 門尚未上架**。本專案為**非官方自製備考平台**，不是認證機構的官方教材或題庫。
+**目前基準（2026-12-07）：** 網站導覽 V2.1／課綱資料版本 2026-12-07.1；4 張證照、36 門規劃課程，其中 **27 門已上架，9 門尚未上架**。本專案為**非官方自製備考平台**，不是認證機構的官方教材或題庫。
 
 ## README 導覽
 
@@ -70,10 +70,10 @@
 | --- | --- | ---: | ---: | --- |
 | 共同核心 | C01–C14 | 14 | 14 | ML、GenAI、RAG、Agent、模型評估、治理與 AI 導入 |
 | iPAS 專屬 | I01–I04 | 4 | 0 | 台灣政策、No Code／Low Code、生成式 AI 工具及導入規劃 |
-| AWS AIF-C01 專屬 | A01–A07 | 7 | 0 | AWS 雲端、AI 服務、Bedrock、SageMaker 與治理 |
+| AWS AIF-C01 專屬 | A01–A07 | 7 | 7 | AWS 雲端、AI 服務、Bedrock、SageMaker 與治理 |
 | Microsoft 專屬 | M01–M05 | 5 | 0 | Copilot、Foundry、商業策略與組織採用 |
 | AWS AIB-C01 專屬 | B01–B06 | 6 | 6 | AI 商業服務選型、策略、ROI、治理、準備度、變革 |
-| **合計** | | **36** | **20** | **16 門仍為規劃索引** |
+| **合計** | | **36** | **27** | **9 門仍為規劃索引** |
 
 ## 交錯學習路線
 
@@ -115,13 +115,22 @@
 
 | ID | 課程與入口 | 規劃時數 | 目前狀態 |
 | --- | --- | ---: | --- |
-| A01 | [AWS 雲端架構基礎](https://evavesun.github.io/ipas-ai-learning/#course/A01) | 1.5 小時 | 規劃中，僅有課綱大綱 |
-| A02 | [AWS AI 服務選型](https://evavesun.github.io/ipas-ai-learning/#course/A02) | 1.5 小時 | 規劃中，僅有課綱大綱 |
-| A03 | [Amazon SageMaker AI](https://evavesun.github.io/ipas-ai-learning/#course/A03) | 2 小時 | 規劃中，僅有課綱大綱 |
-| A04 | [Amazon Bedrock](https://evavesun.github.io/ipas-ai-learning/#course/A04) | 2 小時 | 規劃中，僅有課綱大綱 |
-| A05 | [AWS RAG 與 Agent 架構](https://evavesun.github.io/ipas-ai-learning/#course/A05) | 2 小時 | 規劃中，僅有課綱大綱 |
-| A06 | [AWS Responsible AI 與模型評估](https://evavesun.github.io/ipas-ai-learning/#course/A06) | 1.5 小時 | 規劃中，僅有課綱大綱 |
-| A07 | [AWS AI 安全與合規](https://evavesun.github.io/ipas-ai-learning/#course/A07) | 1.5 小時 | 規劃中，僅有課綱大綱 |
+| A01 | [AWS 雲端架構基礎](https://evavesun.github.io/ipas-ai-learning/#course/A01) | 1.5 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A01) |
+| A02 | [AWS AI 服務選型](https://evavesun.github.io/ipas-ai-learning/#course/A02) | 1.5 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A02) |
+| A03 | [Amazon SageMaker AI](https://evavesun.github.io/ipas-ai-learning/#course/A03) | 2 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A03) |
+| A04 | [Amazon Bedrock](https://evavesun.github.io/ipas-ai-learning/#course/A04) | 2 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A04) |
+| A05 | [AWS RAG 與 Agent 架構](https://evavesun.github.io/ipas-ai-learning/#course/A05) | 2 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A05) |
+| A06 | [AWS Responsible AI 與模型評估](https://evavesun.github.io/ipas-ai-learning/#course/A06) | 1.5 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A06) |
+| A07 | [AWS AI 安全與合規](https://evavesun.github.io/ipas-ai-learning/#course/A07) | 1.5 小時 | [已上架｜完整互動教材](https://evavesun.github.io/ipas-ai-learning/lessons/aws/lesson.html?id=A07) |
+
+
+### AIF-C01 A01–A07 互動教材（2026-12-07）
+
+AWS 專屬七堂課已整合至 `lessons/aws/lesson.html?id=A01`～`A07`，共 50 個 Why／How 教學章節、21 組可操作試算與安全選型實驗、105 題**自製**英文情境測驗（每堂單選 10 題＋多選 5 題），包含繁體中文答案解析。正式教材保留側邊收合選單、章節完成標記、低信心題與歷次測驗，沿用 `aihub.core.<課程ID>` 本機儲存格式和完整 JSON 備份／匯入。
+
+七堂課分別為雲端架構、AI 服務選型、SageMaker AI、Bedrock、RAG／Agent、Responsible AI／評估、安全與合規。服務內容核對 AWS [AIF-C01 Exam Guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html)、[修訂歷程](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html)及 [In-Scope Services](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html)；參照 2026-04-30 官方 1.1 版新增的 Agentic AI、MCP、AgentCore、Strands Agents、Kiro、模型蒸餾、LLM-as-a-judge、Prompt Management 等考點。產品能力、計價與官方細項可能更新，實際以考前最新文件為準。
+
+**限制：** 這七堂課的 105 題是課後練習，不是 AIF-C01 官方模考，也不是完整多回模考中心；互動試算用教學假設值，不代表 AWS 正式報價。研究中心既有公開主題未因新增課程而改寫，仍可由每堂課記錄私人研究問題。
 
 ### Microsoft 專屬 M01–M05
 
@@ -287,7 +296,7 @@ flowchart TB
 
 ## 已知限制與後續方向
 
-- **未上架課程：** I01–I04、A01–A07、M01–M05 共 16 門，目前只有規劃索引，沒有完整互動課。
+- **未上架課程：** I01–I04、M01–M05 共 9 門，目前只有規劃索引，沒有完整互動課。
 - **模考覆蓋：** 現有完整模考集中在 AIB-C01；iPAS、AIF-C01、AB-731 的多回完整模考尚待實作。
 - **模考多樣性：** AIB-C01 的 295 題位置有模板變體，應補更多獨立情境；自製測驗不能代替官方樣題。
 - **考綱精度：** 部分細部映射屬學習規劃，官方考試大綱與 Beta 資訊須定期核對。
