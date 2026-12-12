@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AIB 研究測驗｜作答紀錄</title>
+  <link rel="stylesheet" href="../assets/hub.css">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=1">
+  <style>
+    #aib-quiz-history { max-width: 880px; margin: 0 auto; padding: clamp(16px, 4vw, 40px); overflow-wrap: anywhere; }
+    .history-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; }
+    .history-actions input { display: block; max-width: 100%; margin-top: 6px; }
+    #history-list details { padding: 14px; margin-top: 12px; border: 1px solid #cfdeed; border-radius: 8px; }
+    #history-list summary { cursor: pointer; font-weight: 650; }
+    .history-answers { padding-left: 20px; }
+    .history-answers li { margin-bottom: 12px; }
+    .history-answers p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <main id="aib-quiz-history">
+    <nav class="row" aria-label="作答紀錄導覽">
+      <a href="research-aib-20261212.html">← 研究教材</a>
+      <a href="../index.html#progress">學習紀錄</a>
+    </nav>
+    <h1>AIB 研究測驗作答紀錄</h1>
+    <p>提交後會保存在這個瀏覽器。可以匯入或匯出 JSON 檔案，資料由瀏覽器在本機處理。</p>
+    <div class="history-actions">
+      <label for="history-import">匯入作答紀錄
+        <input id="history-import" type="file" accept=".json,application/json">
+      </label>
+      <button id="history-export" type="button" disabled>匯出作答紀錄</button>
+    </div>
+    <p id="history-status" role="status"></p>
+    <div id="history-list"></div>
+    <noscript>請啟用 JavaScript 以查看或匯入作答紀錄。</noscript>
+  </main>
+  <script src="../assets/aib-research-part1.js?v=2"></script>
+  <script src="../assets/aib-research-part2.js?v=2"></script>
+  <script src="../assets/aib-research-history.js?v=1"></script>
+  <script src="../assets/site-nav.js?v=1" data-page="progress"></script>
+</body>
+</html>

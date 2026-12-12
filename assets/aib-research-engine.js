@@ -227,15 +227,21 @@ function mountQuiz(el,topic) {
         '.</b> <span lang="en">'+esc(option)+'</span><span class="option-zh">'+esc(q.optionsZh[j])+
         '</span></label>').join('')+'<p class="feedback" hidden></p></fieldset>';
   }).join('')+'<div class="actions"><button type="button" data-grade>提交答案與解析</button>'+
-    '<button type="button" data-reset>重新測驗</button></div><output aria-live="polite"></output>';
+    '<button type="button" data-reset>重新測驗</button>'+
+    '<a href="aib-quiz-history.html">查看作答紀錄</a></div>'+
+    '<output aria-live="polite"></output><p class="muted" role="status"></p>';
   const fields = [...el.querySelectorAll('fieldset')];
   const output = el.querySelector('output');
+  const saveStatus = el.querySelector('[role=status]');
+  const grade = el.querySelector('[data-grade]');
+  let lastSaved = '';
   const clearFeedback = () => {
     for (const feedback of el.querySelectorAll('.feedback')) feedback.hidden = true;
     output.textContent = '';
+    saveStatus.textContent = '';
   };
   el.addEventListener('change',clearFeedback);
-  el.querySelector('[data-grade]').onclick = () => {
+  grade.onclick = async () => {
     const answers = fields.map(field=>[...field.querySelectorAll('input:checked')].map(input=>+input.value));
     const missing = answers.findIndex(answer=>!answer.length);
     if (missing !== -1) {
@@ -254,9 +260,31 @@ function mountQuiz(el,topic) {
       ).join('、')+'。'+q.explanation;
     });
     output.textContent = '得分：'+score+' / '+questions.length;
+    const signature = JSON.stringify(answers);
+    if (signature === lastSaved) {
+      saveStatus.textContent = '這次作答已儲存在此瀏覽器。';
+      return;
+    }
+    grade.disabled = true;
+    try {
+      await root.AIBResearchHistory.save([{
+        id: root.crypto.randomUUID(), topic: topic.id, source: 'AIB 研究測驗',
+        answered_at: new Date().toISOString(), score: {correct: score, total: questions.length},
+        answers: questions.map((question,i) => ({
+          question: question.question, selected: answers[i].map(option => question.options[option])
+        }))
+      }]);
+      lastSaved = signature;
+      saveStatus.textContent = '這次作答已儲存在此瀏覽器。';
+    } catch (error) {
+      saveStatus.textContent = '已計分，作答紀錄儲存失敗。'+error.message;
+    } finally {
+      grade.disabled = false;
+    }
   };
   el.querySelector('[data-reset]').onclick = () => {
     for (const input of el.querySelectorAll('input')) input.checked = false;
+    lastSaved = '';
     clearFeedback();
   };
 }
