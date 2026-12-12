@@ -88,7 +88,14 @@
         "answer": [
           1
         ],
-        "explanation": "期望金額相同不代表效用相同。"
+        "explanation": "風險趨避的效用函數呈凹形。在平均收益相同的情況下，較穩定的收益可帶來較高期望效用。",
+        "zh": "兩個 AI 專案的期望貨幣效益相同，但其中一個的不確定性明顯較高。為何風險趨避的組織可能偏好較穩定的專案？",
+        "optionsZh": [
+          "穩定專案的期望金額一定較高。",
+          "穩定專案可能提供較高的期望效用。",
+          "不確定的專案不可能是帕累托最適。",
+          "風險趨避保證實際報酬較高。"
+        ]
       },
       {
         "question": "An AI initiative provides a 50% chance of a $2 million net benefit and a 50% chance of zero. A decision-maker uses U(x) = √x, where x is measured in millions of dollars. What is the certainty equivalent?",
@@ -101,7 +108,14 @@
         "answer": [
           2
         ],
-        "explanation": "EU=0.5√2≈0.7071，CE=EU²=0.5百萬美元；B是EV，不是CE。詳見原始追問。"
+        "explanation": "先算 EU＝0.5√2＋0.5√0≈0.7071，再用反函數平方，得 CE＝0.5 百萬美元。100 萬美元是 EV，√2 是成功情境的效用。完整推導見同頁 Q2。",
+        "zh": "AI 專案有 50% 機率獲得 200 萬美元淨效益，另有 50% 機率為零。決策者採用 U(x)＝√x，x 以百萬美元計。確定等價是多少？",
+        "optionsZh": [
+          "25 萬美元。",
+          "100 萬美元。",
+          "50 萬美元。",
+          "約 141.42 萬美元。"
+        ]
       },
       {
         "question": "An enterprise assigns the same incremental value to every percentage-point improvement in model accuracy. However, stakeholders consider improvements above 95% to have minimal business value. What should the strategist do?",
@@ -114,7 +128,14 @@
         "answer": [
           1
         ],
-        "explanation": "非線性價值函數反映95%後改善趨緩。"
+        "explanation": "本題要改的是表現與價值的對應，例如 95% 以後拉平曲線。調整整體權重仍會把每個百分點視為等值。",
+        "zh": "企業對模型準確率每提高一個百分點給相同分數，但利害關係人認為超過 95% 後的改善幾乎沒有商業價值。策略師應怎麼做？",
+        "optionsZh": [
+          "提高所有專案的準確率權重。",
+          "用非線性價值函數反映遞減的邊際價值。",
+          "將準確率完全排除於評估之外。",
+          "不考慮成本，一律選擇準確率最高的模型。"
+        ]
       },
       {
         "question": "Which TWO practices support a reliable utility-based AI investment decision? (Select TWO.)",
@@ -129,7 +150,15 @@
           0,
           2
         ],
-        "explanation": "偏好萃取、敏感度分析；不得取代實證或合規。"
+        "explanation": "訪談可估計效用函數，敏感度分析檢查結果對偏好及機率假設的依賴。仍要保留實證與硬性合規門檻。",
+        "zh": "哪兩項做法能支援可靠的效用型 AI 投資決策？（選兩項）",
+        "optionsZh": [
+          "用結構化取捨情境訪談以萃取偏好。",
+          "假設所有利害關係人的風險偏好都相同。",
+          "以敏感度分析檢驗不確定的假設。",
+          "把強制隱私要求當成可取捨的效用分數。",
+          "用利害關係人偏好取代實證的成果估計。"
+        ]
       },
       {
         "question": "A business strategist evaluates several non-dominated AI solutions. Their financial, operational, and technical outcomes vary across uncertain future scenarios. Which approach BEST incorporates both stakeholder preferences and outcome uncertainty?",
@@ -142,7 +171,14 @@
         "answer": [
           3
         ],
-        "explanation": "MAUT同時考慮多屬性與不確定性。"
+        "explanation": "MAUT 在適當偏好條件下，可對每個情境的多屬性結果評估效用，再按情境機率加權。",
+        "zh": "策略師比較數個非支配 AI 方案，其財務、營運及技術成果會隨未來情境變動。哪種方式最能同時納入偏好與成果不確定性？",
+        "optionsZh": [
+          "只用帕累托支配。",
+          "僅按模型準確率排序。",
+          "帕累托 80/20 法則。",
+          "多屬性效用理論（MAUT）。"
+        ]
       }
     ]
   },
@@ -222,7 +258,14 @@
         "answer": [
           2
         ],
-        "explanation": "排名忽略資源及依賴。"
+        "explanation": "單案排名未考慮資源占用和依賴。兩個可同時執行的中段專案，可能勝過耗盡資源的首位專案。",
+        "zh": "企業已用加權評分模型為 AI 專案排序。為何嚴格按名次選擇可能無法讓組合價值最大？",
+        "optionsZh": [
+          "加權評分永遠算出錯誤分數。",
+          "排名較高的專案必有較高風險。",
+          "資源限制及專案相依性可能使其他組合更有價值。",
+          "投資組合管理要求上線所有專案。"
+        ]
       },
       {
         "question": "A retailer has a budget of $100,000. Project A costs $60,000 and delivers 90 value units. Projects B and C each cost $50,000 and deliver 70 value units. Which portfolio maximizes total value?",
@@ -235,7 +278,14 @@
         "answer": [
           3
         ],
-        "explanation": "B+C=140，符合預算。"
+        "explanation": "B＋C 恰用 10 萬美元，價值 140。A＋B 超出預算，單選 A 或 B 的價值較低。",
+        "zh": "零售商預算為 10 萬美元。A 成本 6 萬美元、價值 90；B 和 C 各成本 5 萬美元、價值各 70。哪個組合使總價值最大？",
+        "optionsZh": [
+          "只選 A。",
+          "選 A 和 B。",
+          "只選 B。",
+          "選 B 和 C。"
+        ]
       },
       {
         "question": "A data platform generates no direct revenue but is required for three high-value AI initiatives. How should it be evaluated?",
@@ -248,7 +298,14 @@
         "answer": [
           0
         ],
-        "explanation": "組合層級計入賦能價值，避免重複。"
+        "explanation": "將平台成本只計一次，把相依的營收放在對應專案，並用依賴條件禁止缺少平台的組合。",
+        "zh": "資料平台無直接營收，但三個高價值 AI 專案都必須依賴它。該如何評估？",
+        "optionsZh": [
+          "在投資組合層級納入成本與賦能價值。",
+          "因其單獨營收為零而排除。",
+          "把每個相依專案的全部營收再計入平台營收。",
+          "不論成本或可行性一律投資。"
+        ]
       },
       {
         "question": "Which TWO elements should be explicitly defined when formulating an AI portfolio optimization problem? (Select TWO.)",
@@ -263,7 +320,15 @@
           1,
           3
         ],
-        "explanation": "目標函數及資源、依賴限制。"
+        "explanation": "目標函數說明要最大化什麼，資源及依賴限制定義可行範圍。剩餘預算也可能出現在最佳解。",
+        "zh": "定義 AI 投資組合最佳化問題時，哪兩個元素應明確寫出？（選兩項）",
+        "optionsZh": [
+          "各 AI 技術的熱門程度。",
+          "代表目標商業成果的目標函數。",
+          "把已發生的沉沒成本當作唯一規準。",
+          "資源限制與強制的專案相依性。",
+          "必須花完所有預算的規定。"
+        ]
       },
       {
         "question": "Two AI initiatives target the same customer segment and may generate overlapping revenue benefits. What should the strategist do when estimating portfolio value?",
@@ -276,7 +341,14 @@
         "answer": [
           1
         ],
-        "explanation": "計入重疊與交互作用。"
+        "explanation": "對同一批轉換或營收去重，必要時另外估計互補效果。可用交互項表示兩案同時執行才出現的效益或重疊。",
+        "zh": "兩項 AI 專案鎖定同一客群，預測的營收效益可能重疊。策略師應如何估計組合價值？",
+        "optionsZh": [
+          "不加調整，直接加總預測效益。",
+          "納入效益重疊與專案間可能的交互作用。",
+          "一律終止其中一項專案。",
+          "以技術準確率取代商業價值。"
+        ]
       }
     ]
   },
@@ -344,7 +416,14 @@
         "answer": [
           1
         ],
-        "explanation": "標準需求、時程短、能力不足，優先成熟服務。"
+        "explanation": "成熟服務可縮短導入並減少自行維護。仍須確認擷取品質、整合、合規與費用符合需求。",
+        "zh": "零售商須在六週內部署標準文件擷取 AI。組織的機器學習專業有限，而文件擷取不構成競爭差異。最適當的做法是什麼？",
+        "optionsZh": [
+          "從零建置客製文件擷取模型。",
+          "採購成熟的託管 AI 文件擷取服務。",
+          "和研究夥伴共同開發新基礎模型。",
+          "等內部機器學習團隊成立後再實施。"
+        ]
       },
       {
         "question": "An enterprise possesses proprietary customer data and unique industry-specific decision rules. Its proposed AI solution is expected to become a long-term competitive advantage. The enterprise has a capable engineering team. Which strategy should be considered FIRST?",
@@ -357,7 +436,14 @@
         "answer": [
           2
         ],
-        "explanation": "掌握差異化，通用元件可採購。"
+        "explanation": "先掌握會形成壁壘的資料、規則及決策流程。文件擷取或模型服務等成熟元件可以按需要採購。",
+        "zh": "企業持有專屬客戶資料與獨特產業決策規則，預期方案將形成長期競爭優勢，且已有能勝任的工程團隊。應優先考慮哪種策略？",
+        "optionsZh": [
+          "只因初期成本低而採購通用方案。",
+          "把所有專屬資料及決策邏輯交給外部供應商。",
+          "自建差異化能力，同時評估以託管服務支援通用元件。",
+          "選擇市占率最大的供應商。"
+        ]
       },
       {
         "question": "A company has extensive industry knowledge but lacks the specialized AI expertise needed to develop a differentiated solution. It wants to retain strategic control and develop internal capabilities over time. What is the MOST appropriate approach?",
@@ -370,7 +456,14 @@
         "answer": [
           0
         ],
-        "explanation": "合作互補，IP和知識移轉保留長期能力。"
+        "explanation": "夥伴提供互補技術，公司保留領域知識及控制。合約應寫清楚資料權、成果歸屬、移轉及退出方式。",
+        "zh": "公司熟悉產業，但缺乏開發差異化方案所需的專業 AI 能力。希望保留策略控制，並逐步累積內部能力。最佳做法是什麼？",
+        "optionsZh": [
+          "建立策略合作，訂定清楚的智慧財產權與知識移轉條款。",
+          "採購不相干的現成方案。",
+          "永久外包所有策略決策。",
+          "在做任何可行性評估前先訓練完整內部團隊。"
+        ]
       },
       {
         "question": "An AI vendor offers a solution with significantly lower initial costs than an internal development proposal. Which TWO factors should the strategist evaluate before making a decision? (Select TWO.)",
@@ -385,7 +478,15 @@
           1,
           3
         ],
-        "explanation": "比較TCO和治理、合規、合約。"
+        "explanation": "初始報價只涵蓋一段成本。還須評估維運、用量及退出費用，並確認資料流與合約能滿足治理要求。",
+        "zh": "供應商方案的初期成本遠低於自建提案。策略師決策前應評估哪兩個因素？（選兩項）",
+        "optionsZh": [
+          "供應商在社群媒體上的熱門程度。",
+          "包含整合與遷移在內的生命週期總成本。",
+          "與業務需求無關的 AI 功能數量。",
+          "資料治理、法規遵循與合約限制。",
+          "其他無關 AI 專案已花的金額。"
+        ]
       },
       {
         "question": "An organization needs a proprietary retail decision engine but does not need to differentiate itself through foundation model development. Which architecture BEST supports its business strategy?",
@@ -398,7 +499,14 @@
         "answer": [
           3
         ],
-        "explanation": "混合策略掌握核心邏輯，重用成熟模型。"
+        "explanation": "把零售規則、資料治理及最佳化目標留在可控制的模組，再選擇合適的模型作為元件。",
+        "zh": "組織需要專屬零售決策引擎，但不必靠自行開發基礎模型形成差異。哪種架構最符合策略？",
+        "optionsZh": [
+          "所有元件一律自建以消除外部依賴。",
+          "採購整套決策引擎，放棄業務邏輯的控制權。",
+          "先訓練基礎模型，再定義零售應用情境。",
+          "自建專屬決策邏輯，整合合適的商用或開源模型。"
+        ]
       }
     ]
   },
@@ -462,7 +570,14 @@
         "answer": [
           1
         ],
-        "explanation": "營運價值仍在，競爭者追上後相對優勢消失。"
+        "explanation": "節省工時仍改善自身成本。因為競爭者已能達到同一水準，這項能力較難再支撐差異化。",
+        "zh": "零售商採用市場普遍可得的 AI 服務縮短行銷製作時間，主要競爭者很快也達到同等效率。最可能發生什麼？",
+        "optionsZh": [
+          "它的營運價值完全消失。",
+          "相對優勢消失，回到競爭均勢，營運價值仍可能存在。",
+          "它取得了永久壟斷。",
+          "必須終止該技術。"
+        ]
       },
       {
         "question": "Which capability is more likely to support a sustainable advantage?",
@@ -475,7 +590,14 @@
         "answer": [
           1
         ],
-        "explanation": "獨特、難模仿且能由組織實現的能力較可能持續。"
+        "explanation": "依 VRIO，資源須能創造價值、稀有、難模仿，並由組織有效運用。專有資料與流程較可能同時滿足這些條件。",
+        "zh": "哪項能力比較可能支撐可持續的優勢？",
+        "optionsZh": [
+          "與競爭者使用完全相同的通用 API。",
+          "難以複製的專有資料及決策流程，並已在組織內落實。",
+          "大量從未使用的 AI 功能。",
+          "一次提高模型準確率，但沒有業務成效。"
+        ]
       },
       {
         "question": "How should an AI strategist determine AI investment levels in a new industry?",
@@ -488,7 +610,14 @@
         "answer": [
           2
         ],
-        "explanation": "依產業成熟度、競爭與價值決策。"
+        "explanation": "根據成熟度、資料與治理條件估計可行價值，再依競爭情勢決定試點或擴張幅度。",
+        "zh": "AI 策略師應如何決定在新產業的 AI 投資程度？",
+        "optionsZh": [
+          "比照每家競爭者的預算。",
+          "投入所有資源到最新穎的模型。",
+          "評估產業成熟度、競爭動態、商業價值及限制。",
+          "忽略產業差異。"
+        ]
       }
     ]
   },
@@ -556,7 +685,14 @@
         "answer": [
           1
         ],
-        "explanation": "Pilot成功不代表規模化有經濟效益。"
+        "explanation": "試點已提供價值訊號，規模化的單位經濟仍不成立。先測試降本、精準投放等改善方式，重新估算再決定。",
+        "zh": "AI 推薦試點使顧客轉換率提高 12%，但預估全企業上線的營運成本超過增量利潤。AI 商業策略師下一步該做什麼？",
+        "optionsZh": [
+          "試點已達標，立即擴大。",
+          "暫停擴展，評估改善經濟永續性的機會。",
+          "永久終止所有 AI 推薦專案。",
+          "直接增加導入預算。"
+        ]
       },
       {
         "question": "An AI initiative has consumed substantial development resources. Recent market changes have eliminated the business need, and no viable alternative use case exists. What is the MOST appropriate decision?",
@@ -569,7 +705,14 @@
         "answer": [
           2
         ],
-        "explanation": "未來價值不足，停止並重新配置，勿受沉沒成本影響。"
+        "explanation": "從今天起比較未來效益與成本。已發生的不可回收成本不應促成再投資，到期或終止義務仍須計入。",
+        "zh": "AI 專案已投入大量開發資源，近期市場變化使需求消失，也沒有可行的替代用途。最適當的決策是什麼？",
+        "optionsZh": [
+          "繼續開發以收回沉沒成本。",
+          "擴大專案以吸引新客。",
+          "終止專案並重新分配剩餘資源。",
+          "提高技術指標的目標。"
+        ]
       },
       {
         "question": "Which TWO conditions provide the strongest justification for scaling an AI initiative? (Select TWO.)",
@@ -584,7 +727,15 @@
           0,
           3
         ],
-        "explanation": "實證增量價值及可持續成本、治理。"
+        "explanation": "擴大需要證據顯示有效，以及營運、成本與治理承接能力。過去支出和競爭者消息都無法取代這兩項。",
+        "zh": "哪兩個條件最能支持擴大 AI 專案？（選兩項）",
+        "optionsZh": [
+          "已證明可衡量的增量商業價值。",
+          "已花掉原始預算的大部分。",
+          "AI 模型採用目前最新技術。",
+          "組織能在更大規模下負擔營運成本並維持治理。",
+          "競爭者已宣布類似 AI 專案。"
+        ]
       },
       {
         "question": "A high-value AI initiative cannot proceed because essential customer data is incomplete. A data integration project is expected to resolve the issue within three months. What should the strategist recommend?",
@@ -597,7 +748,14 @@
         "answer": [
           3
         ],
-        "explanation": "障礙可改善，設定恢復條件與重審。"
+        "explanation": "障礙有明確修復路徑，可定義資料完整度、責任人與審查日，達標後再決定是否恢復。",
+        "zh": "某高價值 AI 專案因必要顧客資料不完整而無法推進，資料整合預計三個月內可解決。策略師應怎麼建議？",
+        "optionsZh": [
+          "目前不可行，立即終止。",
+          "用不完整資料擴大部署。",
+          "忽略資料依賴以維持原時程。",
+          "先暫停，訂定恢復條件，資料整合後再評估。"
+        ]
       },
       {
         "question": "An AI solution achieves high model accuracy but does not improve any business KPI. What should determine whether additional investment is justified?",
@@ -610,7 +768,14 @@
         "answer": [
           2
         ],
-        "explanation": "四大評估面向，而非技術指標。"
+        "explanation": "需確認改善技術表現能否帶來有用行動與成果，並評估後續導入是否可行及可持續。",
+        "zh": "AI 方案模型準確率很高，卻沒有改善任何商業 KPI。決定是否追加投資時應依據什麼？",
+        "optionsZh": [
+          "僅看模型準確率。",
+          "專案投入的工程師人數。",
+          "未來商業價值、策略一致性、可行性及永續性的證據。",
+          "過去模型訓練費用。"
+        ]
       }
     ]
   },
@@ -677,7 +842,14 @@
         "answer": [
           1
         ],
-        "explanation": "先適配目標、資料、行為。"
+        "explanation": "先將主動解約改寫為零售的失活定義，檢查可用資料、干預方式及增量 KPI，再驗證模型。",
+        "zh": "零售公司想借鏡電信業成功的顧客流失預測方法。AI 商業策略師應先做什麼？",
+        "optionsZh": [
+          "未經修改即部署電信模型。",
+          "評估零售業特有的目標、資料特性及顧客行為。",
+          "沿用電信公司的流失定義與成功指標。",
+          "把 AI 預算提高到與電信業相同。"
+        ]
       },
       {
         "question": "A company wants to reuse its AI capabilities across several industries while maintaining industry-specific differentiation. Which approach is MOST appropriate?",
@@ -690,7 +862,14 @@
         "answer": [
           2
         ],
-        "explanation": "共用基礎配合垂直資料、流程、治理。"
+        "explanation": "將模型接入及監控等基礎能力共用，再針對每個產業調整資料、決策規則、流程和合規門檻。",
+        "zh": "公司希望在多個產業重用 AI 能力，同時保有產業差異化。最適合哪個做法？",
+        "optionsZh": [
+          "每個產業都各建一套完全獨立的平台。",
+          "所有產業使用相同工作流程和商業規則。",
+          "建置可重用的 AI 基礎，配合產業專屬的資料模型及流程。",
+          "取消各產業特有的治理要求。"
+        ]
       },
       {
         "question": "Two industries demonstrate different levels of AI maturity and face different regulatory risks. How should an organization determine its AI investment strategy?",
@@ -703,7 +882,14 @@
         "answer": [
           3
         ],
-        "explanation": "依成熟度、價值、競爭、監管。"
+        "explanation": "用各產業的價值、風險和準備度決定投資節奏。相同預算比例或先進程度無法反映不同的治理約束。",
+        "zh": "兩個產業的 AI 成熟度不同，也面臨不同監管風險。組織應如何制定投資策略？",
+        "optionsZh": [
+          "兩個產業投入相同營收比例。",
+          "優先投資技術最先進的產業。",
+          "複製最大競爭者的投資策略。",
+          "評估產業成熟度、商業價值、競爭態勢及法規要求。"
+        ]
       }
     ]
   }

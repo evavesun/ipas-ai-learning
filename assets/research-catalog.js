@@ -141,6 +141,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AIB 的 Business alignment 是說什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回完整商業對齊流程、會員策略分支、F1 與 ROI 對照及雙語題解。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -164,6 +169,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "Value Driver Tree 是什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回價值驅動樹、因果迴路、營收敏感度與投資報酬的計算。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -188,6 +198,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AIB 的 Portfolio prioritization｜投資組合內容是什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回四象限、70／20／10 示意與含前置條件的預算配置。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -212,6 +227,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "我想繼續研究 MCDA。",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回 AHP、TOPSIS 計算、必要條件閘門與零售決策架構。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -236,6 +256,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "請繼續教我 Pareto Optimality。",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回膝點、ε 限制法、加權無法涵蓋的非支撐解及招商配置應用。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -275,6 +300,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "那這個問題的解答是什麼？",
         "kind": "原始追問"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回 Q2 百萬美元口徑、三段追問、反查曲線及非線性價值比較。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -300,6 +330,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "好，可以繼續 Portfolio Optimization。",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "依目標、資源與依賴自動套用最佳組合，並補回剪枝與招商配置例題。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -326,6 +361,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AIB 的 Build / Buy / Partner 在說什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回自建、採購與合作的選型準則、累積 TCO 與分層採購架構。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -350,6 +390,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AIB Competitive advantage 在說什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回相對競爭優勢、Porter 策略與 VRIO 的證據判斷。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -374,6 +419,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AWS AIB 的 Scale / Pause / Terminate 是什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回試點、規模化損益兩平、安全閘門與退出條件。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [
@@ -398,6 +448,11 @@ const aibTopics=[
         "date": "2026-12-12",
         "question": "AIB 的 Cross-industry 是說什麼？",
         "kind": "原始研究問題"
+      },
+      {
+        "date": "2026-12-12",
+        "question": "補回跨產業移轉步驟與水平基礎能力、垂直應用的混合架構。",
+        "kind": "教材補充與互動驗證"
       }
     ],
     "references": [

@@ -57,7 +57,14 @@
         "answer": [
           1
         ],
-        "explanation": "先定義留存目標、價值因子與基準；其他選項都太早選技術或蒐集資料。"
+        "explanation": "先說清楚要留住哪些顧客、怎麼衡量以及現況如何，才能選擇方案。高準確率、聊天機器人或更多資料都無法先回答這些問題。",
+        "zh": "零售公司想提高顧客留存率。為了使 AI 與商業目標對齊，策略師首先該做什麼？",
+        "optionsZh": [
+          "選擇最準確的機器學習模型。",
+          "定義留存目標、找出業務驅動因素並建立 KPI 基準。",
+          "部署生成式 AI 聊天機器人以提高互動。",
+          "在定義應用情境前，盡量蒐集更多顧客資料。"
+        ]
       }
     ]
   },
@@ -123,7 +130,14 @@
         "answer": [
           1
         ],
-        "explanation": "連結企業價值與可改善的營運變數。"
+        "explanation": "把獲利拆成營收和成本，再拆到活躍率、客單價等可量測變數，就能定位改善點。",
+        "zh": "零售商想透過 AI 改善獲利。建立價值驅動樹的首要目的是什麼？",
+        "optionsZh": [
+          "找出最先進的 AI 模型。",
+          "將商業成果連到可衡量的營運驅動因子。",
+          "以機器學習取代財務預測。",
+          "盡可能增加 AI 應用情境的數量。"
+        ]
       },
       {
         "question": "Two AI initiatives generate different levels of incremental revenue. How should a strategist prioritize them?",
@@ -136,7 +150,14 @@
         "answer": [
           2
         ],
-        "explanation": "營收增量不等於淨效益。"
+        "explanation": "較高的增量營收可能伴隨更高的成本。把增量毛利、投入及風險放在同一期間比較才能判斷優先順序。",
+        "zh": "兩項 AI 專案可帶來不同的增量營收。策略師該如何排序？",
+        "optionsZh": [
+          "選擇增量營收最高的專案。",
+          "選擇模型準確率最高的專案。",
+          "比較預期商業價值、成本、可行性及風險。",
+          "選擇可用資料量最大的專案。"
+        ]
       },
       {
         "question": "A value driver tree suggests that personalized recommendations could increase average basket size. What should the strategist do to validate this assumption?",
@@ -149,7 +170,14 @@
         "answer": [
           3
         ],
-        "explanation": "用控制實驗驗證因果與增量。"
+        "explanation": "適當分組後比較客單價與毛利，可估計推薦造成的增量。價值樹中的關係本身只是一項待驗證假設。",
+        "zh": "價值驅動樹指出個人化推薦可能提高平均客單價。策略師應如何驗證這項假設？",
+        "optionsZh": [
+          "因為關係出現在樹上，所以假設有因果關係。",
+          "只衡量模型準確率。",
+          "增加推薦訊息的數量。",
+          "進行有對照組的實驗並衡量增量商業成果。"
+        ]
       }
     ]
   },
@@ -213,7 +241,14 @@
         "answer": [
           1
         ],
-        "explanation": "試行成功不代表具備規模經濟。"
+        "explanation": "用規模化用量重估單位成本和實現效益，再測試可行的降本方法。既有投入是沉沒成本。",
+        "zh": "某 AI 專案在試點展現高商業價值，但預期全企業導入後，營運成本會超過效益。策略師下一步該做什麼？",
+        "optionsZh": [
+          "試點既已成功，直接擴大。",
+          "暫停擴展並評估如何改善經濟永續性。",
+          "因為已投入大量資源，所以持續部署。",
+          "按技術表現給予高優先順序。"
+        ]
       },
       {
         "question": "A retailer identifies a high-value recommendation use case, but its customer data is fragmented across multiple systems. What is the MOST appropriate portfolio decision?",
@@ -226,7 +261,14 @@
         "answer": [
           2
         ],
-        "explanation": "先補賦能基礎，再分階段執行。"
+        "explanation": "資料整合是推薦的前置條件。先驗證整合可行性，再由小範圍測試推進，保留高價值機會。",
+        "zh": "零售商找到一個高價值的推薦情境，但顧客資料分散在多個系統。最適當的投資組合決策為何？",
+        "optionsZh": [
+          "永久終止推薦專案。",
+          "不再評估，僅用現有資料部署推薦模型。",
+          "優先建設所需資料能力，分階段導入推薦。",
+          "只投資高可行性、低價值的專案。"
+        ]
       },
       {
         "question": "An organization has limited AI investment resources. Which TWO factors should be considered when constructing an AI portfolio? (Select TWO.)",
@@ -241,7 +283,15 @@
           1,
           3
         ],
-        "explanation": "考慮價值、策略、資源與相依性，而非沉沒成本或熱門度。"
+        "explanation": "先用策略和價值篩選，再將預算、人力與依賴寫入組合限制。沉沒成本、熱門度與模型數量無法替代這些條件。",
+        "zh": "組織的 AI 投資資源有限。建構投資組合時應考慮哪兩項因素？（選兩項）",
+        "optionsZh": [
+          "各專案已花費的金額。",
+          "預期商業價值與策略一致性。",
+          "各 AI 技術的熱門程度。",
+          "資源限制與專案之間的相依性。",
+          "各方案包含的 AI 模型數量。"
+        ]
       }
     ]
   },
@@ -322,7 +372,14 @@
         "answer": [
           1
         ],
-        "explanation": "AHP 兩兩比較與一致性檢查。"
+        "explanation": "AHP 讓各方說明準則間的權衡，CR 可以找出互相衝突的判斷。即使 CR 合格，仍要查核評分證據。",
+        "zh": "組織正在評估多項 AI 專案，各部門對商業價值、可行性與永續性的相對重要性有分歧。哪種方式最能支援有結構的共識形成？",
+        "optionsZh": [
+          "選擇預測營收最高的專案。",
+          "透過兩兩比較推導準則權重，並檢查一致性。",
+          "跳過利害關係人諮詢，直接採等權重。",
+          "優先選擇技術成熟度最高的專案。"
+        ]
       },
       {
         "question": "An AI initiative receives the highest weighted score but fails a mandatory data privacy requirement. What should the strategist do?",
@@ -335,7 +392,14 @@
         "answer": [
           2
         ],
-        "explanation": "合規硬性限制不能補償。"
+        "explanation": "先過隱私與合規門檻才納入排序。提高權重或平均分數都無法消除具體違規。",
+        "zh": "某 AI 專案加權總分最高，卻無法滿足強制資料隱私要求。策略師應如何處理？",
+        "optionsZh": [
+          "因為總分最高而核准。",
+          "提高商業價值權重。",
+          "暫停或排除該專案，直到符合強制要求。",
+          "與另一項專案的分數取平均。"
+        ]
       },
       {
         "question": "Two AI initiatives frequently exchange ranking positions when criteria weights change slightly. What does this indicate?",
@@ -348,7 +412,14 @@
         "answer": [
           0
         ],
-        "explanation": "對權重高度敏感，需要檢視假設。"
+        "explanation": "名次反轉表示排序對權重變動敏感。找出交叉點並檢查合理的權重區間，有助判斷排名是否穩健。",
+        "zh": "準則權重略微調整時，兩項 AI 專案經常互換名次。這表示什麼？",
+        "optionsZh": [
+          "決策對權重假設敏感。",
+          "應終止兩個專案。",
+          "模型證明它們具有完全相同的商業價值。",
+          "原始排名較高者一定正確。"
+        ]
       },
       {
         "question": "An enterprise wants to improve AI portfolio decisions using MCDA. Which TWO practices are most appropriate? (Select TWO.)",
@@ -363,7 +434,15 @@
           1,
           3
         ],
-        "explanation": "評分規準與敏感度分析，仍需資源限制。"
+        "explanation": "評分規準讓各部門能用同一尺度比較，敏感度分析則揭露結論依賴哪些假設。組合決策仍須另查預算和相依性。",
+        "zh": "企業想用 MCDA 改善 AI 投資組合決策。哪兩種做法最適當？（選兩項）",
+        "optionsZh": [
+          "將強制合規要求當作可選偏好。",
+          "定義可衡量的評分準則和證據要求。",
+          "只使用已發生的開發成本。",
+          "對不確定的評分和權重進行敏感度分析。",
+          "假設排名最高的專案必然構成最佳組合。"
+        ]
       },
       {
         "question": "Which statement BEST describes the relationship between machine learning and MCDA?",
@@ -376,7 +455,14 @@
         "answer": [
           3
         ],
-        "explanation": "ML 估計結果，MCDA 評估偏好與取捨。"
+        "explanation": "模型可預測需求、利潤或風險，決策者再明定如何衡量與取捨這些結果。",
+        "zh": "哪項敘述最能描述機器學習與 MCDA 的關係？",
+        "optionsZh": [
+          "MCDA 會從歷史資料自動學出最佳商業策略。",
+          "機器學習使利害關係人偏好不再重要。",
+          "兩種方法必然得出相同建議。",
+          "機器學習可估計結果，MCDA 可依多項決策準則評估方案。"
+        ]
       }
     ]
   },
@@ -449,7 +535,14 @@
         "answer": [
           1
         ],
-        "explanation": "所有準則不差且成本更好，符合支配。"
+        "explanation": "較便宜的方案在所有評估準則上至少持平，成本又嚴格更優，因此支配較昂貴的方案。",
+        "zh": "某 AI 專案成本比另一項低，商業價值至少相同，其他評估準則也相等。哪個概念可以解釋為何可排除較昂貴的專案？",
+        "optionsZh": [
+          "沉沒成本分析。",
+          "帕累托支配。",
+          "策略多角化。",
+          "模型正則化。"
+        ]
       },
       {
         "question": "Two AI solutions are Pareto optimal. One delivers higher accuracy, while the other has lower operating costs. What should the strategist do NEXT?",
@@ -462,7 +555,14 @@
         "answer": [
           2
         ],
-        "explanation": "非支配不等於唯一最佳。"
+        "explanation": "兩方案沒有支配關係。可先檢查必要的準確率和成本上限，再依可接受的成本與品質取捨選擇。",
+        "zh": "兩個 AI 方案都屬於帕累托最適，一個較準確，另一個營運成本較低。策略師接下來該做什麼？",
+        "optionsZh": [
+          "一律選擇較準確的方案。",
+          "將兩個方案都排除。",
+          "評估利害關係人的偏好及商業限制，選擇合適的取捨。",
+          "假設兩個方案的 ROI 必然相同。"
+        ]
       },
       {
         "question": "Which TWO statements about Pareto optimality are correct? (Select TWO.)",
@@ -477,7 +577,15 @@
           1,
           3
         ],
-        "explanation": "不需要權重，可能有多解，不保證公平。"
+        "explanation": "支配由各準則的方向及表現判斷，不需先加權。多個非支配解可代表不同取捨，公平仍須另行建模。",
+        "zh": "關於帕累托最適，下列哪兩項正確？（選兩項）",
+        "optionsZh": [
+          "每個帕累托最適解都同時最大化所有目標。",
+          "在可行集合中，非支配解無法改善一個目標而不使其他目標變差。",
+          "帕累托最適保證公平。",
+          "同一個決策問題可存在多個帕累托最適解。",
+          "辨識支配前必須先訂定準則權重。"
+        ]
       },
       {
         "question": "A retailer wants to select the highest-value AI initiative while ensuring that implementation costs do not exceed a fixed budget. Which approach is MOST appropriate?",
@@ -490,7 +598,14 @@
         "answer": [
           0
         ],
-        "explanation": "在預算硬限制下最大化價值。"
+        "explanation": "先用預算排除不可行解，再在可行解中比較價值。預算在此是限制條件。",
+        "zh": "零售商希望選到商業價值最高的 AI 專案，但導入成本不得超過固定預算。哪個做法最適當？",
+        "optionsZh": [
+          "在預算限制下最大化商業價值。",
+          "不考慮成本，直接最大化商業價值。",
+          "所有準則皆給零權重。",
+          "選擇沉沒成本最高的專案。"
+        ]
       },
       {
         "question": "An AI strategist removes a project because it is dominated on standalone cost and revenue. However, the project is a required data foundation for three other initiatives. What is the primary issue with this decision?",
@@ -503,7 +618,14 @@
         "answer": [
           2
         ],
-        "explanation": "需組合層級評估依賴與賦能。"
+        "explanation": "需比較含前置基礎建設的完整投資組合。直接營收為零的前置專案，也可能使有價值的組合變得可行。",
+        "zh": "策略師僅看單一專案的成本與營收，移除了一個受支配方案，但它是另外三個專案必要的資料基礎。此決策的主要問題為何？",
+        "optionsZh": [
+          "帕累托支配永遠無法應用於 AI 專案。",
+          "該專案永遠應拿到最高預算。",
+          "評估忽略專案相依性及其對整體組合的賦能價值。",
+          "應只根據以往支出選擇該專案。"
+        ]
       }
     ]
   }
