@@ -68,3 +68,23 @@ test('storage errors preserve saved data and the parser rejects invalid packages
   assert.throws(() => history.merge(readOnly, [partial]), /QuotaExceededError/);
   assert.deepEqual(history.read(target).records, [full]);
 });
+
+test('a topic uses its latest local record or the specific historical attempt', () => {
+  const unrelated = {...full, id: 'another-topic', topic: 'utility-theory'};
+  const records = [partial, full, unrelated];
+  assert.equal(history.findRecord(records, 'mcda'), full);
+  assert.equal(history.findRecord(records, 'mcda', partial.id), partial);
+  assert.equal(history.findRecord(records, 'mcda', unrelated.id), full);
+  assert.equal(history.findRecord(records, 'pareto-optimality'), undefined);
+});
+
+test('restoration matches question and option text even when their order changes', () => {
+  const questions = [
+    {question: 'Select two criteria.', options: ['Value', 'Risk', 'Feasibility'], answer: [0, 2]},
+    {question: 'An unanswered question', options: ['Value', 'Risk'], answer: [0]}
+  ];
+  assert.deepEqual(history.restoreAnswers(questions, full), [[0, 2], []]);
+  const changed = [{...questions[0], options: ['Value', 'New criterion']}];
+  assert.deepEqual(history.restoreAnswers(changed, full), [[]]);
+  assert.deepEqual(history.restoreAnswers([{...questions[0], answer: [0]}], full), [[]]);
+});

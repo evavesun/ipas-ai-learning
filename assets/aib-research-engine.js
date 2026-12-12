@@ -215,10 +215,10 @@ function mountLab(el,id) {
   draw();
 }
 
-function mountQuiz(el,topic) {
+function mountQuiz(el,topic,record) {
   const questions = topic.quiz;
   el.id = 'quiz-'+topic.id;
-  el.innerHTML = questions.map((q,i)=>{
+  el.innerHTML = '<p class="quiz-restore muted" aria-live="polite" hidden></p>'+questions.map((q,i)=>{
     const multi = q.answer.length > 1;
     return '<fieldset><legend lang="en">Q'+(i+1)+'. '+esc(q.question)+'</legend>'+
       '<p class="quiz-translation">'+esc(q.zh)+'</p>'+
@@ -234,13 +234,49 @@ function mountQuiz(el,topic) {
   const output = el.querySelector('output');
   const saveStatus = el.querySelector('[role=status]');
   const grade = el.querySelector('[data-grade]');
+  const restoreNotice = el.querySelector('.quiz-restore');
   let lastSaved = '';
+  let editing = false;
   const clearFeedback = () => {
     for (const feedback of el.querySelectorAll('.feedback')) feedback.hidden = true;
+    restoreNotice.hidden = true;
     output.textContent = '';
     saveStatus.textContent = '';
   };
-  el.addEventListener('change',clearFeedback);
+  const showFeedback = answers => fields.reduce((score,field,i) => {
+    const chosen = answers[i];
+    if (!chosen.length) return score;
+    const q = questions[i];
+    const correct = chosen.length===q.answer.length && q.answer.every(answer=>chosen.includes(answer));
+    const feedback = field.querySelector('.feedback');
+    feedback.hidden = false;
+    feedback.textContent = (correct?'答對！':'答錯。')+' 正確答案：'+q.answer.map(
+      answer=>String.fromCharCode(65+answer)+' '+q.optionsZh[answer]
+    ).join('、')+'。'+q.explanation;
+    return score+Number(correct);
+  },0);
+  const restore = previous => {
+    if (editing) return;
+    clearFeedback();
+    lastSaved = '';
+    const restored = previous ? root.AIBResearchHistory.restoreAnswers(questions,previous) : questions.map(()=>[]);
+    fields.forEach((field,i)=>{
+      for (const input of field.querySelectorAll('input')) input.checked = restored[i].includes(+input.value);
+    });
+    const count = restored.filter(answer=>answer.length).length;
+    if (!count) return;
+    showFeedback(restored);
+    restoreNotice.hidden = false;
+    restoreNotice.textContent = '已帶回 '+count+' / '+questions.length+' 題的作答。'+
+      (previous.score ? '當時得分 '+previous.score.correct+' / '+previous.score.total+'。' : '')+
+      '來源為 '+previous.source+'。';
+    if (count===questions.length && previous.score) lastSaved = JSON.stringify(restored);
+  };
+  restore(record);
+  el.addEventListener('change',()=>{
+    editing = true;
+    clearFeedback();
+  });
   grade.onclick = async () => {
     const answers = fields.map(field=>[...field.querySelectorAll('input:checked')].map(input=>+input.value));
     const missing = answers.findIndex(answer=>!answer.length);
@@ -248,17 +284,8 @@ function mountQuiz(el,topic) {
       output.textContent = '請先完成第 '+(missing+1)+' 題。';
       return;
     }
-    let score = 0;
-    fields.forEach((field,i)=>{
-      const q = questions[i];
-      const correct = answers[i].length===q.answer.length && q.answer.every(answer=>answers[i].includes(answer));
-      score += Number(correct);
-      const feedback = field.querySelector('.feedback');
-      feedback.hidden = false;
-      feedback.textContent = (correct?'答對！':'答錯。')+' 正確答案：'+q.answer.map(
-        answer=>String.fromCharCode(65+answer)+' '+q.optionsZh[answer]
-      ).join('、')+'。'+q.explanation;
-    });
+    editing = true;
+    const score = showFeedback(answers);
     output.textContent = '得分：'+score+' / '+questions.length;
     const signature = JSON.stringify(answers);
     if (signature === lastSaved) {
@@ -283,10 +310,12 @@ function mountQuiz(el,topic) {
     }
   };
   el.querySelector('[data-reset]').onclick = () => {
+    editing = true;
     for (const input of el.querySelectorAll('input')) input.checked = false;
     lastSaved = '';
     clearFeedback();
   };
+  return restore;
 }
 function flow(items){const h=items.length*62;return '<svg class="flow" viewBox="0 0 400 '+h+'" role="img" aria-label="研究架構">'+items.map((t,i)=>'<rect x="35" y="'+(i*62+3)+'" width="330" height="43" rx="7" fill="'+(i===0?'#2563eb':'#eaf2ff')+'" stroke="#2563eb"/><text x="200" y="'+(i*62+29)+'" text-anchor="middle" style="fill:'+(i===0?'white':'#173c69')+';font-weight:600">'+esc(t)+'</text>'+(i===items.length-1?'':'<path d="M200 '+(i*62+46)+'v14 m-4 -5 4 5 4 -5" stroke="#64748b" fill="none"/>')).join('')+'</svg>'}
 
@@ -294,6 +323,19 @@ function mount() {
   const topics = [...root.AIBResearchPart1,...root.AIBResearchPart2];
   const app = document.getElementById('research-content');
   const path = 'research-aib-20261212.html';
+  const [target, attemptId] = location.hash.slice(1).split('~',2);
+  const history = root.AIBResearchHistory;
+  const readRecords = () => {
+    try {
+      return history?.read?.(root.localStorage)?.records;
+    } catch {
+      // The history page reports read errors while lessons and quizzes remain usable.
+      return undefined;
+    }
+  };
+  const records = readRecords() ?? [];
+  const pickRecord = (saved,topic) => history?.findRecord?.(saved,topic.id,
+    target==='quiz-'+topic.id ? attemptId : undefined);
   const requested = new URLSearchParams(location.search).get('topic');
   const topicId = topics.find(topic=>topic.id===requested)?.id;
   const current = topicId ? topics.filter(t=>t.id===topicId) : topics;
@@ -317,7 +359,7 @@ function mount() {
       ).join('')+'</ul><p><a href="../lessons/strategist/lesson.html?id='+t.course+'">返回 '+t.course+
       ' 正式課程</a> · <a href="../index.html#research">返回研究中心</a></p></section>';
   }).join('');
-  for (const topic of current) {
+  const updateQuizzes = current.map(topic=>{
     const section = document.getElementById(topic.id);
     const template = document.getElementById('source-'+topic.id);
     const study = section.querySelector('.topic-study');
@@ -329,9 +371,14 @@ function mount() {
       link.href = path+'?topic='+targetTopic.id+link.hash;
     }
     for (const el of section.querySelectorAll('[data-lab]')) mountLab(el,el.dataset.lab);
-    mountQuiz(section.querySelector('[data-quiz]'),topic);
-  }
-  const target = location.hash.slice(1);
+    const restore = mountQuiz(section.querySelector('[data-quiz]'),topic,pickRecord(records,topic));
+    return saved=>restore(pickRecord(saved,topic));
+  });
+  root.addEventListener('storage',event=>{
+    if (event.key!==history?.KEY && event.key!==null) return;
+    const saved = readRecords();
+    if (saved) updateQuizzes.forEach(update=>update(saved));
+  });
   const anchor = /^[a-z0-9-]+$/.test(target) ? document.getElementById(target) : null;
   if (anchor) anchor.scrollIntoView();
 }

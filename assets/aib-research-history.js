@@ -68,6 +68,21 @@
     return raw === null ? empty() : parse(raw);
   }
 
+  function findRecord(records, topic, id) {
+    const matches = records.filter(record => record.topic === topic);
+    return matches.find(record => record.id === id) ?? matches.at(-1);
+  }
+
+  function restoreAnswers(questions, record) {
+    const byQuestion = new Map(record.answers.map(answer => [answer.question, answer.selected]));
+    return questions.map(question => {
+      const selected = byQuestion.get(question.question) ?? [];
+      const indexes = question.options.flatMap((option, i) => selected.includes(option) ? [i] : []);
+      if (indexes.length !== selected.length || (question.answer.length === 1 && indexes.length > 1)) return [];
+      return indexes;
+    });
+  }
+
   function merge(storage, incoming) {
     const previous = read(storage);
     const records = new Map(previous.records.map(record => [record.id, record]));
@@ -94,10 +109,10 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = {KEY, FORMAT, parse, read, merge};
+    module.exports = {KEY, FORMAT, parse, read, merge, findRecord, restoreAnswers};
     return;
   }
-  root.AIBResearchHistory = {save};
+  root.AIBResearchHistory = {KEY, save, read, findRecord, restoreAnswers};
 
   const history = document.getElementById('aib-quiz-history');
   if (!history) return;
@@ -160,8 +175,8 @@
         answers.append(...record.answers.map(answer => answerDetails(answer, topic)));
         details.append(answers);
         if (topic) {
-          const link = create('a', '開啟測驗');
-          link.href = 'research-aib-20261212.html?topic='+topic.id+'#quiz-'+topic.id;
+          const link = create('a', '在題目中查看這次作答');
+          link.href = 'research-aib-20261212.html?topic='+topic.id+'#quiz-'+topic.id+'~'+record.id;
           details.append(link);
         }
         list.append(details);
