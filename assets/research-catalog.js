@@ -464,6 +464,118 @@ const aibTopics=[
 ];
 data.topics.push(...aibTopics);
 data.edges.push(...[["business-alignment","value-driver-tree","商業應用"],["business-alignment","portfolio-prioritization","前置知識"],["value-driver-tree","portfolio-prioritization","評估方法"],["portfolio-prioritization","mcda","評估方法"],["mcda","pareto-optimality","比較概念"],["mcda","utility-theory","改良模型"],["pareto-optimality","portfolio-optimization","前置知識"],["utility-theory","portfolio-optimization","評估方法"],["portfolio-prioritization","portfolio-optimization","改良模型"],["business-alignment","build-buy-partner","商業應用"],["build-buy-partner","competitive-advantage","商業應用"],["competitive-advantage","cross-industry","商業應用"],["portfolio-prioritization","scale-pause-terminate","商業應用"],["value-driver-tree","scale-pause-terminate","評估方法"],["classification","business-alignment","評估方法"],["classification","pareto-optimality","商業應用"],["logistic","cross-industry","商業應用"],["portfolio-optimization","build-buy-partner","商業應用"]]);
+// C03 · Units 1–2 share one research lesson. These IDs also name Obsidian notes.
+const c03Date='2026-12-13';
+const c03Reading={
+  grain:'https://www.kimballgroup.com/2008/11/fact-tables/',
+  types:'https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/',
+  analytics:'https://aws.amazon.com/what-is/data-analytics/',
+  time:'https://docs.feast.dev/getting-started/concepts/point-in-time-joins',
+  leakage:'https://scikit-learn.org/stable/common_pitfalls.html',
+  center:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm',
+  spread:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm',
+  normal:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm',
+  skew:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm',
+  box:'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+  outlier:'https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm',
+  pearson:'https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html',
+  experiments:'https://online.stat.psu.edu/stat503/Lesson01',
+  interval:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm'
+};
+const c03Topics=[
+  {
+    id:'data-grain', title:'分析單位、資料粒度與主鍵', icon:'▤',
+    tags:'資料與分析目標、Unit of Analysis、Granularity、Grain、主鍵、複合主鍵、JOIN、購物籃、結構化、半結構化、非結構化、JSON、Fact Table、Dimension Table、GIGO',
+    question:'同一份交易資料，為什麼每位會員平均消費 3,000 元，每筆交易卻是 1,500 元？',
+    summary:'分析單位決定分母，粒度說明每列代表什麼。6 筆交易、3 人、2 櫃，共 5 組會員與櫃位。對齊明細與快照的主鍵，避免 2 筆交易與 3 張券直接關聯後營收被算成 3 倍。表格欄位和欄位中的自然語言可以有不同結構。',
+    formula:'每人平均＝Σ金額 / 消費會員數；每筆平均＝Σ金額 / 交易數；回購率＝期間內回購人數 / 符合資格會員數',
+    references:[c03Reading.grain,c03Reading.types]
+  },
+  {
+    id:'time-windows', title:'時間窗與資料洩漏', icon:'◷',
+    tags:'觀察窗、目標窗、Observation Window、Target Window、Data Leakage、Timestamp、事件時間、可用時間、Feature Store、Point-in-Time Correctness、特徵、標籤、回購預測',
+    question:'事件已發生卻尚未入庫，可以當成預測特徵嗎？',
+    summary:'以預測基準點切開建立特徵和觀察標籤的期間。回放歷史須同時檢查事件時間與可用時間。不可把未來核銷、未到資料或跨集合重複樣本帶入評估。先切分，再用訓練集估計前處理參數。',
+    formula:'X 取自 [t−90天,t) 且預測前可取得；Y＝1{在 [t,t＋30天) 回購}；P(Y＝1|X)＝1/(1＋exp(−β₀−ΣβᵢXᵢ))',
+    references:[c03Reading.time,c03Reading.leakage]
+  },
+  {
+    id:'analytics-goals', title:'四大分析方法與發券決策', icon:'◇',
+    tags:'描述分析、診斷分析、預測分析、處方分析、Descriptive、Diagnostic、Predictive、Prescriptive Analytics、Value Driver Tree、NBA、Uplift、MCDA',
+    question:'預測流失率最高的人，應該優先拿到優惠券嗎？',
+    summary:'從營收下降 15% 分解人流、轉換與人均消費，區分已發生結果、待驗證原因、未來機率和受限決策。A 風險最高，B 預估挽回效果最大；若成本高於增量毛利，應保留不發券選項。',
+    formula:'營收＝人流 × 購買轉換率 × 每位購買者消費；淨效益＝(無券流失率−有券流失率) × 挽回毛利−發券成本',
+    references:[c03Reading.analytics,c03Reading.experiments]
+  },
+  {
+    id:'central-tendency', title:'集中趨勢與 VIP 消費', icon:'◎',
+    tags:'統計基礎與分布、Mean、Median、Mode、平均數、中位數、眾數、雙眾數、Robustness、穩健性、極端值、會員消費',
+    question:'平均每位消費 400 元，為什麼八成會員都低於平均？',
+    summary:'平均數反映全部金額，排序中位數對極端值較穩健，眾數可用於品牌等無自然排序的類別。五人合計 2,000 元，一人貢獻 60%，典型消費僅 200 元。報表應一併呈現集中度與分布。',
+    formula:'x̄＝Σxᵢ/n；偶數筆中位數＝排序後中央兩值的平均；眾數＝出現頻次最高的值',
+    references:[c03Reading.center]
+  },
+  {
+    id:'dispersion', title:'變異數、標準差與抽樣', icon:'∿',
+    tags:'母體、樣本、離散程度、Variance、Standard Deviation、自由度、Bessel、貝塞爾校正、n−1、CV、變異係數、MAE、MSE、RMSE、MCDA',
+    question:'兩櫃平均營收相同，如何量波動？為什麼樣本估計常除以 n−1？',
+    summary:'平方離差避免正負抵銷，開根號還原單位。估計平均後只餘 n−1 個自由度，校正變異數不保證標準差也不偏。不同規模可以比較正且遠離零的比例尺度 CV，另須檢查趨勢與季節。',
+    formula:'σ²＝Σ(xᵢ−μ)²/N；s²＝Σ(xᵢ−x̄)²/(n−1)；σ＝√σ²；CV＝σ/μ × 100%；A 櫃 250/5＝50，250/4＝62.5',
+    references:[c03Reading.spread,c03Reading.interval]
+  },
+  {
+    id:'distribution-iqr', title:'常態、偏態與 IQR 離群值', icon:'▥',
+    tags:'Normal、Gaussian、68–95–99.7、Skewness、右偏、左偏、Z-score、四分位距、Box Plot、箱型圖、Outlier、RobustScaler、Winsorization、Log Transformation',
+    question:'箱型圖標出的高消費，是真正的 VIP 還是錯誤資料？',
+    summary:'近似常態才可套用經驗涵蓋比例。偏態看長尾。Q1＝300、Q3＝700，界線為 −300 和 1,300，最大界內值 800。3,000 是待查的離群點。核對單位、重複與研究範圍後，保留真實 VIP 並視目的分群。',
+    formula:'Z＝(x−μ)/σ；IQR＝Q3−Q1；下界＝Q1−1.5 IQR；上界＝Q3＋1.5 IQR；穩健縮放＝(x−Median)/IQR（IQR 非零）',
+    references:[c03Reading.normal,c03Reading.skew,c03Reading.box,c03Reading.outlier]
+  },
+  {
+    id:'correlation', title:'Pearson 相關與非線性', icon:'∪',
+    tags:'相關係數、共變異數、Covariance、Pearson、Spearman、Kendall、Mutual Information、互資訊、U 型、推播、行銷疲勞、非線性、零相關',
+    question:'相關係數為 0，是否代表兩個變數完全沒有關係？',
+    summary:'相關強度看絕對值，正負看方向。對稱取樣的 Y＝X² 和倒 U 型推播範例都有零線性相關，但仍存在可預測的關係。分母為零時 r 未定義。搭配散佈圖、排序關係或非線性模型評估。',
+    formula:'r＝Σ[(xᵢ−x̄)(yᵢ−ȳ)] / √[Σ(xᵢ−x̄)² × Σ(yᵢ−ȳ)²]；ρ＝Cov(X,Y)/(σX σY)',
+    references:[c03Reading.pearson]
+  },
+  {
+    id:'causal-lift', title:'相關、因果與 A/B 增量', icon:'△',
+    tags:'Correlation、Causation、Confounding、混淆變數、反向因果、隨機分派、A/B Test、Absolute Uplift、Relative Lift、因果森林、Causal Forest、Treatment Effect、增量效果',
+    question:'核銷會員多花 150%，如何確認發券真的增加購買？',
+    summary:'高購買意願與既有資格都可能造成觀察差異。對合格會員隨機發券或不發，依原分組比較。兩組各 5,000 人，20% 對 15% 代表增加 5 個百分點，估計多 250 人購買。檢查區間、成本與組間干擾。',
+    formula:'絕對提升＝pT−pC；相對提升＝(pT−pC)/pC（pC≠0）；估計增量人數＝nT × (pT−pC)；τ(x)＝E[Y(1)−Y(0)|X＝x]',
+    references:[c03Reading.experiments,c03Reading.interval]
+  }
+];
+data.topics.push(...c03Topics.map((t,i)=>({
+  ...t, course:'C03',date:c03Date,lesson:'pages/research-c03-20261213.html?topic='+t.id+'#'+t.id,
+  history:[
+    {date:c03Date,kind:i<3?'原始研究問題':'原始追問',question:i<3?'C03的 第一節的重點是什麼，有什麼概念或考題':'好繼續第二節的內容教學：統計基礎與分布'},
+    {date:c03Date,kind:'教學延伸問題',question:t.question},
+    {date:c03Date,kind:'實作與複習',question:[
+      '切換交易分母，核對 5 組會員與櫃位，再重現多對多加總錯誤。',
+      '調整觀察天數，檢驗遲到與邊界事件，辨識洩漏。',
+      '試算發券成本與毛利。完成第一節 10 題題組設計，保留第 10 題複選與組合單選兩版。',
+      '改變 VIP 消費，比較平均、中位、眾數與營收占比。',
+      '切換兩個櫃位及母體、樣本分母，逐項展開平方離差。',
+      '切換常態、左右偏態，移動最後一筆消費觀察上鬚與離群點。',
+      '切換直線、U 型、倒 U 型與固定值，對照線性趨勢。',
+      '比較兩組購買率、百分點與相對增幅，整理第二節 15 題計算與情境測驗。'
+    ][i]}
+  ]
+})));
+data.edges.push(
+  ['data-grain','time-windows','前置知識'],['data-grain','analytics-goals','前置知識'],
+  ['data-grain','central-tendency','前置知識'],['time-windows','logistic','商業應用'],
+  ['time-windows','classification','評估方法'],['analytics-goals','value-driver-tree','組成原理'],
+  ['analytics-goals','tasks','比較概念'],['analytics-goals','mcda','商業應用'],
+  ['central-tendency','dispersion','前置知識'],['central-tendency','distribution-iqr','組成原理'],
+  ['dispersion','distribution-iqr','前置知識'],['dispersion','regression','比較概念'],
+  ['dispersion','mcda','商業應用'],['distribution-iqr','dbscan','比較概念'],
+  ['dispersion','correlation','組成原理'],['correlation','causal-lift','比較概念'],
+  ['causal-lift','analytics-goals','商業應用']
+);
 function validate(d){if(!d||d.schema_version!==1||!Array.isArray(d.topics)||!Array.isArray(d.edges))throw Error('Invalid research manifest');const ids=new Set();for(const t of d.topics){if(!t||!/^[-a-z0-9]{1,64}$/.test(t.id)||ids.has(t.id)||!/^([CIAMB])\d{2}$/.test(t.course)||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!/^pages\/[a-zA-Z0-9_-]+\.html(?:\?topic=[a-z0-9-]+)?(?:#[a-z0-9-]+)?$/.test(t.lesson)||!['title','tags','question','icon','summary','formula'].every(k=>typeof t[k]==='string')||!Array.isArray(t.history)||!t.history.every(h=>h&&typeof h.question==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date))||!Array.isArray(t.references)||!t.references.every(u=>typeof u==='string'&&/^https:\/\//.test(u)))throw Error('Invalid topic: '+t?.id);ids.add(t.id)}for(const e of d.edges)if(!Array.isArray(e)||e.length!==3||!ids.has(e[0])||!ids.has(e[1])||typeof e[2]!=='string')throw Error('Invalid edge');return d}
 const api={data:validate(data),validate};if(typeof module==='object'&&module.exports)module.exports=api;else root.ResearchCatalog=api;
 })(globalThis);

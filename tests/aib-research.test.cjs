@@ -12,8 +12,10 @@ function defaults(lab) {
 test('public inventory keeps all topic IDs, relationships, source chapters and lab links', () => {
   const originalTopics = ['tasks', 'km', 'tree', 'rf', 'cnn', 'rnn', 'transformer',
     'classification', 'regression', 'knn', 'svm', 'dbscan', 'logistic'];
-  assert.deepEqual(data.topics.map(topic => topic.id), [...originalTopics, ...topics.map(topic => topic.id)]);
-  assert.equal(data.edges.length, 40);
+  // Preserve the full pre-C03 inventory, while allowing subsequent courses to extend it.
+  const legacy = [...originalTopics, ...topics.map(topic => topic.id)];
+  assert.deepEqual(data.topics.map(topic => topic.id).filter(id => legacy.includes(id)), legacy);
+  assert.equal(data.edges.filter(([a,b]) => legacy.includes(a) && legacy.includes(b)).length, 40);
   const lesson = fs.readFileSync(path.join(root, 'pages/research-aib-20261212.html'), 'utf8');
   assert.equal((lesson.match(/<template id="source-/g) || []).length, 11);
   for (const topic of topics) {

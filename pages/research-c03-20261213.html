@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>C03 研究教材｜資料與分析目標、統計基礎與分布</title>
+  <link rel="stylesheet" href="../assets/c03-research.css?v=1">
+  <link rel="stylesheet" href="../assets/site-nav.css?v=1">
+  <script defer src="../assets/site-nav.js?v=1" data-page="research"></script>
+  <script defer src="../assets/c03-research-quiz.js?v=1"></script>
+  <script defer src="../assets/c03-research.js?v=1"></script>
+</head>
+<body>
+<main id="top">
+  <header class="hero">
+    <div>
+      <div class="kicker">RESEARCH HUB　 /　 C03　 /　 01–02</div>
+      <h1>從一筆交易<br>到一個行銷決策</h1>
+      <p>同一份報表，每筆消費 1,500 元，每位會員卻消費 3,000 元。兩個數字都正確，該拿哪個來訂回購目標？</p>
+      <a href="../index.html#research/C03">← 研究中心</a>　<a href="../lessons/core/lesson.html?id=C03">C03 正式課程</a>
+    </div>
+    <figure>
+      <svg viewBox="0 0 342 182" role="img" aria-label="六筆交易合併為三位會員，A 三千、B 五百、C 五千五百元。圓點代表交易，橫條為會員總消費。">
+        <g font-family="system-ui" font-size="13" fill="#d2e6ff"><text x="8" y="20">交易  ×  6</text><text x="140" y="20">會員  ×  3</text><text x="334" y="20" text-anchor="end">金額（元）</text></g>
+        <g fill="none" stroke="#749fcf" stroke-width="1.6"><path d="M20 40Q80 40 114 52M20 62Q80 62 114 52M20 84Q80 84 114 96M20 106Q80 106 114 140M20 128Q80 128 114 140M20 150Q80 150 114 140"/></g>
+        <g fill="#84b9ff"><circle cx="15" cy="40" r="5"/><circle cx="15" cy="62" r="5"/><rect x="141" y="43" width="73" height="18" rx="4"/></g>
+        <g fill="#ffc078"><circle cx="15" cy="84" r="5"/><rect x="141" y="87" width="12.2" height="18" rx="4"/></g>
+        <g fill="#6ae1ce"><circle cx="15" cy="106" r="5"/><circle cx="15" cy="128" r="5"/><circle cx="15" cy="150" r="5"/><rect x="141" y="131" width="134" height="18" rx="4"/></g>
+        <g fill="white" font-size="15" font-family="system-ui" font-weight="600"><text x="119" y="57">A</text><text x="119" y="101">B</text><text x="119" y="145">C</text><text x="225" y="57">3,000</text><text x="165" y="101">500</text><text x="284" y="145">5,500</text></g>
+      </svg>
+    </figure>
+  </header>
+  <nav class="rail" aria-label="教材導覽">
+    <a href="#top">目錄</a><a href="#unit1">01 資料</a><a href="#quiz-data">10 題</a><a href="#unit2">02 統計</a><a href="#quiz-stats">15 題</a><a href="#reading">延伸閱讀</a>
+  </nav>
+  <noscript>請啟用 JavaScript 操作模擬器及測驗。以下原理與計算範例可直接閱讀。</noscript>
+  <div class="pair directory">
+    <div><span class="kicker">UNIT 01</span><h3>資料與分析目標</h3>
+      <a href="#data-grain">01　分析單位、粒度與資料關聯</a>
+      <a href="#time-windows">02　觀察窗、目標窗與資料洩漏</a>
+      <a href="#analytics-goals">03　四種分析與發券決策</a>
+      <a href="#quiz-data">第一節測驗 →</a>
+    </div>
+    <div><span class="kicker">UNIT 02</span><h3>統計基礎與分布</h3>
+      <a href="#central-tendency">04　平均數、中位數與眾數</a>
+      <a href="#dispersion">05　變異數、標準差與抽樣</a>
+      <a href="#distribution-iqr">06　常態、偏態與 IQR</a>
+      <a href="#correlation">07　相關係數與非線性</a>
+      <a href="#causal-lift">08　因果推論與 A/B 測試</a>
+      <a href="#quiz-stats">第二節測驗 →</a>
+    </div>
+  </div>
+  <p class="sub">2026-12-13 · 共同核心「資料科學與特徵工程」前兩節研究紀錄。使用模擬零售資料與自製題目。<a href="../lessons/core/lesson.html?id=C03#s2">下一節「資料清洗與品質」</a></p>
+  <section class="unit" id="unit1">
+    <div class="kicker">01　/　DATA &amp; ANALYTICS</div><h2>資料與分析目標</h2>
+    <blockquote>研究起點「C03的 第一節的重點是什麼，有什麼概念或考題」</blockquote>
+    <p>營運主管想提升會員回購率。先問清楚哪些會員符合資格、何時做決策、怎樣算回購，再決定要蒐集哪些資料。</p>
+  </section>
+  <section class="block" id="data-grain">
+    <h3>01　誰是分析對象？一列資料代表什麼？</h3>
+    <p><strong>分析單位（unit of analysis）</strong>是要對誰或什麼下結論。<strong>資料粒度（grain）</strong>是表中一列的確切意義。原始資料可以一列一項商品，但分析結果可以一列一位會員。兩者之間需要正確的彙總與關聯。</p>
+    <div class="diagram-wrap">
+      <svg class="plot diagram" viewBox="0 0 620 211" role="img" aria-label="從提升會員回購率，分別定義會員及基準日、時間窗與資料來源，再整合主鍵時間戳、特徵和分析方法。">
+        <path d="M310 38V54H100V72M310 54V72M310 54H520V72M100 120V140H520V120M310 120V160" fill="none" stroke="#5383bb" stroke-width="2"/>
+        <rect x="193" y="2" width="234" height="37" rx="9" fill="#d5e5ff"/>
+        <g fill="#eaf4ff"><rect x="3" y="71" width="194" height="52" rx="8"/><rect x="213" y="71" width="194" height="52" rx="8"/><rect x="423" y="71" width="194" height="52" rx="8"/></g>
+        <rect x="72" y="158" width="476" height="44" rx="9" fill="#d6f2ef"/>
+        <g text-anchor="middle"><text x="310" y="26">如何提升會員回購率？</text><text x="100" y="92">分析單位</text><text x="100" y="113">會員 × 基準日</text><text x="310" y="92">時間範圍</text><text x="310" y="113">觀察窗、目標窗</text><text x="520" y="92">資料來源</text><text x="520" y="113">POS、CRM、APP</text><text x="310" y="185">確認粒度、主鍵與時間戳 → 建立特徵 → 選擇分析方法</text></g>
+      </svg>
+    </div>
+    <div class="lab" id="lab-grain">
+      <h4><span>實驗 01</span>營收不變，分母換了</h4>
+      <p>先看六筆交易，再切換成「會員 × 櫃位」。注意 C 在 MUJI 的兩筆交易會被合併。</p>
+      <label>每列代表　<select id="grain"><option>交易</option><option>會員</option><option>櫃位</option><option>會員 × 櫃位</option></select></label>
+      <div id="grain-out" aria-live="polite"></div>
+    </div>
+    <p class="math">平均會員消費＝9,000 ÷ 3＝3,000 元<br>平均每筆交易金額＝9,000 ÷ 6＝1,500 元</p>
+    <p>依會員與櫃位彙總共有 <strong>5 組</strong>，分別為 A × UNIQLO、A × MUJI、B × UNIQLO、C × MUJI、C × UNIQLO。依櫃位加總則是 UNIQLO 2,500 元、MUJI 6,500 元。用兩種方式重算總額，能幫你查出漏列或重複計算。</p>
+    <p class="note">如果要衡量回購率，先固定一批已首購且有完整追蹤期的會員。分子是期間內再次購買的不同會員數，分母是符合資格的會員數。只看這六筆交易，缺少日期與資格規則，仍不能判斷 30 天回購率。</p>
+    <h4>從原始明細到報表</h4>
+    <div class="flow"><span>商品明細</span>→<span>交易</span>→<span>日營收</span>→<span>月營收</span>→<span>年營收</span></div>
+    <p>一筆 T001 交易共 3,000 元，明細為上衣 1,000、褲子 1,500、帽子 500。兩種資料都能算總額，只有保留交易編號與品項才能還原購物籃、學習商品搭配或做組合推薦。用明細算每筆交易金額時，應先按交易彙總或用不重複交易數當分母。</p>
+    <p>細粒度通常可以彙總為粗粒度，反向還原會失去資訊。原始明細保留到哪裡，還要衡量儲存成本、使用目的及資料治理。資料倉儲的<strong>事實表</strong>記錄交易等可量測事件，<strong>維度表</strong>補充商品類別、櫃位、日期等描述。</p>
+    <div class="table"><table><thead><tr><th>業務問題</th><th>分析單位</th><th>適合的衡量方式</th></tr></thead><tbody>
+      <tr><td>流失預測</td><td>會員 × 預測日</td><td>預測日起一定期間內未購買的機率</td></tr>
+      <tr><td>RFM 分群</td><td>固定基準日下的會員</td><td>最近一次、頻率、金額</td></tr>
+      <tr><td>櫃位績效</td><td>櫃位 × 日</td><td>當日營收與坪效</td></tr>
+      <tr><td>樓層人流</td><td>樓層 × 小時</td><td>分時段人次，與去重人數分開</td></tr>
+      <tr><td>行銷成效</td><td>會員 × 活動</td><td>是否核銷、是否購買</td></tr>
+      <tr><td>下一最佳行動 NBA</td><td>會員 × 決策時點</td><td>各候選行動相對不行動的淨效益</td></tr>
+    </tbody></table></div>
+    <h4>主鍵與跨表重複計算</h4>
+    <p>主鍵（primary key）唯一識別每一列且不能空白。例如會員主檔用 member_id、交易主檔用 transaction_id、商品主檔用 product_id、事件表用 event_id，前提是各編號在該表內唯一。交易明細可用 <code>transaction_id + line_no</code>，每日快照可用 <code>member_id + snapshot_date</code>。多欄合起來才唯一，稱為複合主鍵。</p>
+    <div class="lab" id="lab-join">
+      <h4><span>實驗 02</span>同一位會員的交易和券能直接 JOIN 嗎？</h4>
+      <p>會員 A 有兩筆交易 T001、T002，各 1,000 與 2,000 元，另有多張券。試著只依會員編號關聯兩張表。</p>
+      <label>優惠券數 <output id="coupons-v"></output><input type="range" id="coupons" min="1" max="5" value="3"></label>
+      <label><input type="checkbox" id="preaggregate"> 先分別彙總到會員層級再關聯</label>
+      <div id="join-out" aria-live="polite"></div>
+    </div>
+    <p>會員分析可以先分別求會員營收與領券張數再合併。若題目改問「哪張券用在哪一筆交易」，就要取得核銷關聯紀錄。任意刪除同金額交易或使用 <code>SUM(DISTINCT amount)</code> 都可能少算真實營收。</p>
+    <h4>三種資料類型</h4>
+    <div class="table wide"><table><thead><tr><th>類型</th><th>組織方式</th><th>來源與處理</th></tr></thead><tbody>
+      <tr><td>結構化 Structured</td><td>預定義欄與列</td><td>POS 表、固定欄位 CSV，使用 SQL 統計</td></tr>
+      <tr><td>半結構化 Semi-structured</td><td>鍵值、標籤或巢狀階層</td><td>JSON、XML，解析再展平</td></tr>
+      <tr><td>非結構化 Unstructured</td><td>內容本身沒有固定的欄位模型</td><td>評論、影音、圖片，用 NLP 或電腦視覺萃取特徵</td></tr>
+    </tbody></table></div>
+    <pre>{
+  "event_name": "coupon_click",
+  "member_id": "A001",
+  "timestamp": "2026-12-13T10:00:00+08:00",
+  "properties": {
+    "coupon_id": "C001", "campaign": "Anniversary", "channel": "APP"
+  }
+}</pre>
+    <p>「餐廳很好吃，但停車場排太久，APP 優惠券一直打不開。」資料表可以有固定欄位，欄位裡的自由文字仍是非結構化內容。萃取後可形成三組結構化標籤，分別為餐飲品質／正面、等候時間／負面、系統異常／負面。有無監督式學習的目標標籤是另一件事。</p>
+  </section>
+
+  <section class="block" id="time-windows">
+    <h3>02　預測當下，模型看得到哪些資料？</h3>
+    <p>根據會員過去 90 天的行為，預測未來 30 天是否再次消費。以非閏年 4 月 1 日 00:00 為基準點 t，每個區間都含起點、不含終點，避免一筆交易同時進入兩段。</p>
+    <div class="lab" id="lab-time">
+      <h4><span>實驗 03</span>時間窗與遲到的事件</h4>
+      <label>觀察天數 <select id="window-days"><option>30</option><option selected>90</option><option>180</option></select></label>
+      <label>樣本事件 <select id="event"><option>2/12 消費，當天入庫</option><option>3/31 消費，4/2 才可用</option><option>4/18 消費，當天入庫</option><option>4/1 零時整消費</option><option>5/1 零時整消費</option></select></label>
+      <div id="time-out" aria-live="polite"></div>
+    </div>
+    <p class="math">觀察窗 [t−90 天, t) → 特徵 X<br>目標窗 [t, t＋30 天) → 標籤 Y＝1（至少回購一次）或 0（未回購）</p>
+    <p>以下是結果已完整觀察的歷史樣本。預測下一批會員時只送入 X，Y 要等到追蹤期與合理入庫等待期結束後才能確認。不能把追蹤不滿 30 天的人直接標成 0。</p>
+    <div class="table wide"><table><thead><tr><th>會員</th><th>次數 X₁</th><th>金額 X₂</th><th>距上次天數 X₃</th><th>回購 Y</th></tr></thead><tbody>
+      <tr><td>A</td><td>12</td><td>30,000</td><td>3</td><td>1</td></tr>
+      <tr><td>B</td><td>2</td><td>3,000</td><td>65</td><td>0</td></tr>
+      <tr><td>C</td><td>8</td><td>15,000</td><td>10</td><td>1</td></tr>
+      <tr><td>D</td><td>1</td><td>1,000</td><td>85</td><td>0</td></tr>
+      <tr><td>E</td><td>5</td><td>8,000</td><td>20</td><td>1</td></tr>
+    </tbody></table></div>
+    <p>模型學習 Ŷ＝f(X₁, X₂, X₃)。例如<a href="research-c02-20261206.html?topic=logistic#logistic">邏輯斯迴歸</a>把線性分數轉成 0 到 1 之間的回購機率。β₀ 是截距，其他 β 是由訓練資料估計的係數。</p>
+    <div class="math">z＝β₀＋β₁X₁＋β₂X₂＋β₃X₃<br>P(Y＝1 | X)＝1 / (1＋e<sup>−z</sup>)</div>
+    <h4>事件時間與可用時間</h4>
+    <p>顧客在地下室點擊優惠券，五分鐘後連網，系統又花五分鐘處理。用哪個時間，要看正在回答的問題。</p>
+    <div class="table"><table><thead><tr><th>時間戳</th><th>時間</th><th>用途</th></tr></thead><tbody>
+      <tr><td>event_time</td><td>10:00</td><td>行為發生時間，還原瀏覽順序</td></tr>
+      <tr><td>received_at</td><td>10:05</td><td>伺服器收到資料，傳輸延遲 5 分鐘</td></tr>
+      <tr><td>processed_at</td><td>10:10</td><td>處理完成，還要確認模型何時可讀</td></tr>
+      <tr><td>updated_at</td><td>11:00</td><td>最後修改，可能是事後更正</td></tr>
+    </tbody></table></div>
+    <p class="note">10:03 做預測，連伺服器都還沒收到這次點擊。歷史回放也得排除它。Feature Store 做時間點正確的關聯（point-in-time join）時，要核對事件時間、版本和實際可用時間。</p>
+    <h4>資料洩漏 Data Leakage</h4>
+    <p>4/1 預測可以用當時已知的近 90 天金額、次數與當時會員等級。若使用 4 月底最後消費日、未來核銷、未來金額，模型等於提前看到答案。離線準確率可能高達 99%，上線卻只剩 62%（示意）。落差也可能來自資料分布改變，須逐項查核。</p>
+    <ul>
+      <li>以部署時點先切分資料，留意標籤觀察期是否跨過切分點。測試期資訊不得參與訓練。</li>
+      <li>去除錯誤重複事件，避免同一樣本出現在訓練與測試。依上線情境判斷是否也要按會員分組。</li>
+      <li>只用訓練集擬合補值、標準化、特徵篩選，再將同一轉換套用到驗證與測試集。</li>
+    </ul>
+    <details><summary>顧問檢查表｜資料愈多愈好嗎？</summary>
+      <p>GIGO（Garbage In, Garbage Out）提醒我們檢查資料是否適合用途。年齡錯植使分群失準，事件重送放大興趣，只採 APP 會員會低估其他通路。多餘欄位增加運算與雜訊，過舊偏好未必適用今天，月營收也不足以還原每日人流。</p>
+      <p>30、90、180 天沒有通用最佳值。先依回購週期選候選窗，用相同的未來期間與目標定義做時間回測，並檢查短窗的稀疏與長窗的過時問題。</p>
+    </details>
+  </section>
+  <section class="block" id="analytics-goals">
+    <h3>03　為什麼流失風險最高的人不一定先拿券？</h3>
+    <div class="flow"><span>發生什麼</span>→<span>可能原因</span>→<span>未來機率</span>→<span>採取行動</span></div>
+    <p>四種分析可以搭配使用。判斷題目時，先找要交付的結果。</p>
+    <div class="table wide"><table><thead><tr><th>分析</th><th>營運問題</th><th>方法與其他應用</th></tr></thead><tbody>
+      <tr><td>描述 Descriptive</td><td>本月營收下降 15%</td><td>報表、MoM、YoY、會員消費與核銷率</td></tr>
+      <tr><td>診斷 Diagnostic</td><td>哪些因素和下降有關？</td><td>下鑽、同群分析、根因分析、找旅程流失節點</td></tr>
+      <tr><td>預測 Predictive</td><td>下月可能再降 8% 嗎？</td><td>時間序列預估人流，迴歸預估營收，分類預估流失與用券，CLV 估計未來價值</td></tr>
+      <tr><td>處方 Prescriptive</td><td>預算內選哪個促銷方案？</td><td>模擬、最佳化、MCDA 招商、NBA 通路與發送時間</td></tr>
+    </tbody></table></div>
+    <h4>把營收拆成可調查的因素</h4>
+    <div class="math">營收＝來客數 × 購買轉換率 × 每位購買者平均消費</div>
+    <p>此處來客數與購買人數的統計口徑一致。若用每筆交易金額，還要乘上每位購買者的平均交易筆數。</p>
+    <div class="diagram-wrap">
+      <svg class="plot diagram" viewBox="0 0 620 194" role="img" aria-label="營收由一千萬降至八百五十萬。來客減少一成，轉換率相對減少一成，購買者平均消費增加百分之四點九四。">
+        <path d="M310 40V55H104V74M310 55V74M310 55H516V74" stroke="#588bc6" fill="none" stroke-width="2"/>
+        <rect x="175" y="2" width="270" height="39" rx="8" fill="#ffead8"/>
+        <g fill="#e8f1fa"><rect x="4" y="74" width="199" height="72" rx="8"/><rect x="210" y="74" width="200" height="72" rx="8"/></g><rect x="417" y="74" width="199" height="72" rx="8" fill="#d6f2ef"/>
+        <g text-anchor="middle"><text x="310" y="27">1,000 萬 → 850 萬（−15%）</text><text x="104" y="100">來客數 −10%</text><text x="104" y="127">50,000 → 45,000</text><text x="310" y="100">轉換率 相對 −10%</text><text x="310" y="127">20% → 18%</text><text x="516" y="100">人均消費 ＋4.94%</text><text x="516" y="127">1,000 → 約 1,049.38</text><text x="104" y="174">競品開幕？曝光減少？</text><text x="310" y="174">選品？促銷力度？</text><text x="516" y="174">購買組合改變？</text></g>
+      </svg>
+    </div>
+    <p>50,000 × 20% × 1,000＝1,000 萬。本月有 45,000 × 18%＝8,100 位購買者，850 萬 ÷ 8,100 ≈ 1,049.38 元。轉換率下降 2 個百分點，換算成相對變動為 −10%。乘法因素的變動要相乘，0.9 × 0.9 × 1.04938 ≈ 0.85。這棵<a href="research-aib-20261212.html?topic=value-driver-tree#value-driver-tree">價值驅動樹</a>能指出調查方向，原因還待驗證。</p>
+    <div class="lab" id="lab-offer">
+      <h4><span>實驗 04</span>只夠發一張券，或選擇不發</h4>
+      <p>假設每發一張券固定產生成本，每多挽回一人得到相同貢獻毛利。模型提供的是兩種行動下的估計流失率。調高成本，看看哪位會員還值得發券。</p>
+      <div class="pair">
+        <label>發券成本 <output id="cost-v"></output> 元<input type="range" id="cost" min="0" max="400" step="10" value="100"></label>
+        <label>挽回毛利 <output id="margin-v"></output> 元<input type="range" id="margin" min="0" max="2000" step="100" value="1000"></label>
+      </div>
+      <div id="offer-out" aria-live="polite"></div>
+    </div>
+    <p class="math">預期淨效益＝(不發券流失率 − 發券流失率) × 挽回毛利 − 發券成本<br>B 的原始情境＝(65% − 35%) × 1,000 − 100＝200 元</p>
+    <p>A 風險最高，但發券只降低 5 個百分點。B 的預估增量最大。若只在核銷才有成本，必須改用預期核銷成本。預測模型能估風險，選擇行動還需要可信的處置效果、限制條件與決策規則。<a href="#causal-lift">第二節實驗會驗證增量</a>。</p>
+    <details><summary>備考與顧問延伸｜辨認英文題的關鍵要求</summary>
+      <p>What happened 對應描述，Why 對應診斷，Estimate the probability 對應預測，Determine which action under constraints 對應處方。題目同時提到機器學習和預算時，以最後要求的輸出判斷。</p>
+      <p>回看資料倉儲的事實與維度表、Feature Store 的時間點關聯。從預測轉為行動時，可延伸閱讀<a href="research-aib-20261212.html?topic=mcda#mcda">多準則決策分析</a>、因果森林與預算最佳化。</p>
+    </details>
+  </section>
+  <section class="block" id="quiz-data">
+    <div class="kicker">UNIT 01　 /　 10 QUESTIONS</div><h3>資料與分析目標｜隨堂測驗</h3>
+    <p>第 10 題保留兩種出題方式，擇一作答。兩版共用同一題分數。</p>
+    <form id="data" autocomplete="off"></form>
+    <a class="pill" href="#unit2">繼續第二節 ↓</a>
+  </section>
+  <section class="unit teal" id="unit2">
+    <div class="kicker">02　/　STATISTICS &amp; DISTRIBUTION</div><h2>統計基礎與分布</h2>
+    <blockquote>研究追問「好繼續第二節的內容教學：統計基礎與分布」</blockquote>
+    <p>先問中心位置在哪裡，再量分散程度、檢查分布形狀，最後才討論變數間的關係。這四步能幫你決定該向主管報告哪一個數字。</p>
+    <div class="flow"><span>集中趨勢</span>→<span>離散程度</span>→<span>分布與離群值</span>→<span>相關與因果</span></div>
+  </section>
+  <section class="block" id="central-tendency">
+    <h3>04　平均消費 400 元，為何八成會員都不到？</h3>
+    <p>五位會員 A 到 E 本月消費分別是 100、200、200、300、1,200 元。要預估總收入、描述一般會員，或找最常見金額，會需要不同的代表值。</p>
+    <div class="lab" id="lab-center">
+      <h4><span>實驗 05</span>只改變一位 VIP 的消費</h4>
+      <label>會員 E 本月消費　<select id="vip"><option value="400">400 元</option><option value="1200" selected>1,200 元</option><option value="10000">10,000 元</option><option value="100000">100,000 元</option><option value="1000000">1,000,000 元</option></select></label>
+      <div id="center-out" aria-live="polite"></div>
+    </div>
+    <div class="math">平均數 x̄＝Σxᵢ / n＝(100＋200＋200＋300＋1,200) / 5＝400 元<br>中位數＝第 3 筆＝200 元　　眾數＝出現 2 次的 200 元</div>
+    <p>Σ 表示加總，xᵢ 是第 i 筆，n 為樣本數，x̄（X bar）為樣本平均，μ（mu）為母體平均。這組資料只有 E 超過平均值，最高 20% 的會員貢獻 1,200 ÷ 2,000＝60% 的營收。把這個占比和中位數一起放在報表，便能看見對少數會員的依賴程度。</p>
+    <div class="table"><table><thead><tr><th>指標</th><th>算法與限制</th><th>適合回答的問題</th></tr></thead><tbody>
+      <tr><td>平均數 Mean</td><td>全部加總除以數量，極端值會拉動結果</td><td>平均貢獻、由會員數推算營收</td></tr>
+      <tr><td>中位數 Median</td><td>排序後取中央值，抵抗極端值的特性稱為穩健性（robustness）</td><td>典型消費能力、一般薪資、等待時間</td></tr>
+      <tr><td>眾數 Mode</td><td>出現最頻繁的值，類別資料也適用</td><td>最熱門品牌、常見尺寸或金額</td></tr>
+    </tbody></table></div>
+    <details><summary>偶數筆、多眾數、品牌人氣與 VIP 對照表</summary>
+      <p>偶數筆 100、200、300、500、600、1,200 的中位數為 (300＋500)/2＝400。資料 100、100、200、300、300、400 有兩個並列眾數 100 和 300。若整體分布有兩個明顯高峰，應調查族群差異，但單憑小樣本並列眾數還不能確認有兩個族群。</p>
+      <p>以各品牌購買人數為例，UNIQLO 3,200、MUJI 2,500、GU 1,800、ZARA 1,500、Nike 1,000。最常見的是 UNIQLO。品牌沒有自然排序，不宜計算品牌名稱的平均數或中位數。</p>
+      <div class="table"><table><thead><tr><th>會員 E</th><th>平均</th><th>中位</th><th>眾數</th></tr></thead><tbody>
+        <tr><td>400</td><td>240</td><td>200</td><td>200</td></tr><tr><td>1,200</td><td>400</td><td>200</td><td>200</td></tr>
+        <tr><td>10,000</td><td>2,160</td><td>200</td><td>200</td></tr><tr><td>100,000</td><td>20,160</td><td>200</td><td>200</td></tr>
+        <tr><td>1,000,000</td><td>200,160</td><td>200</td><td>200</td></tr>
+      </tbody></table></div>
+    </details>
+  </section>
+  <section class="block" id="dispersion">
+    <h3>05　平均同為 100，哪個櫃位的日營收較穩定？</h3>
+    <p>週一到週五，A 的日營收為 90、95、100、105、110，B 為 20、40、100、160、180。兩組的平均與中位數都為 100。全距（最大值減最小值）卻分別為 20 和 160。要衡量整組資料的分散程度，還得把每一天都納入。</p>
+    <div class="lab" id="lab-variance">
+      <h4><span>實驗 06</span>逐步拆解平方離差</h4>
+      <div class="pair">
+        <label>展開算式　<select id="counter"><option>A 櫃位</option><option>B 櫃位</option></select></label>
+        <label>推論目標　<select id="population"><option>描述這五天（母體）</option><option>估計母體變異數（樣本）</option></select></label>
+      </div>
+      <div id="variance-out" aria-live="polite"></div>
+    </div>
+    <h4>為什麼平方後又開根號？</h4>
+    <ol>
+      <li>先算離差 dᵢ＝xᵢ−x̄。A 的離差為 −10、−5、0、5、10。對自身平均數的離差總和必為 0，直接平均會正負抵銷。</li>
+      <li>將離差平方，得到 100、25、0、25、100，加總 250。這樣能消除正負號、加重較大偏差的影響，也方便做微分與最佳化。</li>
+      <li>視為完整母體時，變異數為 250 / 5＝50。若原單位為元，變異數為元平方。開根號後標準差 √50 ≈ 7.07 元，回到可解讀的尺度。</li>
+    </ol>
+    <p class="math">B 的母體變異數＝(80²＋60²＋0²＋60²＋80²) / 5＝4,000<br>σ<sub>B</sub>＝√4,000 ≈ 63.25，約為 A 的 8.94 倍。</p>
+    <p>高分散不代表經營不佳。兩條線都在上升，標準差只看數值分散，打亂日期也不變。比較營運穩定性前應先釐清週末、促銷、季節與成長趨勢。要量日與日間變動，可另看差分或扣除趨勢後的殘差。</p>
+    <details><summary>可以改用絕對值嗎？連回 MAE、MSE、RMSE</summary>
+      <p>可以。用 A 示範，平均絕對離差＝(10＋5＋0＋5＋10) / 5＝6。離差從 1、2、5、10、20 增至 100，其平方依序為 1、4、25、100、400、10,000。平方使極大誤差更受重視。</p>
+      <div class="math">平均絕對離差＝Σ|xᵢ−x̄| / n　↔　MAE＝Σ|yᵢ−ŷᵢ| / n<br>母體變異數＝Σ(xᵢ−μ)² / N　↔　MSE＝Σ(yᵢ−ŷᵢ)² / n<br>母體標準差＝√σ²　↔　RMSE＝√MSE</div>
+      <p>左側與平均數比較，右側與預測值比較。固定用該批資料的平均數預測每一筆時，MSE 等於以 n 為分母的變異數。<a href="research-day01-20261206.html?topic=regression#regression">複習回歸評估</a></p>
+    </details>
+    <h4>母體、樣本與自由度</h4>
+    <div class="flow"><span>100 萬會員母體</span>→<span>隨機抽取 5,000 人</span>→<span>樣本統計量</span>→<span>推估母體特性</span></div>
+    <div class="table"><table><thead><tr><th>定義</th><th>母體 Population</th><th>樣本 Sample</th></tr></thead><tbody>
+      <tr><td>範圍</td><td>研究對象全體，N 筆</td><td>由母體抽取的 n 筆</td></tr>
+      <tr><td>平均數</td><td>μ＝Σxᵢ / N</td><td>x̄＝Σxᵢ / n</td></tr>
+      <tr><td>變異數</td><td>σ²＝Σ(xᵢ−μ)² / N</td><td>s²＝Σ(xᵢ−x̄)² / (n−1)</td></tr>
+      <tr><td>A 範例</td><td>250 / 5＝50</td><td>250 / 4＝62.5</td></tr>
+      <tr><td>標準差</td><td>σ≈7.07</td><td>s≈7.91</td></tr>
+    </tbody></table></div>
+    <p>三個數的平均固定為 10，總和就必須為 30。第一個選 5，第二個選 8，第三個只能是 17。估計平均數後，離差總和固定為 0，留下 n−1 個自由度（degrees of freedom）。</p>
+    <p>樣本平均數是讓樣本平方離差最小的中心。以它代替未知母體平均再除以 n，估計值通常偏小。在獨立同分布且變異數有限的抽樣下，平方離差總和的期望值為 (n−1)σ²。用 n−1 做<strong>貝塞爾校正</strong>可得到母體變異數的不偏估計，開根號後的 s 不一定不偏。只描述手上這批數值的分散程度時，可以用 n。</p>
+    <h4>營收規模不同，改看相對波動</h4>
+    <div class="math">變異係數 CV＝標準差 / 平均數 × 100%</div>
+    <p>精品櫃平均日營收 100 萬、標準差 10 萬，CV＝10%。餐飲櫃平均 10 萬、標準差 3 萬，CV＝30%。餐飲櫃絕對標準差小，相對波動卻更大。CV 適合有真實零點、平均為正且遠離零的比例尺度；期間和營業條件也要可比。</p>
+    <details><summary>顧問延伸｜把營收穩定度納入招商 MCDA</summary>
+      <p>示範權重為平均營收 30%、營收 CV 20%、年增率 20%、客群相似度 20%、商圈品牌重複率 10%。先去除可預期的季節與促銷影響，再把指標轉成相同尺度及方向。若偏好穩定、差異化，較低的 CV 與重複率應得到較高的分數。最後改動權重，檢查排名是否穩健。</p>
+    </details>
+  </section>
+
+  <section class="block" id="distribution-iqr">
+    <h3>06　先看分布形狀，再判讀離群值</h3>
+    <p>常態分布（Normal 或 Gaussian）左右對稱、單峰，平均數＝中位數＝眾數。右偏（正偏態）看右側長尾，左偏（負偏態）看左側長尾。不要只看高峰在哪一邊。</p>
+    <div class="lab" id="lab-shape">
+      <h4><span>實驗 07</span>人流、消費與考試的分布</h4>
+      <label>情境　<select id="shape"><option>常態 · 每日來客數</option><option>右偏 · 會員消費金額</option><option>左偏 · 簡單考試成績</option></select></label>
+      <label id="band-label">平均數左右各 <output id="band-v"></output> 個標準差<input id="band" type="range" min="1" max="3" value="2"></label>
+      <div id="shape-out" aria-live="polite"></div>
+    </div>
+    <div class="table"><table><thead><tr><th>常態範圍</th><th>理論涵蓋比例</th><th>μ＝10,000、σ＝1,000</th></tr></thead><tbody>
+      <tr><td>μ ± 1σ</td><td>約 68.27%</td><td>9,000～11,000 人</td></tr>
+      <tr><td>μ ± 2σ</td><td>約 95.45%</td><td>8,000～12,000 人</td></tr>
+      <tr><td>μ ± 3σ</td><td>約 99.73%</td><td>7,000～13,000 人</td></tr>
+    </tbody></table></div>
+    <p>若當天僅 6,000 人，Z＝(6,000−10,000)/1,000＝−4，值得檢查天氣、閉館、資料中斷。先確認同類日的人流近似常態，再用 68–95–99.7 法則；週末和平日混合可能有兩個峰。</p>
+    <p>右偏常見於消費額、所得、CLV、銷量、停留與等待時間，典型單峰情況下眾數＜中位數＜平均數。左偏可能出現在大多數人高分的簡單考試，典型順序相反。這是常見規律，並非偏態的定義。</p>
+    <div class="math">Z＝(x−μ) / σ　（σ &gt; 0）<br>消費 3,500、平均 2,000、標準差 500 → Z＝3</div>
+    <p>Z-score 表示高於平均 3 個標準差。計算本身不要求常態分布；要推算尾端機率才需要適當的分布假設。標準化改變尺度，不會把偏態自動變為常態。</p>
+    <h4>四分位數與箱型圖</h4>
+    <p>排序後，以百分位位置 0%、25%、50%、75%、100% 分別對應最小值、Q1、Q2（中位數）、Q3、最大值。四分位距（IQR）描述中間 50% 的跨度。此處採 Excel QUARTILE.INC 的端點內含線性插值，位置為 1＋(n−1)p。不同演算法在小樣本可能有差異。</p>
+    <div class="lab" id="lab-iqr">
+      <h4><span>實驗 08</span>箱鬚會停在 1,300 元嗎？</h4>
+      <p>前八位會員消費為 100、200、300、400、500、600、700、800 元。將最後一筆移到 1,300 再提高到 1,400，比較上鬚和離群點。</p>
+      <label>最後一筆 <output id="last-v"></output> 元<input id="last" type="range" min="900" max="4000" step="100" value="3000"></label>
+      <div id="iqr-out" aria-live="polite"></div>
+    </div>
+    <div class="math">Q1＝300，Q2＝500，Q3＝700，IQR＝700−300＝400<br>下界＝Q1−1.5 × IQR＝−300　上界＝Q3＋1.5 × IQR＝1,300</div>
+    <p>原始資料最小 100、最大 3,000，但鬚線只到界線內最遠的實際觀測值 100 與 800。上界 1,300 是判斷門檻；等於界線時仍在內。3,000 單獨標示，並不代表它錯了。</p>
+    <h4>若單日消費 100 萬，先查什麼？</h4>
+    <div class="diagram-wrap">
+      <svg class="plot diagram" viewBox="0 0 620 236" role="img" aria-label="標記離群後先查資料正確性，錯誤修正，未知保留調查，正確則依研究範圍分流為分開研究或保留分群。">
+        <path d="M310 38V55H100V70M310 55V70M310 55H520V70M520 121V148H206V165M520 148V165" fill="none" stroke="#648db9" stroke-width="2"/>
+        <rect x="172" y="2" width="276" height="36" rx="8" fill="#e2edff"/>
+        <g fill="#fff0da"><rect x="2" y="70" width="195" height="52" rx="8"/><rect x="212" y="70" width="195" height="52" rx="8"/></g>
+        <g fill="#dcf5ee"><rect x="422" y="70" width="196" height="52" rx="8"/><rect x="61" y="165" width="290" height="60" rx="8"/><rect x="368" y="165" width="250" height="60" rx="8"/></g>
+        <g text-anchor="middle"><text x="310" y="25">離群交易的金額正確嗎？</text><text x="99" y="91">錯誤</text><text x="99" y="111">修正、去重或排除</text><text x="309" y="91">待查</text><text x="309" y="111">保留標記並調查</text><text x="520" y="91">正確</text><text x="520" y="111">符合研究範圍嗎？</text><text x="206" y="190">否，例如企業採購混入個客</text><text x="206" y="212">分開分析</text><text x="493" y="190">是，例如真實 VIP</text><text x="493" y="212">保留、分群或用穩健統計</text></g>
+      </svg>
+    </div>
+    <p>誤植金額須對帳更正，重送事件要去重，元與分混用要統一單位。周年慶尖峰可加活動特徵。真實精品大單保留並分群，可疑交易交由查核，不宜單靠金額下結論。</p>
+    <details><summary>模型如何處理極端值？五種方式與限制</summary>
+      <ul>
+        <li>移除（Removal）適用已確認的錯誤或明確不屬於分析範圍者，保留處理理由。</li>
+        <li>縮尾（Winsorization）將超過指定分位數的特徵截到上下限，可能壓低高價值群差異。</li>
+        <li>對數轉換（Log）使 100、1,000、10,000、100,000、1,000,000 經 log₁₀ 變為 2、3、4、5、6。一般實數對數要求正數，退款與零消費需另定規則。</li>
+        <li>穩健縮放（Robust Scaling）常用 (x−中位數)/IQR，若 IQR 為零需另處理。它不保證極端值消失。</li>
+        <li>分群處理（Segmentation）保留 VIP、企業採購與一般會員的差異。模型用轉換欄位，財務報表保留原始交易。門檻只用訓練資料估計。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="block" id="correlation">
+    <h3>07　相關係數等於零，還能預測嗎？</h3>
+    <p>Pearson 相關係數 r 介於 −1 與 1。符號表示同向或反向，絕對值表示線性關聯強度。r＝−0.92 的線性關聯比 0.65 強；±1 為完全線性關係。0.8 常被描述為強、0.3 較弱，實際判斷要看領域、樣本量與散佈圖。</p>
+    <div class="lab" id="lab-r">
+      <h4><span>實驗 09</span>資料點與線性趨勢</h4>
+      <label>資料關係　<select id="relation"><option>正線性 · 人流與營收</option><option>負線性 · 等待與滿意度</option><option>U 型 · Y＝X²</option><option selected>倒 U 型 · 推播與購買率</option><option>固定購買率</option></select></label>
+      <label><input type="checkbox" id="fit" checked> 顯示最小平方法直線</label>
+      <div id="r-out" aria-live="polite"></div>
+    </div>
+    <p>在 X＝−3、−2、−1、0、1、2、3 時，Y＝X² 依序為 9、4、1、0、1、4、9。線性趨勢互相抵銷，r＝0，但知道 X 就確定 Y。若 X 或 Y 全部相同，分母為 0，相關係數<strong>未定義</strong>。</p>
+    <p>每週推播 0～6 次的示例購買率依序為 5%、10%、15%、20%、15%、10%、5%。只靠 r 篩選特徵可能漏掉有價值的頻率資訊。可以考慮二次項、決策樹、隨機森林，以未見資料驗證。觀察到 3 次最高，不足以證明向每人推播 3 次就能提高購買率。</p>
+    <h4>從共變異數到 Pearson r</h4>
+    <p>兩變數同時在各自平均數以上或以下，離差乘積為正；方向相反則為負。先把乘積相加，再用兩組分散程度正規化。</p>
+    <div class="math">r＝Σ[(xᵢ−x̄)(yᵢ−ȳ)] / √[Σ(xᵢ−x̄)² × Σ(yᵢ−ȳ)²]<br>樣本 r＝s<sub>XY</sub> / (s<sub>X</sub>s<sub>Y</sub>)，母體 ρ＝Cov(X,Y) / (σ<sub>X</sub>σ<sub>Y</sub>)</div>
+    <div class="table"><table><thead><tr><th>X</th><th>Y</th><th>X 離差</th><th>Y 離差</th><th>乘積</th></tr></thead><tbody>
+      <tr><td>1</td><td>2</td><td>−1</td><td>−2</td><td>2</td></tr><tr><td>2</td><td>4</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>6</td><td>1</td><td>2</td><td>2</td></tr>
+    </tbody></table></div>
+    <p>乘積總和為 4，樣本共變異數＝4 / (3−1)＝2。兩組平方離差總和分別為 2、8，所以 r＝4 / √(2×8)＝1。共變異數會受測量單位影響，標準化後的 r 沒有單位。</p>
+    <div class="table"><table><thead><tr><th>方法</th><th>衡量的關係</th><th>常見限制</th></tr></thead><tbody>
+      <tr><td>Pearson</td><td>線性關係</td><td>可能受極端點影響，宜搭配散佈圖</td></tr>
+      <tr><td>Spearman</td><td>以排名衡量單調關係</td><td>可辨識彎曲但持續上升的關係，U 型仍可能抵銷</td></tr>
+      <tr><td>Kendall’s τ</td><td>觀測對的排序一致性</td><td>需留意並列排名</td></tr>
+      <tr><td>互資訊 Mutual Information</td><td>更一般的統計依存</td><td>估計受資料量與估計方法影響，沒有正負方向</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="block" id="causal-lift">
+    <h3>08　核銷會員多花了 150%，可以全面發券嗎？</h3>
+    <p>有核銷的會員平均月消費 5,000 元，沒核銷的為 2,000 元，觀察差異 (5,000−2,000)/2,000＝150%。核銷本身就可能要求消費，這兩群人的購買意願也可能不同。至少有三種解釋。</p>
+    <div class="diagram-wrap">
+      <svg class="plot diagram" viewBox="0 0 620 222" role="img" aria-label="假說一，發券提升意願而增加消費。假說二，高意願同時促進核銷和消費。假說三，以往高消費帶來更多領券資格。">
+        <defs><marker id="arr" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#4579a9"/></marker></defs>
+        <g fill="#e6f1ff"><rect x="92" y="10" width="130" height="36" rx="7"/><rect x="263" y="10" width="132" height="36" rx="7"/><rect x="92" y="169" width="130" height="36" rx="7"/><rect x="263" y="169" width="132" height="36" rx="7"/></g>
+        <rect x="92" y="87" width="130" height="36" rx="7" fill="#ffe6c7"/>
+        <g fill="#d8f4ee"><rect x="446" y="10" width="163" height="36" rx="7"/><rect x="446" y="63" width="163" height="36" rx="7"/><rect x="446" y="112" width="163" height="36" rx="7"/><rect x="446" y="169" width="163" height="36" rx="7"/></g>
+        <g stroke="#4579a9" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M222 28H259"/><path d="M395 28H441"/><path d="M222 105L441 81"/><path d="M222 105L441 130"/><path d="M222 187H259"/><path d="M395 187H441"/></g>
+        <g text-anchor="middle"><text x="41" y="33">促進消費</text><text x="157" y="33">發送優惠券</text><text x="329" y="33">提高意願</text><text x="527" y="33">消費增加</text>
+          <text x="41" y="110">混淆變數</text><text x="157" y="110">原本意願高</text><text x="527" y="86">更常核銷</text><text x="527" y="135">消費較高</text>
+          <text x="41" y="192">反向解釋</text><text x="157" y="192">過去消費高</text><text x="329" y="192">更多領券資格</text><text x="527" y="192">核銷次數增加</text></g>
+      </svg>
+    </div>
+    <p>要問「發券會不會提高購買率」，可將符合資格的 10,000 人隨機分派，一半發券、一半不發。按原本分派比較，包含收到券卻沒核銷的人。若要驗證「多花多少錢」，要改比每組所有人的平均消費，含零消費者。</p>
+    <div class="lab" id="lab-ab">
+      <h4><span>實驗 10</span>1,000 位購買者中，有多少是活動帶來的？</h4>
+      <div class="pair">
+        <label>發券組購買人數 <output id="treat-v"></output><input id="treat" type="range" min="0" max="5000" step="50" value="1000"></label>
+        <label>對照組購買人數 <output id="control-v"></output><input id="control" type="range" min="0" max="5000" step="50" value="750"></label>
+      </div>
+      <div id="ab-out" aria-live="polite"></div>
+    </div>
+    <p class="math">實驗組 1,000 / 5,000＝20%，控制組 750 / 5,000＝15%<br>絕對提升＝20%−15%＝5 個百分點<br>相對提升＝(20%−15%)/15%≈33.33%<br>估計增量＝5,000 × 0.05＝250 人</p>
+    <p>估計若沒有這次發券，實驗組原本約有 750 人會買。這是群體的反事實估計，不能由此指出哪 250 人被說服。對照組購買率為 0 時相對提升無法定義，仍可報告百分點差。</p>
+    <p class="note">隨機分派、追蹤一致、組間沒有重大干擾時，兩組差異可估計平均發券效果。正式決策要評估信賴區間、統計顯著性及增量毛利。隨機抽樣主要關乎能否推廣到母體，隨機分派主要關乎兩組能否比較。</p>
+    <details><summary>從平均效果回到「該發給誰」</summary>
+      <p>實驗可估平均處置效果。Uplift 模型、因果森林進一步估計條件平均處置效果 τ(x)＝E[Y(1)−Y(0) | X＝x]。Y 若是「回購」，提升率用發券減未發券；Y 若是「流失」，第一節的挽回效益要反過來算。</p>
+      <p>將增量乘上貢獻毛利、扣掉預期成本，才能在預算內決定下一最佳行動。用保留實驗組驗證新策略，並依統一成本口徑評估增量 ROI。<a href="#lab-offer">回到發券試算</a></p>
+    </details>
+  </section>
+  <section class="block" id="exam">
+    <h3>考前整理｜從統計接到機器學習</h3>
+    <div class="table"><table><thead><tr><th>觀念</th><th>延伸應用</th><th>辨題提醒</th></tr></thead><tbody>
+      <tr><td>平均、中位、眾數</td><td>數值與類別缺失值填補</td><td>先看類型、偏態與缺失原因</td></tr>
+      <tr><td>變異數、標準差</td><td>低變異篩選、Standardization</td><td>留意平方單位、分母與抽樣目的</td></tr>
+      <tr><td>常態與偏態</td><td>Gaussian Naive Bayes</td><td>條件分布假設要看類別內特徵，長尾看方向</td></tr>
+      <tr><td>IQR 與離群值</td><td>RobustScaler、Isolation Forest</td><td>1.5 IQR 是提示，先找成因</td></tr>
+      <tr><td>相關、共變異數</td><td>特徵選擇、PCA 降維</td><td>r 看線性，方向與強度分開，零相關未必獨立</td></tr>
+      <tr><td>因果推論</td><td>實驗、因果森林與發券決策</td><td>觀察差異可能來自混淆或反向因果</td></tr>
+    </tbody></table></div>
+    <p>課程對照沿用平台 C03 規劃，iPAS L112、AWS AIF 1.1／4.1、Microsoft M1、AWS AIB 1.1／4.2。範例與練習供複習，不代表官方試題或出題比例。</p>
+  </section>
+  <section class="block" id="quiz-stats">
+    <div class="kicker">UNIT 02　 /　 15 QUESTIONS</div><h3>統計基礎與分布｜隨堂測驗</h3>
+    <p>含基礎觀念、計算、百貨情境、英文題及顧問判斷。每題選一項。</p>
+    <form id="stats" autocomplete="off"></form>
+  </section>
+  <section class="block" id="reading">
+    <h3>延伸閱讀與研究方向</h3>
+    <p>從資料粒度、時間窗和變異數開始，再比較常態以外的分布、IQR 與 Z-score 異常偵測、Pearson 與排名相關。準備評估促銷成效時，接著研究抽樣、中央極限定理、假設檢定和信賴區間。</p>
+    <ul>
+      <li>Kimball Group · <a href="https://www.kimballgroup.com/2008/11/fact-tables/">事實表與粒度</a></li>
+      <li>AWS · <a href="https://aws.amazon.com/compare/the-difference-between-structured-data-and-unstructured-data/">資料類型</a>、<a href="https://aws.amazon.com/what-is/data-analytics/">四種分析方法</a></li>
+      <li>Feast · <a href="https://docs.feast.dev/getting-started/concepts/point-in-time-joins">Point-in-time joins</a>，scikit-learn · <a href="https://scikit-learn.org/stable/common_pitfalls.html">資料洩漏與前處理</a></li>
+      <li>NIST · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">中心位置</a>、<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">離散程度</a>、<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm">常態分布</a>、<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm">偏態</a>、<a href="https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm">箱型圖</a>、<a href="https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm">離群值</a></li>
+      <li>SciPy · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html">Pearson 相關係數與非線性反例</a></li>
+      <li>Penn State · <a href="https://online.stat.psu.edu/stat503/Lesson01">實驗設計</a>，NIST · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">平均數信賴區間</a></li>
+    </ul>
+    <a class="pill primary" href="../lessons/core/lesson.html?id=C03#s2">接續 C03-03　資料清洗與品質 →</a>
+  </section>
+  <footer><a href="../index.html#research/C03">← 返回研究中心，查看歷程與匯出至 Obsidian</a>　<a href="#top">回到目錄 ↑</a></footer>
+</main>
+</body>
+</html>
