@@ -36,6 +36,13 @@
         writes.push(['aihub.core.'+id, JSON.stringify({done, answers, unsure, history: cleanHistory, submitted: value.submitted === true})]);
       }
     }
+    if (p.chatQuiz !== undefined) {
+      const api=context.chatAPI;
+      if(!api||!context.courseIds)throw Error('此版本無法驗證對話測驗紀錄。');
+      const incoming=api.validate(p.chatQuiz,context.courseIds);
+      const {next}=api.prepare(storage,incoming.records,context.courseIds);
+      writes.push([api.KEY,JSON.stringify(next)]);
+    }
     if (p.research !== undefined) {
       const merged = research.prepare(storage, p.research);
       const serialized = JSON.stringify(merged);

@@ -230,6 +230,7 @@
           }
           state.flags[i]=obj.flags[i]===true;
         });
+        if(typeof obj.submittedAt==='string'&&Number.isFinite(Date.parse(obj.submittedAt)))state.submittedAt=new Date(obj.submittedAt).toISOString();
         state.submitted=obj.submitted===true && original.every((q,i)=>
           state.answers[i]?.length===(state.combination && i===9?1:q.key.length));
       }
@@ -240,6 +241,24 @@
     function persist() {
       try {sessionStorage.setItem(key,JSON.stringify(state))} catch {saved=false}
       if(!saved)form.querySelector('.storage').textContent='此瀏覽器無法暫存，重新整理後作答將消失。';
+    }
+    function downloadAttempt(qs){
+      const section=id==='data'?'C03-01':'C03-02';
+      const answers=qs.map((q,i)=>({
+        id:'q'+(i+1),topic_id:q.topic,question:q.text,
+        options:Object.fromEntries(q.choices.map((c,j)=>[letters[j],c.label])),
+        selected:[...selection(i)],correct:[...q.key],is_correct:selection(i)===q.key,unsure:!!state.flags[i],
+        explanation:q.choices.map((c,j)=>letters[j]+' · '+c.feedback).join('\n')
+      }));
+      const correct=answers.filter(a=>a.is_correct).length,total=answers.length;
+      const payload={format:'ai-learning-chat-quiz',schema_version:1,course_id:'C03',section_id:section,
+        quiz_id:section+'-research',title:id==='data'?'資料與分析目標':'統計基礎與分布',
+        submitted_at:state.submittedAt,demo:false,score:{correct,total,percentage:Math.round(1000*correct/total)/10},
+        answers,review_question_ids:answers.filter(a=>!a.is_correct||a.unsure).map(a=>a.id)};
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+      link.download='ai-learning-chat-quiz-'+section+'-'+state.submittedAt.replace(/[:.]/g,'-')+'.json';
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
     }
     function render() {
       const qs=questions(), done=state.submitted;
@@ -278,6 +297,17 @@
         });
         $(id+'-score').innerHTML=`<h4>答對 ${correct} / ${qs.length} 題（${fmt(100*correct/qs.length,1)}%）</h4>
           <p>有把握且答對 ${confident} 題。每題下方可查看各選項解析。</p>${review.join('')||'全數答對，沒有標記複習題。'}`;
+        const res=$(id+'-score');
+        if(state.submittedAt){
+          const save=document.createElement('button');
+          save.type='button';save.textContent='下載作答 JSON';
+          save.onclick=()=>downloadAttempt(qs);
+          const link=document.createElement('a');
+          link.href='../index.html#progress';link.textContent='前往學習紀錄匯入';
+          const tools=document.createElement('div');tools.className='qstatus';tools.append(save,link);res.append(tools);
+        }else{
+          res.insertAdjacentHTML('beforeend','<p>此筆舊版暫存沒有交卷時間，無法產生含時間的作答紀錄。</p>');
+        }
       }
       update();
     }
@@ -313,7 +343,7 @@
         field.querySelector('[role=alert]').textContent='請選取 '+qs[i].key.length+' 個選項再送出。';
         focusAt(field.querySelector('input'));return;
       }
-      state.submitted=true;render();focusAt($(id+'-score'));
+      state.submittedAt=new Date().toISOString();state.submitted=true;render();focusAt($(id+'-score'));
     };
     render();
   }

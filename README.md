@@ -180,6 +180,43 @@ AWS 專屬七堂課已整合至 `lessons/aws/lesson.html?id=A01`～`A07`，共 5
 
 ## 測驗、錯題與學習證據
 
+### 匯入對話測驗作答 JSON
+
+1. 在對話測驗交卷下載 JSON，或在 [C03 研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261213.html) 交卷後點「下載作答 JSON」。已下載的 C03-02 示範檔可用來試匯入。
+2. 到 [學習紀錄](https://evavesun.github.io/ipas-ai-learning/#progress) 最上方選「選擇作答 JSON」，可複選、拖放或貼上完整 JSON。確認課程、時間、題數與分數後按「確認匯入」。取消預覽不會寫入資料。
+3. 展開「歷次作答」查看選項、正解與解析，可下載或移除單筆。儀表板按所有非示範場次的答對題數除以總題數計算答對率。示範檔只列在歷史紀錄。
+4. [錯題與複習](https://evavesun.github.io/ipas-ai-learning/#review) 列出每次測驗的錯題及答對但沒把握的題目，可依課程和複習狀態篩選，標記後可從「已複習」切回待複習。
+
+對話測驗與正式課程分開計分，不會自動完成章節或修改原測驗。所有個人內容只在瀏覽器內處理。可單獨「匯出作答紀錄」，也可用完整備份跨裝置移轉。完整備份依場次合併對話測驗，保留兩邊的已複習標記。未含對話測驗的舊備份不會清空此區。完整備份仍會覆寫正式課程進度。研究中心 Obsidian 資料包不含對話作答。請勿將私人檔案提交到公開倉庫。
+
+<details><summary>格式與匯入限制</summary>
+
+支援 ai-learning-chat-quiz v1 單份 JSON、單份物件的陣列，以及網站匯出的 ai-learning-chat-quiz-history v1。單批最多 100 個檔案、合計 3 MB。每份 1 至 200 題，瀏覽器累計最多 1,000 場、3 MB，仍受瀏覽器儲存空間限制。AIB 研究測驗舊格式請走原有的專用入口。
+
+```json
+{
+  "format": "ai-learning-chat-quiz",
+  "schema_version": 1,
+  "course_id": "C03",
+  "section_id": "C03-02",
+  "quiz_id": "C03-02-demo",
+  "title": "統計基礎與分布",
+  "demo": true,
+  "submitted_at": "2026-01-01T00:00:00.000Z",
+  "score": {"correct": 1, "total": 1, "percentage": 100},
+  "answers": [
+    {"id":"q1","topic_id":"central-tendency","question":"排序後的中央位置指哪個量？","options":{"A":"平均數","B":"中位數"},"selected":["B"],"correct":["B"],"is_correct":true,"unsure":true,"explanation":"奇數筆取中間值，偶數筆取中央兩筆平均。"}
+  ],
+  "review_question_ids": ["q1"]
+}
+```
+
+單選和複選都用選項代號陣列，複選須整組相符，順序不限。交卷時間須含時區。課程、章節、測驗編號及交卷時間共同識別場次。相同紀錄會略過，同一場內容衝突或檔案損壞時整批取消。正確率及複習清單由逐題資料重新計算，總題數與答對題數必須相符。系統以檔案所附正解比對選項，不會另向伺服器查題庫。
+
+</details>
+
+### 既有課程測驗
+
 | 類型 | 目前內容 | 紀錄與檢討 |
 | --- | --- | --- |
 | C01（Day 1） | 10 題課後測驗 | 章節完成、作答、低信心、最近一次成績 |
@@ -199,6 +236,7 @@ AWS 專屬七堂課已整合至 `lessons/aws/lesson.html?id=A01`～`A07`，共 5
 
 | 儲存鍵 | 用途 |
 | --- | --- |
+| aihub.chat-quiz.v1 | 對話測驗歷史、個人選項與已複習題號 |
 | aihub.v1 | 考照目標、學習時數、錯題複習註記 |
 | ipas.d1.* | C01 章節、測驗、信心狀態 |
 | aihub.core.C02 等 | C02–C14、B01–B06 的章節及歷次測驗 |
@@ -251,6 +289,7 @@ flowchart TB
 │   ├── research-catalog.js       # 公開研究主題、穩定 ID、關聯
 │   ├── research-archive.js       # 研究中心索引、時間軸與自評
 │   ├── research.js               # 私人研究資料與 Obsidian URI
+│   ├── chat-quiz.js / chat-quiz-ui.js / chat-quiz.css  # 對話作答匯入、統計與複習
 │   ├── backup.js                 # 完整學習備份驗證與匯入
 │   └── vault-bridge.js           # 本機 Obsidian 刪除橋接
 ├── lessons/

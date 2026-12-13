@@ -1,0 +1,33 @@
+.cq{overflow-wrap:anywhere;scroll-margin-top:65px}
+.cq h2,.cq h3{margin:4px 0 8px}
+.cq small{color:#526982}
+.cq summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0}
+.cq .cq-correct{color:#086854;font-weight:600}
+.cq .cq-explanation{white-space:pre-wrap}
+.cq .cq-topic{display:inline-block;margin-left:8px}
+.cq .cq-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.cq-stats div{padding:13px;background:#eff6ff;border-radius:10px}
+.cq-stats b{display:block;font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums;color:#134989}
+.cq-stats div:last-child{background:#e8f7f3}
+.cq-stats div:last-child b{color:#076d57}
+#cq-drop{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px 0 7px;padding:26px 12px;border:1.5px dashed #87addb;border-radius:12px;color:#405e80;background:#f5f9ff}
+#cq-drop.cq-over{background:#dfedff;border-color:#195bb5}
+#cq-paste textarea{display:block;width:100%;margin:6px 0 10px}
+#cq-message:empty{display:none}
+#cq-preview:not(:empty){padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.cq-stage{max-height:310px;overflow:auto;margin-bottom:12px}
+.cq-stage .row{background:#f1f6fd;padding:12px;gap:4px;margin-bottom:5px;border-radius:7px}
+.cq-record,.cq-set{border-top:1px solid var(--line);padding:10px 0}
+.cq-record summary span:not(.tag){float:right;color:var(--navy)}
+.cq-record summary small,.cq-stage small{display:block;width:100%;font-weight:400}
+.cq-record[open]>summary{margin-bottom:10px}
+.cq button[data-remove]{color:#9b3136}
+.cq-set{margin-top:15px}
+.cq-question{border-left:3px solid #bcd8f8;padding:0 16px;background:#f8fbff;margin:12px 0}
+.cq-question label{padding:5px 0 12px;cursor:pointer}
+.cq-question input{width:17px;height:17px;vertical-align:middle}
+@media(max-width:900px){
+ .cq .cq-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cq-record summary span:not(.tag){float:none;display:block}
+ .cq .cq-topic{margin-left:4px}
+}

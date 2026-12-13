@@ -190,8 +190,8 @@ if (typeof window !== 'undefined') {
     let draft = {}, notice = '', limit = 20, bridgeToken = '', connectedVault = '', deleteId = '', deleting = false;
     const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
     function seed(values) { draft = {...draft, ...values, searched_at: new Date().toISOString()}; }
-    function download(payload, name) {
-      const uri = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'}));
+    function download(payload, name, indent = 2) {
+      const uri = URL.createObjectURL(new Blob([JSON.stringify(payload, null, indent)], {type: 'application/json'}));
       const link = document.createElement('a'); link.href = uri; link.download = name; link.click();
       setTimeout(() => URL.revokeObjectURL(uri), 1000);
     }
