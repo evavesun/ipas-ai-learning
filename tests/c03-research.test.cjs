@@ -21,7 +21,9 @@ test('C03 entry points, anchors, history, links and references',()=>{
     for(const url of t.references)assert.ok(html.includes(url),url);
     assert.ok(t.summary&&t.formula&&data.edges.some(([a,b])=>[a,b].includes(t.id)));
   }
-  const edges=data.edges.filter(([a,b])=>topics.some(t=>t.id===a||t.id===b));
+  // Keep the original 17 relationships intact as later units link back to this one.
+  const ids3=new Set(data.topics.filter(t=>t.lesson.startsWith('pages/research-c03-20261225.html')).map(t=>t.id));
+  const edges=data.edges.filter(([a,b])=>!ids3.has(a)&&!ids3.has(b)&&topics.some(t=>t.id===a||t.id===b));
   assert.equal(new Set(edges.map(e=>e.join('/'))).size,17);
   assert.equal((html.match(/class="lab"/g)||[]).length,10);
 });

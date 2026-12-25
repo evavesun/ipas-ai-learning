@@ -576,6 +576,74 @@ data.edges.push(
   ['dispersion','correlation','組成原理'],['correlation','causal-lift','比較概念'],
   ['causal-lift','analytics-goals','商業應用']
 );
+// C03 · Unit 03. The stable IDs also resolve earlier chat quiz topic links.
+const unit3Date='2026-12-25';
+const unit3Prompt='C03 的 資料清洗與品質有沒有什麼重點';
+const unit3Sources={
+  rules:'https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework',
+  keys:'https://www.postgresql.org/docs/current/ddl-constraints.html',
+  join:'https://pandas.pydata.org/docs/user_guide/merging.html',
+  mechanisms:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4244574/',
+  impute:'https://scikit-learn.org/stable/modules/impute.html'
+};
+const unit3Topics=[
+  {
+    id:'data-quality',title:'資料清洗與品質的六大維度',icon:'◎',
+    question:'CRM 和 APP 同時記成 40 歲，如何區分有效性、一致性和準確性？',
+    tags:'資料清洗與品質、Data Cleaning、Data Quality、完整性、唯一性、有效性、一致性、及時性、準確性、資料契約、完整率、SLA、零售分析',
+    summary:'清洗前確認決策用途、資料粒度與截止時間，檢查缺失、重複、離群、格式及關聯。有效性看規則，一致性比系統，準確性要有事實依據。生日已填 8,500 筆、應填 10,000 筆，完整率為 85%。',
+    formula:'完整率＝有值筆數 ÷ 應填筆數 × 100%。達標差額＝max(0, 向上取整(應填筆數 × 目標比例) − 已填筆數)。',
+    references:[unit3Sources.rules,unit3Sources.keys],
+    practice:'切換年齡與憑證，調整完整率目標，整理六題百貨情境練習與解析。'
+  },
+  {
+    id:'transaction-reconciliation',title:'POS 明細去重、JOIN 倍增與銷售對帳',icon:'▤',
+    question:'付款 3,000 元，合併領券明細後卻顯示 9,000 元，怎麼查是哪一步多算？',
+    tags:'POS、交易去重、複合主鍵、外鍵、Referential Integrity、JOIN Fanout、多對多、重送、退貨、離群值、銷售對帳、零售分析',
+    summary:'先釐清交易與明細的唯一鍵，再分辨重送、更正及退貨。兩筆訂單和三張券只按會員配對會得到六列。會員層級報表需兩邊各自彙總後合併，對照原始筆數、金額和未匹配交易。',
+    formula:'同鍵兩表有 m、n 列，配對列數＝m × n。高估比例＝(合併後加總 − 原始金額) ÷ 原始金額。9,000 元高於 3,000 元達 200%。',
+    references:[unit3Sources.keys,unit3Sources.join,c03Reading.outlier],
+    practice:'改變券數與合併方式，再把兩筆訂單都改成 500 元，驗證金額去重會漏算真實訂單。'
+  },
+  {
+    id:'missing-data',title:'缺失機制、填補與缺失指標',icon:'◫',
+    question:'會員近 30 天沒有 APP 開啟紀錄，什麼條件下才能填 0？',
+    tags:'NULL、缺失值、Missing Value、MCAR、MAR、MNAR、Imputation、中位數、眾數、Missing Indicator、SDK、資料洩漏、喚醒名單、零售分析',
+    summary:'先確認適用範圍、追蹤權限、身分匹配、事件是否到齊。MCAR、MAR、MNAR 描述缺失與已知及未知資訊的關係。模型可搭配缺失指標，填補參數只由訓練集估計。不可拿填補值補登營業額。',
+    formula:'M＝1 代表原值缺失，M＝0 代表已觀測。100、200、300、400、99,000 的平均數為 20,000，中位數為 300。',
+    references:[unit3Sources.mechanisms,unit3Sources.impute,c03Reading.leakage],
+    practice:'比較直接補零與限定全期可觀測兩種名單，再調整 VIP 消費，觀察兩種填補估計的差距。'
+  }
+];
+data.topics.push(...unit3Topics.map(({practice,...t})=>({
+  ...t,course:'C03',date:unit3Date,lesson:'pages/research-c03-20261225.html?topic='+t.id+'#'+t.id,
+  history:[{date:unit3Date,kind:'原始研究問題',question:unit3Prompt},
+    {date:unit3Date,kind:'教學延伸問題',question:t.question},
+    {date:unit3Date,kind:'實作與複習',question:practice}]
+})));
+for(const [id,question] of [
+  ['data-grain','去重須先定義明細鍵，再按會員層級核對合併前後的交易合計與領券數。'],
+  ['central-tendency','研究金額缺失時平均值與中位數受極端消費影響的程度，區分模型填補與營業額核實。'],
+  ['distribution-iqr','對照真實 VIP、負值退貨與輸入錯誤，檢查超出 IQR 界線後應調閱的憑證。'],
+  ['time-windows','以 1～9 月估計填補值，固定套用到後續驗證與測試月份，檢查前處理洩漏。']
+]){
+  data.topics.find(t=>t.id===id).history.push({date:unit3Date,kind:'第三節延伸',question});
+}
+data.edges.push(
+  ['data-grain','transaction-reconciliation','前置知識'],
+  ['distribution-iqr','transaction-reconciliation','商業應用'],
+  ['central-tendency','missing-data','前置知識'],
+  ['time-windows','missing-data','前置知識'],
+  ['transaction-reconciliation','data-quality','評估方法'],
+  ['missing-data','data-quality','組成原理'],
+  ['data-quality','analytics-goals','商業應用'],
+  ['data-quality','value-driver-tree','商業應用']
+);
+
 function validate(d){if(!d||d.schema_version!==1||!Array.isArray(d.topics)||!Array.isArray(d.edges))throw Error('Invalid research manifest');const ids=new Set();for(const t of d.topics){if(!t||!/^[-a-z0-9]{1,64}$/.test(t.id)||ids.has(t.id)||!/^([CIAMB])\d{2}$/.test(t.course)||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!/^pages\/[a-zA-Z0-9_-]+\.html(?:\?topic=[a-z0-9-]+)?(?:#[a-z0-9-]+)?$/.test(t.lesson)||!['title','tags','question','icon','summary','formula'].every(k=>typeof t[k]==='string')||!Array.isArray(t.history)||!t.history.every(h=>h&&typeof h.question==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date))||!Array.isArray(t.references)||!t.references.every(u=>typeof u==='string'&&/^https:\/\//.test(u)))throw Error('Invalid topic: '+t?.id);ids.add(t.id)}for(const e of d.edges)if(!Array.isArray(e)||e.length!==3||!ids.has(e[0])||!ids.has(e[1])||typeof e[2]!=='string')throw Error('Invalid edge');return d}
-const api={data:validate(data),validate};if(typeof module==='object'&&module.exports)module.exports=api;else root.ResearchCatalog=api;
+const lessons={
+  'pages/research-c03-20261213.html':{name:'C03 完整互動研究教材｜第一、二節',description:'資料與分析目標、統計基礎與分布。10 個實驗、25 題練習。'},
+  'pages/research-c03-20261225.html':{name:'C03-03｜資料清洗與品質',description:'從 POS 對帳到會員缺失值與六大品質維度。5 個實驗、6 題情境練習。'}
+};
+const api={data:validate(data),validate,lessons};if(typeof module==='object'&&module.exports)module.exports=api;else root.ResearchCatalog=api;
 })(globalThis);

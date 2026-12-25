@@ -1,0 +1,82 @@
+/* Unit 03 additions to the shared C03 lesson. */
+.hero{background:linear-gradient(117deg,#0e284f,#183f70);gap:clamp(15px,3vw,32px);grid-template-columns:1.15fr 1fr}
+.hero .kicker{letter-spacing:.13em}
+.hero h1{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.hero p{font-size:1.1rem;max-width:26em}
+.hero .actions{margin-top:22px}
+.hero .actions a{font-size:.95rem;text-underline-offset:6px}
+.actions,.crumb{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.crumb{font-size:.93rem;margin:6px 0 18px}
+.rail{padding-right:1px}
+.block h3{margin:1.35em 0 .5em;font-size:clamp(1.16rem,2vw,1.36rem)}
+.lab h3{margin-top:0}
+.lab h3 span{display:inline-block;color:var(--sea);font-size:.83rem;margin-right:12px}
+.controls,.merge-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.controls select{display:block;width:100%;margin-top:5px}
+.lab label.tick{display:flex;gap:8px;align-items:baseline;line-height:1.5;font-weight:500}
+.tick input{width:18px;height:18px;flex:none;align-self:start;margin:2px 0}
+.lab .table{margin:10px 0}
+.lab .table table{background:white}
+.lab td,.lab th{min-width:0}
+.lab .actions{margin-top:12px}
+.lab .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab .metrics b{line-height:1.45}
+.lab .metrics div{padding:10px 14px}
+.metrics .pass{background:#dcf4eb}
+.metrics .pass b{color:#006554}
+.metrics .check{background:#ffecda}
+.metrics .check b{color:#934510}
+.metrics .pending{background:#e9edf2}
+.metrics .pending b{color:#4b586b}
+.lab .math{background:transparent;margin:6px 0;padding:0;font:500 1rem/1.7 system-ui,sans-serif}
+.merge-flow{text-align:center;gap:28px 18px;margin:22px auto}
+.merge-flow>div{position:relative;background:#ecf3ff;border-radius:11px;padding:12px 8px;color:#164782}
+.merge-flow strong,.split strong{display:block}
+.merge-flow span{display:block;font-size:.92rem}
+.merge-flow>div:nth-child(-n+2)::after{content:"↓";font-size:22px;position:absolute;left:50%;bottom:-32px;color:#3a6db5;transform:translateX(-50%)}
+.merge-flow>div:nth-child(3){background:#dff6ef;color:#065b50;grid-column:1/-1}
+.merge-flow figcaption{grid-column:1/-1;margin-top:-18px}
+.split{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.split div{background:#daf5ee;color:#0b6154;padding:12px;border-radius:8px;text-align:center}
+.split div:first-child{background:#e0edff;color:#164782}
+.chart-pair{margin:16px 0}
+.chart-pair div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;line-height:1.45;font-size:.96rem}
+.chart-pair svg{display:block;overflow:visible;width:100%;height:13px;margin:5px 0 12px}
+#complete-out svg{height:19px}
+#quality-out .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quality-out .metrics b{font-size:1.05rem}
+#quality-out p,.lab .answer{margin:10px 0 0}
+#quiz-quality legend{scroll-margin-top:85px}
+#quality-score .qstatus{margin:12px 0}
+#quality-score .qstatus a{margin:0}
+#quality-score .qstatus [role=status]{flex-basis:100%}
+#quality-score .qstatus [role=status]:empty{display:none}
+#quality-q1 th,#quality-q1 td{min-width:0}
+#quality-q1 table{max-width:530px}
+#quality-q1 caption{text-align:left;font-size:.95rem;color:#405873}
+#quality-q1 tr>:last-child{text-align:right}
+h3[id]{scroll-margin-top:86px}
+@media(max-width:1100px){
+ .hero{grid-template-columns:1fr}
+ .hero figure{max-width:365px;width:100%}
+ .hero p{max-width:none}
+}
+@media(max-width:625px){
+ .controls{grid-template-columns:1fr;gap:0}
+ .lab .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .lab .metrics>div:last-child:nth-child(odd){grid-column:1/-1}
+ .lab .metrics div{padding:9px}
+ .split{grid-template-columns:1fr}
+ .split div{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left}
+ .merge-flow{gap:27px 6px}
+ .merge-flow span{font-size:.85rem}
+ .hero .actions{margin-top:12px}
+ .hero p{font-size:1rem}
+ table{font-size:.91rem}
+ .table th,.table td{min-width:0;padding:7px 5px}
+ .table th{white-space:normal}
+ .table tr>:first-child{min-width:3.6em}
+ .lab td,.lab th,#quality-q1 th,#quality-q1 td{padding:7px 5px}
+ #app-out th,#app-out td,#join-rows th,#join-rows td{white-space:normal}
+}
+@media print{.lab{break-inside:auto}.hero{color:var(--ink);background:white}.hero .kicker,.hero a{color:var(--ink)}}
