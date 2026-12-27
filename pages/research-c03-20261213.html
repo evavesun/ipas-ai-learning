@@ -470,7 +470,7 @@
     <h2>先找出哪一步改變了銷售額</h2>
     <p>交易表中的會員 A 有兩筆訂單，T01 為 1,000 元，T02 為 2,000 元。領券表記錄同一人領了 A、B、C 三張券。兩張表本身都正確。若只靠會員 ID 配對，每筆交易會連到這位會員的每一張券。</p>
     <div class="lab" id="lab-fanout">
-      <h3><span>實驗 01</span>試著多發一張券</h3>
+      <h3><span>實驗 11</span>試著多發一張券</h3>
       <div class="controls">
         <label>會員領券張數　<output for="vouchers" id="vouchers-n">3</output> 張
           <input type="range" min="1" max="5" step="1" value="3" id="vouchers">
@@ -542,7 +542,7 @@ LEFT JOIN issued i ON s.member_id = i.member_id</code></pre>
     <h2>找不到 APP 開啟紀錄，該發喚醒券嗎？</h2>
     <p>本次名單限定已安裝 APP 且最近 30 天完全沒有開啟的會員。以會員主檔為母體，先驗證是否全期可追蹤、事件是否已到齊、裝置能否對回正確的會員。最後才判斷活躍程度。</p>
     <div class="lab" id="lab-app">
-      <h3><span>實驗 02</span>檢查沉睡會員名單</h3>
+      <h3><span>實驗 12</span>檢查沉睡會員名單</h3>
       <label>名單規則
         <select id="app-policy"><option value="zero">NULL 一律補 0</option><option value="observed">只選全期可觀測且零開啟</option></select>
       </label>
@@ -576,7 +576,7 @@ LEFT JOIN issued i ON s.member_id = i.member_id</code></pre>
       </tbody>
     </table></div>
     <div class="lab" id="lab-impute">
-      <h3><span>實驗 03</span>VIP 對填補金額的影響</h3>
+      <h3><span>實驗 13</span>VIP 對填補金額的影響</h3>
       <p>訓練資料已知四筆消費為 100、200、300、400 元，第五筆可調。第六人的金額缺失。</p>
       <label>第五筆消費　<output id="vip-n" for="vip-bill">99,000</output> 元
         <input type="range" id="vip-bill" min="500" max="100000" value="99000" step="500">
@@ -626,7 +626,7 @@ LEFT JOIN issued i ON s.member_id = i.member_id</code></pre>
       </tbody>
     </table></div>
     <div class="lab" id="lab-quality">
-      <h3><span>實驗 04</span>分別檢查規則、系統和事實</h3>
+      <h3><span>實驗 14</span>分別檢查規則、系統和事實</h3>
       <p>同一會員、同一基準日。兩系統的年齡規則為 0～120 歲整數。切換資料與核實狀態，找出只靠兩套系統無法回答的問題。</p>
       <div class="controls">
         <label>CRM 年齡<select id="crm-age"><option>35</option><option selected>40</option><option>250</option><option value="">未填</option></select></label>
@@ -644,7 +644,7 @@ LEFT JOIN issued i ON s.member_id = i.member_id</code></pre>
     <h3 id="monitor">顧問實務 · 將品質問題寫成驗收條件</h3>
     <p>先約定應填對象。例如只統計有適當收集依據且應填生日的 10,000 筆會員。選填者與不適用者要另列，避免為了追求完整率過度收集。已填 8,500 筆，完整率為 85%。日期格式和真實性還需另外驗證。</p>
     <div class="lab" id="lab-complete">
-      <h3><span>實驗 05</span>還差多少筆才達標？</h3>
+      <h3><span>實驗 15</span>還差多少筆才達標？</h3>
       <label>應填 10,000 筆，已填 <output id="filled-n" for="filled">8,500</output> 筆
         <input type="range" min="0" max="10000" step="10" value="8500" id="filled">
       </label>

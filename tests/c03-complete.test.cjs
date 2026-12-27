@@ -18,6 +18,7 @@ test('one canonical lesson, seven sections, all search topics and old links',()=
   assert.equal(meta.sections.length,7);
   assert.deepEqual(list.slice().sort(),topics.map(t=>t.id).sort());
   assert.equal((html.match(/class="lab"/g)||[]).length,22);
+  assert.deepEqual([...html.matchAll(/實驗 (\d{2})/g)].map(m=>Number(m[1])),Array.from({length:22},(_,i)=>i+1));
   assert.equal((html.match(/<form /g)||[]).length,7);
   for(const s of meta.sections)assert.ok(ids.has(s.anchor));
   for(const t of topics){
