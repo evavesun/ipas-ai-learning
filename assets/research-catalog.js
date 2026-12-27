@@ -616,7 +616,7 @@ const unit3Topics=[
   }
 ];
 data.topics.push(...unit3Topics.map(({practice,...t})=>({
-  ...t,course:'C03',date:unit3Date,lesson:'pages/research-c03-20261225.html?topic='+t.id+'#'+t.id,
+  ...t,course:'C03',date:unit3Date,lesson:'pages/research-c03-20261213.html?topic='+t.id+'#'+t.id,
   history:[{date:unit3Date,kind:'原始研究問題',question:unit3Prompt},
     {date:unit3Date,kind:'教學延伸問題',question:t.question},
     {date:unit3Date,kind:'實作與複習',question:practice}]
@@ -640,10 +640,333 @@ data.edges.push(
   ['data-quality','value-driver-tree','商業應用']
 );
 
+
+// Keep quiz topic aliases separate from stable research IDs and original histories.
+const c03Prompts=[
+  "好，繼續 C03 第四節「尺度轉換」的教學，有什麼重點跟常見考題？",
+  "請繼續「類別編碼與特徵工程」",
+  "請繼續 C03 第六節「降維與資料洩漏」的教學，有什麼重點跟常見考題？",
+  "請繼續 C03 第七節「零售案例、考點與顧問延伸」的教學，有什麼重點跟常見考題？"
+];
+const c03More=[
+  {
+    "id": "feature-scaling",
+    "unit": 4,
+    "title": "尺度轉換與距離",
+    "aliases": [
+      "min-max",
+      "min-max-scaling",
+      "minmax-scaling",
+      "z-score",
+      "zscore",
+      "robust-scaling",
+      "scaling",
+      "standardization",
+      "min-max-range",
+      "min-max-extrapolation",
+      "z-score-distribution",
+      "zero-iqr"
+    ],
+    "tags": "Min-Max、Z-score、Robust Scaling、IQR、標準化、正規化、偏態、log1p、VIP",
+    "question": "把金額改成千元，誰會成為最近鄰？",
+    "summary": "量綱會改變距離。訓練範圍外可超界，標準化仍會偏態。分母為零須另訂規則。",
+    "formula": "(x−min)/(max−min) ｜ (x−μ)/σ ｜ (x−median)/IQR",
+    "practice": "換算三位會員距離並加入大額 VIP，再比較三種轉換。",
+    "references": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "https://scikit-learn.org/stable/common_pitfalls.html"
+    ]
+  },
+  {
+    "id": "scale-models",
+    "unit": 4,
+    "title": "模型的尺度敏感性",
+    "aliases": [
+      "model-sensitivity",
+      "scale-sensitivity",
+      "scaling-models",
+      "scaling-leakage"
+    ],
+    "tags": "KNN、DBSCAN、K-means、RBF、SVM、決策樹、梯度、MCDA",
+    "question": "哪些方法對欄位單位敏感？",
+    "summary": "距離、梯度與變異量受尺度影響，逐欄切分的樹通常保留排序。權重須另做決策。",
+    "formula": "d = √Σwⱼ(Δzⱼ)²",
+    "practice": "用並列距離檢查門檻與權重，固定訓練期的尺度。",
+    "references": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "https://scikit-learn.org/stable/common_pitfalls.html"
+    ]
+  },
+  {
+    "id": "categorical-encoding",
+    "unit": 5,
+    "title": "類別編碼與高基數",
+    "aliases": [
+      "one-hot-encoding",
+      "ordinal-encoding",
+      "multi-hot-encoding",
+      "feature-hashing",
+      "target-encoding",
+      "embedding"
+    ],
+    "tags": "One-Hot、Ordinal、Multi-Hot、Hashing、Embedding、頻率、目標編碼、Target Encoding、OOF",
+    "question": "餐飲、美妝與服飾能直接編成 1、2、3 嗎？",
+    "summary": "按順序與可複選性挑選表示方法。高基數考慮碰撞、稀疏及冷啟動，目標編碼要折外計算。",
+    "formula": "平滑率 = (正例數 + α × 先驗率)/(樣本數 + α)",
+    "practice": "比較多重標記和單一類別，再試算稀少通路的平滑值。",
+    "references": [
+      "https://scikit-learn.org/stable/modules/preprocessing.html",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html"
+    ]
+  },
+  {
+    "id": "member-features",
+    "unit": 5,
+    "title": "特徵工程與會員快照",
+    "aliases": [
+      "rfm",
+      "cross-counter-rate",
+      "prediction-target"
+    ],
+    "tags": "RFM、CLV、跨櫃消費日占比、購物趨勢、回購、時點、特徵字典",
+    "question": "6/29 消費、7/1 入庫，6/30 的名單算得到嗎？",
+    "summary": "依事件及可用時間還原會員的決策快照，交易筆數、消費日與跨櫃日要獨立定義。",
+    "formula": "R = 快照日 − 最近交易日，F = 有效交易數，M = 金額合計，跨櫃日占比 = 跨櫃消費日 / 消費日",
+    "practice": "切換四個預測日，重算 RFM、Multi-Hot 和跨櫃比例。",
+    "references": [
+      "https://docs.feast.dev/getting-started/concepts/point-in-time-joins",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+    ]
+  },
+  {
+    "id": "pca",
+    "unit": 6,
+    "title": "降維與主成分分析",
+    "aliases": [
+      "dimensionality-reduction",
+      "pca-principles",
+      "explained-variance",
+      "pca-prediction"
+    ],
+    "tags": "PCA、維度災難、特徵選擇、萃取、共變異矩陣、正交、解釋變異、特徵值",
+    "question": "解釋 96% 變異就能保留回購線索嗎？",
+    "summary": "PCA 尋找最大變異方向，不讀標籤。比較投影與原始特徵的驗證表現，避免丟失低變異訊號。",
+    "formula": "S = XᵀX/(n−1)，Sw = λw，累積解釋變異比 = Σ前 k 個 λ / Σ全部 λ",
+    "practice": "將六位會員投影到兩個主成分，查看消費總量與增減。",
+    "references": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+      "https://scikit-learn.org/stable/modules/preprocessing.html"
+    ]
+  },
+  {
+    "id": "data-leakage",
+    "unit": 6,
+    "title": "資料洩漏與驗證切分",
+    "aliases": [
+      "preprocessing-leakage",
+      "group-split",
+      "point-in-time",
+      "label-window",
+      "model-evaluation"
+    ],
+    "tags": "目標洩漏、時間穿越、Group Split、交叉驗證、標籤成熟、右設限、Pipeline、過擬合",
+    "question": "哪筆資料在訓練或決策當時尚不可得？",
+    "summary": "部署情境決定時間與群組隔離方式。每折只擬合訓練資料，預留完整目標窗與回傳延遲。",
+    "formula": "快照日 + 目標窗 + 回傳延遲 ≤ 訓練截止日",
+    "practice": "推算 6/30 日終能採用的最後一個 30 天標籤。",
+    "references": [
+      "https://scikit-learn.org/stable/common_pitfalls.html",
+      "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "https://docs.feast.dev/getting-started/concepts/point-in-time-joins"
+    ]
+  },
+  {
+    "id": "retail-decision",
+    "unit": 7,
+    "title": "零售案例與商業問題",
+    "aliases": [
+      "business-understanding",
+      "cohort-rate"
+    ],
+    "tags": "CRISP-DM、回館率、分母、群體、回訪、回購、零售顧問",
+    "question": "回購和回館如何驗收？",
+    "summary": "固定同館同群體，分開到館、消費和數位互動。用六個階段從商業問題走到部署。",
+    "formula": "次月回館率 = 同館再訪的不重複會員數 / 基期符合條件的不重複會員數",
+    "practice": "用 10,000 位會員驗算 35% 回館率，辨別整月與 30 天的差異。",
+    "references": [
+      "https://online.stat.psu.edu/stat503/Lesson01",
+      "https://docs.feast.dev/getting-started/concepts/point-in-time-joins"
+    ]
+  },
+  {
+    "id": "feature-store",
+    "unit": 7,
+    "title": "特徵庫、資料契約與代表性",
+    "aliases": [
+      "data-centric-ai",
+      "representativeness",
+      "privacy-minimization"
+    ],
+    "tags": "Feature Store、資料倉儲、Data-centric AI、Training-serving skew、資料最小化、隱私、再識別、偏差",
+    "question": "訓練和上線各自怎麼算 F？",
+    "summary": "共同維護實體鍵、定義、版本和可用時間。分層確認覆蓋率與再識別風險。",
+    "formula": "同日兩筆交易 → 交易數 2，消費日數 1",
+    "practice": "逐欄對照離線與上線特徵，檢查斷訊門市與適用人群。",
+    "references": [
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+      "https://docs.feast.dev/getting-started/concepts/point-in-time-joins",
+      "https://www.nist.gov/publications/de-identification-personal-information"
+    ]
+  },
+  {
+    "id": "incremental-lift",
+    "unit": 7,
+    "title": "發券實驗、增量與淨貢獻",
+    "aliases": [
+      "incremental-value",
+      "campaign-design"
+    ],
+    "tags": "Uplift、A/B、對照組、發券、信賴區間、增量毛利、因果推論",
+    "question": "回館率 80% 的會員該優先拿券嗎？",
+    "summary": "群內隨機分派，用回館率差和平均成本比較發券價值，同時估計不確定性。",
+    "formula": "增量率 = p₁ − p₀，淨貢獻 = 張數 × (增量率 × 毛利 − 每張平均成本)",
+    "practice": "把千張券從 A 改給 B，計算損益兩平點。",
+    "references": [
+      "https://online.stat.psu.edu/stat503/Lesson01"
+    ]
+  },
+  {
+    "id": "retail-exam",
+    "unit": 7,
+    "title": "證照考點與顧問驗收",
+    "aliases": [],
+    "tags": "iPAS、L112、AWS AI Practitioner、AB-731、Precision@K、營運指標",
+    "question": "模型命中率能否證明活動有效？",
+    "summary": "資料品質、模型排序、業務增量分層驗收。加上退訂與客訴等限制。",
+    "formula": "Precision@K = 前 K 名中的正例數 / K",
+    "practice": "判讀限定名額、預測目標及營運實驗三種情境。",
+    "references": [
+      "https://ipd.nat.gov.tw/ipas/certification/AIAP/exam-info",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731"
+    ]
+  }
+];
+for(const {unit,practice,...t} of c03More){
+  const date=unit===4?'2026-12-25':'2026-12-27';
+  data.topics.push({...t,course:'C03',icon:'0'+unit,date,
+    lesson:'pages/research-c03-20261213.html?topic='+t.id+'#'+t.id,
+    history:[{date,kind:'研究追問',question:c03Prompts[unit-4]},
+      {date,kind:'教學延伸問題',question:t.question},
+      {date,kind:'實作與複習',question:practice}]});
+}
+data.edges.push(
+  ["dispersion", "feature-scaling", "前置知識"],
+  ["distribution-iqr", "feature-scaling", "前置知識"],
+  ["feature-scaling", "scale-models", "組成原理"],
+  ["scale-models", "knn", "商業應用"],
+  ["scale-models", "svm", "商業應用"],
+  ["scale-models", "tree", "比較概念"],
+  ["categorical-encoding", "member-features", "組成原理"],
+  ["data-grain", "member-features", "前置知識"],
+  ["time-windows", "member-features", "前置知識"],
+  ["feature-scaling", "pca", "前置知識"],
+  ["correlation", "pca", "前置知識"],
+  ["pca", "data-leakage", "評估方法"],
+  ["time-windows", "data-leakage", "前置知識"],
+  ["member-features", "feature-store", "商業應用"],
+  ["data-quality", "feature-store", "前置知識"],
+  ["data-leakage", "feature-store", "評估方法"],
+  ["analytics-goals", "retail-decision", "商業應用"],
+  ["retail-decision", "value-driver-tree", "商業應用"],
+  ["causal-lift", "incremental-lift", "商業應用"],
+  ["retail-decision", "incremental-lift", "評估方法"],
+  ["classification", "retail-exam", "評估方法"],
+  ["incremental-lift", "retail-exam", "評估方法"],
+  ["feature-store", "retail-exam", "前置知識"]
+);
+
 function validate(d){if(!d||d.schema_version!==1||!Array.isArray(d.topics)||!Array.isArray(d.edges))throw Error('Invalid research manifest');const ids=new Set();for(const t of d.topics){if(!t||!/^[-a-z0-9]{1,64}$/.test(t.id)||ids.has(t.id)||!/^([CIAMB])\d{2}$/.test(t.course)||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!/^pages\/[a-zA-Z0-9_-]+\.html(?:\?topic=[a-z0-9-]+)?(?:#[a-z0-9-]+)?$/.test(t.lesson)||!['title','tags','question','icon','summary','formula'].every(k=>typeof t[k]==='string')||!Array.isArray(t.history)||!t.history.every(h=>h&&typeof h.question==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.date))||!Array.isArray(t.references)||!t.references.every(u=>typeof u==='string'&&/^https:\/\//.test(u)))throw Error('Invalid topic: '+t?.id);ids.add(t.id)}for(const e of d.edges)if(!Array.isArray(e)||e.length!==3||!ids.has(e[0])||!ids.has(e[1])||typeof e[2]!=='string')throw Error('Invalid edge');return d}
 const lessons={
-  'pages/research-c03-20261213.html':{name:'C03 完整互動研究教材｜第一、二節',description:'資料與分析目標、統計基礎與分布。10 個實驗、25 題練習。'},
-  'pages/research-c03-20261225.html':{name:'C03-03｜資料清洗與品質',description:'從 POS 對帳到會員缺失值與六大品質維度。5 個實驗、6 題情境練習。'}
+  'pages/research-c03-20261213.html': {
+  "name": "C03 完整研究紀錄｜資料科學與特徵工程",
+  "description": "七節從交易粒度、統計分布與清洗，延伸到尺度轉換、編碼、PCA、資料洩漏與零售發券決策。22 個互動實驗、69 題練習。",
+  "question": "如何把零售原始資料轉成可靠的會員特徵，驗證行銷決策是否創造額外價值？",
+  "date": "2026-12-27",
+  "recordId": "c03-research",
+  "sections": [
+    {
+      "title": "資料與分析目標",
+      "anchor": "unit1",
+      "topics": [
+        "data-grain",
+        "time-windows",
+        "analytics-goals"
+      ],
+      "questions": 10
+    },
+    {
+      "title": "統計基礎與分布",
+      "anchor": "unit2",
+      "topics": [
+        "central-tendency",
+        "dispersion",
+        "distribution-iqr",
+        "correlation",
+        "causal-lift"
+      ],
+      "questions": 15
+    },
+    {
+      "title": "資料清洗與品質",
+      "anchor": "unit3",
+      "topics": [
+        "transaction-reconciliation",
+        "missing-data",
+        "data-quality"
+      ],
+      "questions": 6
+    },
+    {
+      "title": "尺度轉換",
+      "anchor": "unit4",
+      "topics": [
+        "feature-scaling",
+        "scale-models"
+      ],
+      "questions": 8
+    },
+    {
+      "title": "類別編碼與特徵工程",
+      "anchor": "unit5",
+      "topics": [
+        "categorical-encoding",
+        "member-features"
+      ],
+      "questions": 10
+    },
+    {
+      "title": "降維與資料洩漏",
+      "anchor": "unit6",
+      "topics": [
+        "pca",
+        "data-leakage"
+      ],
+      "questions": 10
+    },
+    {
+      "title": "零售案例、考點與顧問延伸",
+      "anchor": "unit7",
+      "topics": [
+        "retail-decision",
+        "feature-store",
+        "incremental-lift",
+        "retail-exam"
+      ],
+      "questions": 10
+    }
+  ]
+}
 };
 const api={data:validate(data),validate,lessons};if(typeof module==='object'&&module.exports)module.exports=api;else root.ResearchCatalog=api;
 })(globalThis);

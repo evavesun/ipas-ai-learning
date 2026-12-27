@@ -24,7 +24,7 @@
       (records.length?'<small>目前只有示範紀錄，不列入統計。</small>':'')}`;
   }
   function details(a,i){
-    const topic=root.ResearchCatalog?.data.topics.find(t=>t.id===a.topic_id);
+    const topic=root.ResearchCatalog?.data.topics.find(t=>t.id===a.topic_id||t.aliases?.includes(a.topic_id));
     const label=keys=>keys.map(k=>k+' · '+esc(a.options[k])).join(' ／ ');
     const state=a.is_correct?(a.unsure?'答對但沒把握':'答對'):(a.unsure?'答錯且沒把握':'答錯');
     return `<div class="question"><span class="tag ${a.is_correct&&!a.unsure?'ready':'warn'}">Q${i+1} · ${state}</span>

@@ -37,7 +37,7 @@
         id:'q'+(i+1),topic_id:q.topic,question:q.text+(q.context?' '+q.context:''),
         options:Object.fromEntries(q.choices.map((c,j)=>[letters[j],c.label])),
         selected:[...selection(i)],correct:[...q.key],is_correct:selection(i)===q.key,unsure:!!state.flags[i],
-        explanation:q.choices.map((c,j)=>letters[j]+' · '+c.feedback).join('\n')
+        explanation:q.explanation||q.choices.map((c,j)=>letters[j]+' · '+c.feedback).join('\n')
       }));
       const correct=answers.filter(a=>a.is_correct).length,total=answers.length;
       return {format:'ai-learning-chat-quiz',schema_version:1,course_id:'C03',section_id:section,
@@ -64,7 +64,7 @@
         }).join('');
         const feedback=done?`<div class="explain">
           <strong class="${ok?'answer':'warn'}">${ok?'答對':'答錯'} · 你的選擇 ${got} · 正解 ${q.key}</strong>
-          ${q.choices.map(({feedback},j)=>`<p><b>${letters[j]}${q.key.includes(letters[j])?' ✓':''}</b>　${feedback}</p>`).join('')}
+          ${q.explanation?'<p>' + q.explanation + '</p>':q.choices.map(({feedback},j)=>`<p><b>${letters[j]}${q.key.includes(letters[j])?' ✓':''}</b>　${feedback}</p>`).join('')}
           <a href="#${q.anchor||q.topic}">回看本題觀念 ↑</a>　<a href="#${id}-score">返回成績</a></div>`:'';
         return `<div id="${id}-q${num}">${mode}<fieldset>
           <legend><small>Q${num}　${multi?'複選，選兩項':'單選'}</small>${q.text}</legend>
@@ -88,7 +88,7 @@
           else review.push(`<a href="#${id}-q${i+1}">Q${i+1} · ${ok?'答對但沒把握':'答錯'}</a>`);
         });
         $(id+'-score').innerHTML=`<h4>答對 ${correct} / ${qs.length} 題（${fmt(100*correct/qs.length,1)}%）</h4>
-          <p>有把握且答對 ${confident} 題。每題下方可查看各選項解析。</p>${review.join('')||'全數答對，沒有標記複習題。'}`;
+          <p>有把握且答對 ${confident} 題。每題下方可查看正解與解析。</p>${review.join('')||'全數答對，沒有標記複習題。'}`;
         const res=$(id+'-score');
         if(state.submittedAt){
           const save=document.createElement('button');

@@ -5,18 +5,18 @@ const path=require('node:path');
 const {data,validate,lessons}=require('../assets/research-catalog');
 const quiz=require('../assets/c03-quality-quiz');
 const {reconcile,audience,impute,ages,completion}=require('../assets/c03-quality');
-const file='pages/research-c03-20261225.html';
+const file='pages/research-c03-20261213.html';
 const read=name=>fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
 const html=read(file);
-const topics=data.topics.filter(t=>t.lesson.split('?')[0]===file);
+const topics=data.topics.filter(t=>['transaction-reconciliation','data-quality','missing-data'].includes(t.id));
 const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
-test('C03-03 distinct course entry, research metadata and append-only histories',()=>{
+test('C03-03 consolidated course entry, research metadata and append-only histories',()=>{
   validate(data);
   assert.equal(new Set(ids).size,ids.length);
   assert.equal(topics.length,3);
-  assert.equal((html.match(/class="lab"/g)||[]).length,5);
-  assert.ok(lessons[file].name.includes('資料清洗與品質'));
-  assert.ok(read('pages/research-c03-20261213.html').includes('research-c03-20261225.html'));
+  assert.equal((html.split('id="unit3"')[1].split('id="unit4"')[0].match(/class="lab"/g)||[]).length,5);
+  assert.ok(lessons[file].sections[2].title.includes('資料清洗與品質'));
+  assert.ok(read('pages/research-c03-20261225.html').includes('research-c03-20261213.html'));
   for(const [,href] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(href),href);
   for(const t of topics){
     assert.equal(t.course,'C03');
@@ -31,7 +31,8 @@ test('C03-03 distinct course entry, research metadata and append-only histories'
     assert.equal(old.history[0].date,'2026-12-13');
     assert.ok(old.history.some(h=>h.date==='2026-12-25'));
   }
-  const edges=data.edges.filter(([a,b])=>topics.some(t=>t.id===a||t.id===b));
+  const later=new Set(lessons[file].sections.slice(3).flatMap(s=>s.topics));
+  const edges=data.edges.filter(([a,b])=>!later.has(a)&&!later.has(b)&&topics.some(t=>t.id===a||t.id===b));
   assert.equal(new Set(edges.map(e=>e.join('/'))).size,8);
   assert.ok(edges.every(e=>['前置知識','組成原理','商業應用','評估方法'].includes(e[2])));
 });

@@ -7,7 +7,7 @@ const quiz=require('../assets/c03-research-quiz');
 const {describe,box,linear,lift,group,timeClass,offers}=require('../assets/c03-research');
 const file='pages/research-c03-20261213.html';
 const html=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
-const topics=data.topics.filter(t=>t.lesson.split('?')[0]===file);
+const topics=data.topics.filter(t=>t.lesson.split('?')[0]===file&&t.date==='2026-12-13');
 test('C03 entry points, anchors, history, links and references',()=>{
   validate(data);
   assert.equal(topics.length,8);
@@ -22,10 +22,10 @@ test('C03 entry points, anchors, history, links and references',()=>{
     assert.ok(t.summary&&t.formula&&data.edges.some(([a,b])=>[a,b].includes(t.id)));
   }
   // Keep the original 17 relationships intact as later units link back to this one.
-  const ids3=new Set(data.topics.filter(t=>t.lesson.startsWith('pages/research-c03-20261225.html')).map(t=>t.id));
+  const ids3=new Set(data.topics.filter(t=>t.course==='C03'&&!topics.includes(t)).map(t=>t.id));
   const edges=data.edges.filter(([a,b])=>!ids3.has(a)&&!ids3.has(b)&&topics.some(t=>t.id===a||t.id===b));
   assert.equal(new Set(edges.map(e=>e.join('/'))).size,17);
-  assert.equal((html.match(/class="lab"/g)||[]).length,10);
+  assert.equal((html.split('id="unit3"')[0].match(/class="lab"/g)||[]).length,10);
 });
 test('C03 two practice sets, original multi-select and equivalent chat version',()=>{
   assert.equal(quiz.data.length,10);assert.equal(quiz.stats.length,15);

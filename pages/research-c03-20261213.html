@@ -3,19 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>C03 研究教材｜資料與分析目標、統計基礎與分布</title>
+  <title>C03 完整研究紀錄｜資料科學與特徵工程</title>
+  <meta name="description" content="C03 七節完整互動研究教材。從交易與會員粒度、統計與資料清洗，到尺度、編碼、PCA、資料洩漏及零售增量決策。">
+  <link rel="canonical" href="https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261213.html">
   <link rel="stylesheet" href="../assets/c03-research.css?v=1">
+  <link rel="stylesheet" href="../assets/c03-quality.css?v=1">
   <link rel="stylesheet" href="../assets/site-nav.css?v=1">
   <script defer src="../assets/site-nav.js?v=1" data-page="research"></script>
-  <script defer src="../assets/c03-research-quiz.js?v=1"></script>
-  <script defer src="../assets/c03-practice.js?v=1"></script>
-  <script defer src="../assets/c03-research.js?v=3"></script>
+  <script defer src="../assets/hub-data.js?v=curriculum-20261207-1"></script>
+  <script defer src="../assets/chat-quiz.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/c03-complete.css?v=20261227">
+  <script defer src="../assets/c03-practice.js?v=20261227"></script>
+  <script defer src="../assets/c03-research-quiz.js?v=20261227"></script>
+  <script defer src="../assets/c03-quality-quiz.js?v=20261227"></script>
+  <script defer src="../assets/c03-more-quiz.js?v=20261227"></script>
+  <script defer src="../assets/c03-research.js?v=20261227"></script>
+  <script defer src="../assets/c03-quality.js?v=20261227"></script>
+  <script defer src="../assets/c03-complete.js?v=20261227"></script>
 </head>
 <body>
 <main id="top">
   <header class="hero">
     <div>
-      <div class="kicker">RESEARCH HUB　 /　 C03　 /　 01–02</div>
+      <div class="kicker">RESEARCH HUB　 /　 C03　 /　 01–07</div>
+      <p class="course-title">資料科學與特徵工程 · 完整研究紀錄</p>
       <h1>從一筆交易<br>到一個行銷決策</h1>
       <p>同一份報表，每筆消費 1,500 元，每位會員卻消費 3,000 元。兩個數字都正確，該拿哪個來訂回購目標？</p>
       <a href="../index.html#research/C03">← 研究中心</a>　<a href="../lessons/core/lesson.html?id=C03">C03 正式課程</a>
@@ -32,26 +43,33 @@
     </figure>
   </header>
   <nav class="rail" aria-label="教材導覽">
-    <a href="#top">目錄</a><a href="#unit1">01 資料</a><a href="#quiz-data">10 題</a><a href="#unit2">02 統計</a><a href="#quiz-stats">15 題</a><a href="#reading">延伸閱讀</a><a href="research-c03-20261225.html">03 清洗與品質 →</a>
+    <a href="#contents">目錄</a>
+    <select id="chapter-jump" aria-label="選擇章節">
+      <option value="unit1" data-quiz="data">01　資料與分析目標</option>
+      <option value="unit2" data-quiz="stats">02　統計基礎與分布</option>
+      <option value="unit3" data-quiz="quality">03　資料清洗與品質</option>
+      <option value="unit4" data-quiz="scaling">04　尺度轉換</option>
+      <option value="unit5" data-quiz="encoding">05　類別編碼與特徵工程</option>
+      <option value="unit6" data-quiz="pca-drill">06　降維與資料洩漏</option>
+      <option value="unit7" data-quiz="retail">07　零售案例、考點與顧問延伸</option>
+    </select>
+    <a id="jump-quiz" href="#quiz-data">本節測驗</a>
+    <a class="long" href="../index.html#research/C03">研究中心</a>
   </nav>
-  <noscript>請啟用 JavaScript 操作模擬器及測驗。以下原理與計算範例可直接閱讀。</noscript>
-  <div class="pair directory">
-    <div><span class="kicker">UNIT 01</span><h3>資料與分析目標</h3>
-      <a href="#data-grain">01　分析單位、粒度與資料關聯</a>
-      <a href="#time-windows">02　觀察窗、目標窗與資料洩漏</a>
-      <a href="#analytics-goals">03　四種分析與發券決策</a>
-      <a href="#quiz-data">第一節測驗 →</a>
-    </div>
-    <div><span class="kicker">UNIT 02</span><h3>統計基礎與分布</h3>
-      <a href="#central-tendency">04　平均數、中位數與眾數</a>
-      <a href="#dispersion">05　變異數、標準差與抽樣</a>
-      <a href="#distribution-iqr">06　常態、偏態與 IQR</a>
-      <a href="#correlation">07　相關係數與非線性</a>
-      <a href="#causal-lift">08　因果推論與 A/B 測試</a>
-      <a href="#quiz-stats">第二節測驗 →</a>
-    </div>
-  </div>
-  <p class="sub">2026-12-13 · 共同核心「資料科學與特徵工程」前兩節研究紀錄。使用模擬零售資料與自製題目。<a href="research-c03-20261225.html">下一節「資料清洗與品質」</a></p>
+  <noscript>閱讀主文無須 JavaScript。請啟用 JavaScript 以操作實驗及測驗。</noscript>
+  <section class="block" id="contents">
+    <div class="kicker">2026.12.13 — 12.27　 /　 C03</div>
+    <h2>七節研究導覽</h2>
+    <p>22 個互動實驗、69 題自編練習。點選章名從頭閱讀，或直接進入觀念與測驗。可分節存入本機學習紀錄或下載作答 JSON。</p>
+    <div class="section-row"><b>01</b><div><strong><a href="#unit1">資料與分析目標</a></strong><small><a href="#data-grain">分析粒度與合併</a><a href="#time-windows">觀察窗與目標窗</a><a href="#analytics-goals">四種分析</a></small></div><a class="pill" href="#quiz-data">練習 10 題</a></div>
+    <div class="section-row"><b>02</b><div><strong><a href="#unit2">統計基礎與分布</a></strong><small><a href="#central-tendency">集中趨勢</a><a href="#dispersion">離散程度</a><a href="#distribution-iqr">分布與 IQR</a><a href="#correlation">相關</a><a href="#causal-lift">因果與實驗</a></small></div><a class="pill" href="#quiz-stats">練習 15 題</a></div>
+    <div class="section-row"><b>03</b><div><strong><a href="#unit3">資料清洗與品質</a></strong><small><a href="#transaction-reconciliation">交易對帳</a><a href="#missing-data">缺失機制</a><a href="#data-quality">品質六維度</a></small></div><a class="pill" href="#quiz-quality">練習 6 題</a></div>
+    <div class="section-row"><b>04</b><div><strong><a href="#unit4">尺度轉換</a></strong><small><a href="#feature-scaling">距離與三種縮放</a><a href="#scale-models">模型敏感性</a></small></div><a class="pill" href="#quiz-scaling">練習 8 題</a></div>
+    <div class="section-row"><b>05</b><div><strong><a href="#unit5">類別編碼與特徵工程</a></strong><small><a href="#categorical-encoding">編碼選擇</a><a href="#member-features">RFM 與會員快照</a></small></div><a class="pill" href="#quiz-encoding">練習 10 題</a></div>
+    <div class="section-row"><b>06</b><div><strong><a href="#unit6">降維與資料洩漏</a></strong><small><a href="#pca">主成分分析</a><a href="#data-leakage">洩漏與標籤成熟</a></small></div><a class="pill" href="#quiz-pca-drill">練習 10 題</a></div>
+    <div class="section-row"><b>07</b><div><strong><a href="#unit7">零售案例、考點與顧問延伸</a></strong><small><a href="#retail-decision">回館率與 CRISP-DM</a><a href="#feature-store">特徵庫與資料契約</a><a href="#incremental-lift">發券增量</a><a href="#retail-exam">考點與驗收</a></small></div><a class="pill" href="#quiz-retail">練習 10 題</a></div>
+    <a href="#exam">統計考點</a>　<a href="#quality-exam">清洗考點</a>　<a href="#sources">延伸閱讀</a>
+  </section>
   <section class="unit" id="unit1">
     <div class="kicker">01　/　DATA &amp; ANALYTICS</div><h2>資料與分析目標</h2>
     <blockquote>研究起點「C03的 第一節的重點是什麼，有什麼概念或考題」</blockquote>
@@ -199,7 +217,7 @@
   <section class="block" id="quiz-data">
     <div class="kicker">UNIT 01　 /　 10 QUESTIONS</div><h3>資料與分析目標｜隨堂測驗</h3>
     <p>第 10 題保留兩種出題方式，擇一作答。兩版共用同一題分數。</p>
-    <form id="data" autocomplete="off"></form>
+    <details class="exercise"><summary>展開作答與解析 · 10 題</summary><form id="data" autocomplete="off"></form></details>
     <a class="pill" href="#unit2">繼續第二節 ↓</a>
   </section>
   <section class="unit teal" id="unit2">
@@ -399,7 +417,7 @@
   <section class="block" id="quiz-stats">
     <div class="kicker">UNIT 02　 /　 15 QUESTIONS</div><h3>統計基礎與分布｜隨堂測驗</h3>
     <p>含基礎觀念、計算、百貨情境、英文題及顧問判斷。每題選一項。</p>
-    <form id="stats" autocomplete="off"></form>
+    <details class="exercise"><summary>展開作答與解析 · 15 題</summary><form id="stats" autocomplete="off"></form></details>
   </section>
   <section class="block" id="reading">
     <h3>延伸閱讀與研究方向</h3>
@@ -412,8 +430,602 @@
       <li>SciPy · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html">Pearson 相關係數與非線性反例</a></li>
       <li>Penn State · <a href="https://online.stat.psu.edu/stat503/Lesson01">實驗設計</a>，NIST · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">平均數信賴區間</a></li>
     </ul>
-    <a class="pill" href="../lessons/core/lesson.html?id=C03#s2">回到正式課程</a> <a class="pill primary" href="research-c03-20261225.html">接續 C03-03　資料清洗與品質 →</a>
+    <a class="pill" href="../lessons/core/lesson.html?id=C03#s2">回到正式課程</a> <a class="pill primary" href="#unit3">接續 C03-03　資料清洗與品質 →</a>
   </section>
+  <header class="hero" id="unit3">
+    <div>
+      <div class="kicker">C03　 /　 UNIT 03　 /　 2026.12.25</div>
+      <h2>資料清洗與品質</h2>
+      <p>會員只買了 3,000 元商品。為什麼把領券紀錄加進報表，業績就變成 9,000 元？</p>
+      <div class="actions"><a href="../lessons/core/lesson.html?id=C03#s2">正式課程第三節</a><a href="#transaction-reconciliation">查看交易明細 ↓</a><a href="#quiz-quality">挑戰 6 題</a></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 332 178" role="img" aria-label="兩筆交易分別為一千元和兩千元，每筆都配到三張券。實付三千元，加總六列後錯報成九千元。">
+        <g font-family="system-ui,sans-serif" font-size="13" fill="#cde3fd">
+          <text x="9" y="19">2 筆訂單</text><text x="123" y="19">3 張券</text><text x="212" y="19">每張券配到兩筆</text>
+          <g fill="none" stroke-width="1.7">
+            <path stroke="#70e2d5" d="M79 58L136 42M79 58L136 78M79 58L136 114"/>
+            <path stroke="#ffbc84" d="M79 98L136 42M79 98L136 78M79 98L136 114"/>
+          </g>
+          <rect x="4" y="43" width="77" height="30" rx="6" fill="#7ce1d7"/>
+          <rect x="4" y="83" width="77" height="30" rx="6" fill="#ffc58b"/>
+          <g fill="#102e50" font-size="15" font-weight="700" text-anchor="middle">
+            <text x="42" y="63">1,000</text><text x="42" y="103">2,000</text>
+          </g>
+          <g fill="#254c79" stroke="#6a94bd">
+            <rect x="130" y="29" width="44" height="26" rx="7"/><rect x="130" y="65" width="44" height="26" rx="7"/><rect x="130" y="101" width="44" height="26" rx="7"/>
+          </g>
+          <g fill="white" text-anchor="middle">
+            <text x="152" y="47">A</text><text x="152" y="83">B</text><text x="152" y="119">C</text>
+            <text x="266" y="47">1,000 ＋ 2,000</text><text x="266" y="83">1,000 ＋ 2,000</text><text x="266" y="119">1,000 ＋ 2,000</text>
+          </g>
+          <path d="M4 137H328" stroke="#547aa8"/>
+          <g font-size="16" font-weight="700"><text x="4" y="164" fill="#82e8db">實付 3,000 元</text><text x="327" y="164" fill="#ffd39b" text-anchor="end">報表 9,000 元</text></g>
+        </g>
+      </svg>
+    </figure>
+  </header>
+  <section class="block" id="transaction-reconciliation" data-note="transaction-reconciliation">
+    <div class="kicker">01　 /　 POS RECONCILIATION</div>
+    <h2>先找出哪一步改變了銷售額</h2>
+    <p>交易表中的會員 A 有兩筆訂單，T01 為 1,000 元，T02 為 2,000 元。領券表記錄同一人領了 A、B、C 三張券。兩張表本身都正確。若只靠會員 ID 配對，每筆交易會連到這位會員的每一張券。</p>
+    <div class="lab" id="lab-fanout">
+      <h3><span>實驗 01</span>試著多發一張券</h3>
+      <div class="controls">
+        <label>會員領券張數　<output for="vouchers" id="vouchers-n">3</output> 張
+          <input type="range" min="1" max="5" step="1" value="3" id="vouchers">
+        </label>
+        <label>資料合併方式
+          <select id="join-mode"><option value="raw">逐筆依會員 ID 配對</option><option value="grouped">兩表先各自按會員彙總</option></select>
+        </label>
+      </div>
+      <label class="tick"><input type="checkbox" id="equal"> 把兩筆訂單都改為 500 元，檢查同額交易</label>
+      <div id="fanout-out" aria-live="polite"></div>
+      <details><summary>檢查合併後的資料列</summary><div id="join-rows"></div></details>
+    </div>
+    <h3>關聯造成列數倍增（Join fanout）</h3>
+    <p>同一個鍵在兩表分別有 m、n 列，兩側都有資料時，直接按此鍵等值連接會得到 m × n 列。這裡的每列代表一組「訂單與領券紀錄的配對」。領過券不代表這筆交易使用了該券。</p>
+    <div class="math">原始交易額＝1,000＋2,000＝3,000 元<br>配對結果＝2 × 3＝6 列<br>錯誤加總＝3,000 × 3＝9,000 元<br>高估比例＝(9,000 − 3,000) ÷ 3,000 × 100%＝200%</div>
+    <p>要看會員消費與領券次數，先分別整理到每人一列。若要分析核銷營收，需要券實例、核銷與原交易的對應，並訂好多券共用的歸因規則。</p>
+    <figure class="merge-flow">
+      <div><strong>交易明細</strong>2 筆訂單<span>按會員加總 → 3,000 元</span></div>
+      <div><strong>領券明細</strong>3 筆領券<span>按會員計數 → 3 張</span></div>
+      <div><strong>依會員 ID 合併</strong>會員 A　｜　消費 3,000 元　｜　領券 3 張</div>
+      <figcaption>合併完成後，對照原始交易總額，並檢查每位會員是否只剩一列。</figcaption>
+    </figure>
+    <details><summary>實作延伸 · 保留沒領券的會員</summary>
+      <p>以消費會員為報表母體，先確認兩表統計期間相同、交易已去重且券 ID 代表一次領券。只有確認領券資料到齊，才將沒有對應紀錄的張數填 0。</p>
+      <pre><code>WITH spend AS (
+  SELECT member_id, SUM(net_amount) AS sales
+  FROM paid_orders
+  GROUP BY member_id
+), issued AS (
+  SELECT member_id, COUNT(*) AS coupons
+  FROM coupon_issues
+  GROUP BY member_id
+)
+SELECT s.member_id, s.sales, COALESCE(i.coupons, 0) AS coupons
+FROM spend s
+LEFT JOIN issued i ON s.member_id = i.member_id</code></pre>
+      <p>若改看全會員，應從會員主檔出發。匿名交易另外對帳，不能把所有空白會員 ID 當成同一人。內部連接會漏掉從未領券的消費者。</p>
+    </details>
+    <h3 id="dedupe">一張發票出現三次，要刪掉兩列嗎？</h3>
+    <p>發票 A001 含洗面乳 500 元、化妝水 800 元、精華液 1,500 元，三筆明細共 2,800 元。只按發票號碼保留第一筆，會少算 2,300 元。第一節的<a href="#data-grain">資料粒度與主鍵</a>決定去重依據。</p>
+    <div class="table"><table>
+      <thead><tr><th>資料表</th><th>每列代表</th><th>候選識別鍵</th></tr></thead>
+      <tbody>
+        <tr><td>會員主檔</td><td>一位會員</td><td>會員 ID</td></tr>
+        <tr><td>交易主檔</td><td>一次結帳</td><td>交易 ID</td></tr>
+        <tr><td>交易明細</td><td>一項明細</td><td>交易 ID ＋ 行號</td></tr>
+        <tr><td>APP 事件</td><td>一次事件</td><td>來源 ＋ Event ID</td></tr>
+        <tr><td>櫃位日報</td><td>一櫃一天</td><td>分店、櫃位、營業日</td></tr>
+      </tbody>
+    </table></div>
+    <p>上述鍵需先向來源確認唯一範圍。若交易號每天重新起算，還要加入營業日、分店與收銀機號。相同鍵與相同內容可能是重送，內容不同則先查更正版本、沖銷或退貨。保留原始列與處理理由，讓財務可以重算。</p>
+    <div class="note"><strong>兩個常見誤判</strong>　以金額去重會刪掉不同訂單的相同金額。以姓名或共用手機合併跨渠道會員，也可能把家人的紀錄合在一起。應採用已驗證的識別映射與允許的使用範圍，不確定的配對另列待查。</div>
+    <h3 id="outliers">極端金額、負數與錯誤值</h3>
+    <p>用第二節的<a href="#distribution-iqr">四分位距</a>標記極端值。IQR＝Q3 − Q1，低於 Q1 − 1.5 × IQR 或高於 Q3 ＋ 1.5 × IQR 時再查原始憑證。落在界線上不算超出。</p>
+    <div class="table"><table>
+      <thead><tr><th>待查訊號</th><th>要查的證據</th><th>處理方式</th></tr></thead>
+      <tbody>
+        <tr><td>VIP 消費 50 萬元</td><td>發票、付款及退款</td><td>確實成交就保留，建模時可另做分群比較。</td></tr>
+        <tr><td>999,999,999 元</td><td>來源預設值、金額單位</td><td>隔離並回查，確認代碼後修正。</td></tr>
+        <tr><td>−3,000 元</td><td>退貨單、原交易與認列日</td><td>依淨銷售定義沖減，避免重扣。</td></tr>
+        <tr><td>年齡 250 歲</td><td>生日欄位與資料規則</td><td>核正或標記缺失，保留修正原因。</td></tr>
+        <tr><td>凌晨三點人流暴增</td><td>營業時間、活動及感測器狀態</td><td>交叉比對後才決定是否排除。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="missing-data" data-note="missing-data">
+    <div class="kicker">02　 /　 MISSING DATA</div>
+    <h2>找不到 APP 開啟紀錄，該發喚醒券嗎？</h2>
+    <p>本次名單限定已安裝 APP 且最近 30 天完全沒有開啟的會員。以會員主檔為母體，先驗證是否全期可追蹤、事件是否已到齊、裝置能否對回正確的會員。最後才判斷活躍程度。</p>
+    <div class="lab" id="lab-app">
+      <h3><span>實驗 02</span>檢查沉睡會員名單</h3>
+      <label>名單規則
+        <select id="app-policy"><option value="zero">NULL 一律補 0</option><option value="observed">只選全期可觀測且零開啟</option></select>
+      </label>
+      <label class="tick"><input type="checkbox" id="late-arrival"> E 的延遲資料已補齊，確認有 4 次開啟</label>
+      <div id="app-out" aria-live="polite"></div>
+      <p class="sub">名單僅用於比較規則，正式發送前還要核對行銷同意、可用渠道與頻率限制。</p>
+    </div>
+    <p>已知 A 開啟 10 次、B 全期可觀測且確定為 0 次。C 未安裝，D 的 SDK 故障，E 的資料遲到，F 未同意追蹤。把後四人的 NULL 改成 0，會讓候選名單從 1 人變成 5 人。多出的 4 人都缺乏納入依據，不能推斷他們實際都很活躍或都已沉睡。</p>
+    <p><strong>先定義分析對象。</strong>未安裝屬於這個活動的適用範圍問題，遲到須等資料補齊，追蹤故障要查漏，未同意追蹤則尊重收集限制。不要把這些情形全部當成可填補的數值。</p>
+    <h3 id="mechanisms">MCAR、MAR、MNAR 怎麼分？</h3>
+    <p>把「是否漏填」也當成一個變數。先問漏填與哪些已知資訊有關，再問條件相同的人之間，漏填是否仍和看不到的真實值有關。</p>
+    <div class="table"><table>
+      <thead><tr><th>機制</th><th>判斷假設</th><th>零售例子</th></tr></thead>
+      <tbody>
+        <tr><td>MCAR<br>完全隨機缺失</td><td>缺失機率與已觀測、未觀測的數值皆無關。</td><td>傳輸時每筆資料都有相同且獨立的機率隨機遺失，與消費額、時段、店別等無關。</td></tr>
+        <tr><td>MAR<br>隨機缺失</td><td>給定已觀測資料後，缺失機率不再依賴未觀測值。</td><td>職業漏填率隨已知年齡層改變。假設同年齡層及其他已知條件相同後，漏填與實際職業無關。</td></tr>
+        <tr><td>MNAR<br>非隨機缺失</td><td>考慮已觀測資料後，缺失仍與未觀測值有關。</td><td>即使年齡與職業相同，收入愈高者仍愈不願意填寫收入。</td></tr>
+      </tbody>
+    </table></div>
+    <p>MCAR、MAR、MNAR 分別是 Missing Completely at Random、Missing at Random、Missing Not at Random。MAR 的「隨機」有條件。可按店別、年齡或版本比較缺失率，搭配日誌和抽查尋找原因。觀測資料通常無法單獨證明 MAR 或排除 MNAR，重要決策要試算不同假設下結論是否改變。</p>
+    <h3 id="imputation">選擇填補方式之前，先問數字要用在哪裡</h3>
+    <div class="table"><table>
+      <thead><tr><th>方法</th><th>適用條件</th><th>主要限制</th></tr></thead>
+      <tbody>
+        <tr><td>刪除</td><td>有理由相信刪除後仍能代表分析母體。</td><td>即使缺得少，也可能集中在特定分店或客群。</td></tr>
+        <tr><td>平均數</td><td>近似對稱的數值，作為簡單模型基準。</td><td>受極端值影響，單一常數填補會壓縮變異。</td></tr>
+        <tr><td>中位數</td><td>偏態、長尾金額的基準方案。</td><td>無法還原個人消費，可能扭曲變異與關聯。</td></tr>
+        <tr><td>眾數或未知類別</td><td>無順序類別，如偏好品類。</td><td>眾數會放大常見類別。未知類別可能反映渠道差異。</td></tr>
+        <tr><td>模型填補</td><td>有足夠已知資料可預測缺值，例如 KNN 或迭代填補。</td><td>需要評估距離尺度、模型偏差、資料洩漏及不確定性。</td></tr>
+        <tr><td>缺失指標</td><td>原值是否缺失可能帶來額外資訊，通常與填補並用。</td><td>可能只學到舊版 SDK 的問題，修復後效能改變。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lab" id="lab-impute">
+      <h3><span>實驗 03</span>VIP 對填補金額的影響</h3>
+      <p>訓練資料已知四筆消費為 100、200、300、400 元，第五筆可調。第六人的金額缺失。</p>
+      <label>第五筆消費　<output id="vip-n" for="vip-bill">99,000</output> 元
+        <input type="range" id="vip-bill" min="500" max="100000" value="99000" step="500">
+      </label>
+      <div id="impute-out" aria-live="polite"></div>
+      <div class="actions"><button type="button" id="ordinary">改為 500 元</button><button type="button" id="large">還原 99,000 元</button></div>
+    </div>
+    <div class="math">平均數＝(100＋200＋300＋400＋99,000) ÷ 5＝20,000 元<br>中位數＝排序後的第 3 筆＝300 元</div>
+    <p>對照第二節的<a href="#central-tendency">集中趨勢</a>。若想找一個代表典型會員的填補基準，可比較中位數與分群後的填補結果。正式營業額報表應回查原始交易，缺漏未解決時揭露已核實金額和待查筆數，避免把推估值加入實收。</p>
+    <h4>Missing Indicator 如何保留「原來有缺」的資訊？</h4>
+    <p>假設是模型實驗，先保留原始欄位，再新增兩欄。缺失指標 M＝1 表示原值缺失，M＝0 表示有觀測值。以下用 0 示範占位，實際能否納入訓練需另查資格及授權。</p>
+    <div class="table"><table>
+      <thead><tr><th>會員</th><th>原值</th><th>模型輸入</th><th>缺失指標 M</th></tr></thead>
+      <tbody><tr><td>A</td><td>10</td><td>10</td><td>0</td></tr><tr><td>B</td><td>0</td><td>0</td><td>0</td></tr><tr><td>C</td><td>NULL</td><td>0</td><td>1</td></tr><tr><td>D</td><td>NULL</td><td>0</td><td>1</td></tr></tbody>
+    </table></div>
+    <p>B 和 D 的輸入值同為 0，M 讓模型有機會區分兩者。C、D 都標成 1，仍分不出未安裝與漏追蹤，實務上可保留原因碼供資料品質檢查。</p>
+    <h3 id="leakage">填補也會造成資料洩漏</h3>
+    <div class="split" aria-label="按時間切分，訓練期估計中位數，驗證與測試沿用"><div>1～9 月 · 訓練<strong>估計中位數</strong></div><div>10 月 · 驗證<strong>沿用訓練值</strong></div><div>11 月 · 測試<strong>沿用訓練值</strong></div></div>
+    <p>評估同一版模型時，先按<a href="#time-windows">預測時點與資料可用時間</a>切分。只在訓練資料估計填補值，再套用至三組。若做交叉驗證，每折要用該折的訓練部分重新估計。使用整份資料或測試月份自己的中位數都會引入評估期間的分布。</p>
+  </section>
+
+  <section class="block" id="data-quality" data-note="data-quality">
+    <div class="kicker">03　 /　 DATA QUALITY</div>
+    <h2>兩套系統都寫 40 歲，能確定年齡正確嗎？</h2>
+    <p>清洗是對資料採取的處理，品質則要用可檢查的條件來判斷。第一步是明確說出這份資料要支援的決策、應包含的對象、資料粒度及截止時間。</p>
+    <h3>五類清洗問題</h3>
+    <div class="table"><table>
+      <thead><tr><th>問題</th><th>發現方式</th><th>處理與複查</th></tr></thead>
+      <tbody>
+        <tr><td>缺失值 Missing value</td><td>會員母體有資料，APP 事件缺席。</td><td>查安裝、追蹤和批次，再決定補值或標記。</td></tr>
+        <tr><td>重複 Duplicate</td><td>POS 重送同一筆交易明細。</td><td>核對複合鍵、版本和明細內容，重算淨銷售。</td></tr>
+        <tr><td>離群值 Outlier</td><td>消費額落在 IQR 界線外。</td><td>核對憑證，保留真實的大額交易。</td></tr>
+        <tr><td>格式不一致 Inconsistency</td><td>「餐飲」「餐飲業」分成兩組，時間戳混用時區。</td><td>保留原值，建立版本化代碼表，先轉到同一時區再切營業日。</td></tr>
+        <tr><td>關聯完整性 Referential integrity</td><td>交易填了會員 ID，卻找不到對應會員。</td><td>查主檔延遲、外鍵與來源對照。區分孤立鍵與合法匿名交易。</td></tr>
+      </tbody>
+    </table></div>
+    <h3 id="dimensions">資料品質的六大維度</h3>
+    <div class="table"><table>
+      <thead><tr><th>品質維度</th><th>要回答的問題</th><th>百貨案例</th></tr></thead>
+      <tbody>
+        <tr><td>完整性 Completeness</td><td>預期的列或欄位都有嗎？</td><td>應提供生日的會員有多少人留白？</td></tr>
+        <tr><td>唯一性 Uniqueness</td><td>同一實體有沒有重複？</td><td>POS 重傳後，一個交易鍵出現兩列。</td></tr>
+        <tr><td>有效性 Validity</td><td>型別、範圍與格式合規嗎？</td><td>2 月 30 日無法成為有效生日。</td></tr>
+        <tr><td>一致性 Consistency</td><td>同時點、同定義的資料互相符合嗎？</td><td>CRM 是金卡，APP 卻顯示銀卡。</td></tr>
+        <tr><td>及時性 Timeliness</td><td>決策當下有可用資料嗎？</td><td>要即時支援的人流資料晚到兩小時。</td></tr>
+        <tr><td>準確性 Accuracy</td><td>與可查證的真實值相符嗎？</td><td>消費 1,000 元卻記成 100 元。</td></tr>
+      </tbody>
+    </table></div>
+    <div class="lab" id="lab-quality">
+      <h3><span>實驗 04</span>分別檢查規則、系統和事實</h3>
+      <p>同一會員、同一基準日。兩系統的年齡規則為 0～120 歲整數。切換資料與核實狀態，找出只靠兩套系統無法回答的問題。</p>
+      <div class="controls">
+        <label>CRM 年齡<select id="crm-age"><option>35</option><option selected>40</option><option>250</option><option value="">未填</option></select></label>
+        <label>APP 年齡<select id="app-age"><option>35</option><option selected>40</option><option>250</option><option value="">未填</option></select></label>
+      </div>
+      <label class="tick"><input type="checkbox" checked id="age-proof"> 已核對生日，確認當日為 35 歲</label>
+      <div id="quality-out" aria-live="polite"></div>
+    </div>
+    <div class="table"><table>
+      <thead><tr><th>CRM／APP</th><th>有效性</th><th>一致性</th><th>準確性（實際 35 歲）</th></tr></thead>
+      <tbody><tr><td>35／35</td><td>均合規</td><td>一致</td><td>均準確</td></tr><tr><td>40／40</td><td>均合規</td><td>一致</td><td>均錯誤</td></tr><tr><td>35／40</td><td>均合規</td><td>不一致</td><td>只有 CRM 準確</td></tr><tr><td>250／250</td><td>均違規</td><td>一致</td><td>均錯誤</td></tr></tbody>
+    </table></div>
+    <p class="note">有效性拿資料跟規則比，一致性拿系統彼此比，準確性拿紀錄跟事實比。兩套系統都沿用錯誤的來源欄位時，同步得再快也可能同時出錯。</p>
+
+    <h3 id="monitor">顧問實務 · 將品質問題寫成驗收條件</h3>
+    <p>先約定應填對象。例如只統計有適當收集依據且應填生日的 10,000 筆會員。選填者與不適用者要另列，避免為了追求完整率過度收集。已填 8,500 筆，完整率為 85%。日期格式和真實性還需另外驗證。</p>
+    <div class="lab" id="lab-complete">
+      <h3><span>實驗 05</span>還差多少筆才達標？</h3>
+      <label>應填 10,000 筆，已填 <output id="filled-n" for="filled">8,500</output> 筆
+        <input type="range" min="0" max="10000" step="10" value="8500" id="filled">
+      </label>
+      <label>完整率目標　<select id="goal"><option>85%</option><option>95%</option><option selected>99%</option><option>100%</option></select></label>
+      <div id="complete-out" aria-live="polite"></div>
+    </div>
+    <div class="table"><table>
+      <thead><tr><th>監控指標</th><th>計算口徑</th><th>示意目標</th></tr></thead>
+      <tbody>
+        <tr><td>必填欄位完整率</td><td>有值筆數 ÷ 應填筆數</td><td>≥ 99%</td></tr>
+        <tr><td>交易重複率</td><td>超出每個唯一交易鍵第一筆的重送列數 ÷ 收到列數</td><td>≤ 0.1%</td></tr>
+        <tr><td>會員關聯成功率</td><td>唯一匹配主檔的交易數 ÷ 應能識別會員的交易數</td><td>≥ 99.5%</td></tr>
+        <tr><td>格式有效率</td><td>符合格式的已填筆數 ÷ 已填筆數</td><td>≥ 99%</td></tr>
+        <tr><td>即時人流延遲</td><td>區間內各事件從發生到可查詢的最長時間</td><td>≤ 5 分鐘</td></tr>
+        <tr><td>銷售對帳差額</td><td>各店同一營業日與幣別的 POS 與中台淨銷售差額絕對值再加總</td><td>0 元</td></tr>
+      </tbody>
+    </table></div>
+    <p>這些目標僅供試算，應由業務與資料負責人依使用目的及 SLA 約定。分母為零時標示「無可評估資料」。全日無事件時，另查預期批次或心跳訊號。對帳時分店差額要先取絕對值，否則一家多算 500 元、另一家少算 500 元，合計就會看似正常。</p>
+    <details><summary>延伸 · 寫一條可執行的資料契約</summary>
+      <p>約定每日結算時間、時區、交易明細主鍵、金額單位、退貨歸屬日、來源與修訂版本。結算時分類比對銷售、取消與退貨。發現差異先標示報表待確認，保留原批次和異常列，通知來源負責人。修復後重跑同一營業日，驗證筆數與金額，再解除標記。</p>
+    </details>
+  </section>
+
+  <section class="block" id="quality-exam">
+    <div class="kicker">REVIEW　 /　 自我檢查</div>
+    <h2>讀題時，先看這個數字要拿來做什麼</h2>
+    <ol>
+      <li>沒有事件時先查可觀測性，確認完整追蹤後，才有依據記錄行為次數為零。</li>
+      <li>長尾消費可比較中位數，類別缺失可評估眾數或未知類別。需要保留漏填訊號時加入缺失指標。</li>
+      <li>去重先看每列的單位和唯一鍵。合併前後總額改變，先查配對數與未匹配列。</li>
+      <li>實際營收需要憑證，離群或負值先查真實交易。模型需要評估泛化，填補參數由訓練集估計。</li>
+      <li>缺漏查完整性，重送查唯一性，延遲查及時性。合規、相符、屬實分別對應有效性、一致性、準確性。</li>
+    </ol>
+    <p class="sub">沿用平台 C03 的課程對照，iPAS 資料處理、AWS 資料品質與模型準備、Microsoft 商業資料品質與決策。以下為自製練習。</p>
+  </section>
+  <section class="block" id="quiz-quality">
+    <div class="kicker">C03-03　 /　 6 QUESTIONS</div>
+    <h2>資料清洗與品質｜百貨情境練習</h2>
+    <p>每題單選。可標記沒把握的題目，交卷後有逐項解析。需要留存時可直接存入這個瀏覽器的學習紀錄，或下載 JSON。</p>
+    <template id="receipt-lines">
+      <div class="table"><table>
+        <caption>同店當日 POS 明細</caption>
+        <thead><tr><th>單號</th><th>行號</th><th>類型</th><th>金額（元）</th></tr></thead>
+        <tbody><tr><td>T88</td><td>01</td><td>銷售</td><td>800</td></tr>
+          <tr><td>T88</td><td>02</td><td>銷售</td><td>200</td></tr>
+          <tr><td>T88</td><td>02</td><td>銷售</td><td>200</td></tr>
+          <tr><td>R09</td><td>01</td><td>退貨</td><td>−100</td></tr></tbody>
+      </table></div>
+    </template>
+    <details class="exercise"><summary>展開作答與解析 · 6 題</summary><form id="quality" autocomplete="off"></form></details>
+  </section>
+  <section class="block" id="quality-reading">
+    <h2>研究歷程與延伸閱讀</h2>
+    <p>2026-12-13　從<a href="#unit1">第一節的分析單位</a>和<a href="#unit2">第二節的統計分布</a>，建立去重與判讀離群值的基礎。</p>
+    <p>2026-12-25　原始提問「C03 的 資料清洗與品質有沒有什麼重點」。延伸到三個決策，如何讓交易合併可對帳、何時能把缺失填成零、怎麼用六個品質維度驗收結果。</p>
+    <ul>
+      <li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL · 主鍵、唯一性與外鍵</a> 及 <a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas · 多對多關聯</a></li>
+      <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm">NIST · 離群值的判讀</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4244574/">Faria 等 · 缺失機制假設與敏感度分析</a></li>
+      <li>scikit-learn · <a href="https://scikit-learn.org/stable/modules/impute.html">缺失值填補與缺失指標</a>、<a href="https://scikit-learn.org/stable/common_pitfalls.html">避免資料洩漏</a></li>
+      <li><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">英國政府資料品質框架 · 六項維度</a></li>
+    </ul>
+    <div class="actions"><a class="pill" href="../index.html#research/C03">回研究中心匯出至 Obsidian</a><a class="pill primary" href="#unit4">下一節　尺度轉換 →</a></div>
+  </section>
+<section class="unit teal" id="unit4">
+  <div class="kicker">C03　 /　 UNIT 04　 /　 2026.12.25</div>
+  <h2>尺度轉換</h2><blockquote>研究追問「好，繼續 C03 第四節『尺度轉換』的教學，有什麼重點跟常見考題？」</blockquote>
+  <a href="../lessons/core/lesson.html?id=C03#s3">回正式課程第 4 節</a>　<a href="#quiz-scaling">本節 8 題 ↓</a>
+</section>
+<section class="block" id="feature-scaling">
+  <h3>改了金額單位，誰和 A 最像？</h3>
+  <p>會員 A 消費 1,000 元、來了 2 次。B 消費 1,100 元、來了 10 次。C 消費 1,800 元、來了 3 次。若把「元」改寫成「千元」，三人購物行為完全沒變，最近鄰卻會改變。</p>
+  <p class="equation">歐氏距離 d(A,B) = √[(M<sub>A</sub> − M<sub>B</sub>)² + (F<sub>A</sub> − F<sub>B</sub>)²]</p>
+  <p>以元計算，A 到 B 為 √(100² + 8²) ≈ 100.32，A 到 C 約 800。換成千元後，兩者分別約 8.00 和 1.28。由於差值要平方，改變單位相當於改變金額在距離中的權重。</p>
+  <div class="lab" id="lab-distance">
+    <h3>實驗 16　金額與頻次的拉鋸</h3>
+    <label>會員 C 金額　<output id="money-v" for="money"></output> 元<input type="range" id="money" min="1200" max="2000" step="100" value="1800"></label>
+    <label class="tick"><input id="vip-limit" type="checkbox">讓訓練集包含一位消費 99,000 元的 VIP</label>
+    <div class="table"><table><thead><tr><th>尺度</th><th>A 到 B</th><th>A 到 C</th><th>最近鄰</th></tr></thead><tbody id="distance-rows"></tbody></table></div>
+    <p id="distance-tip" aria-live="polite"></p>
+    <button type="button" id="distance-reset">還原三位會員</button>
+  </div>
+  <p>在訓練範圍 1,000～2,000 元、0～10 次下，縮放後的 B、C 和 A 各差 (0.1, 0.8) 與 (0.8, 0.1)，距離都是 √0.65 ≈ 0.806。遇到並列要明定規則。加入 VIP 後，金額差被壓縮，頻次的影響更明顯。</p>
+  <h3>三種轉換，分母透露了什麼？</h3>
+  <div class="table"><table><thead><tr><th>方法</th><th>公式與例題</th><th>適用與限制</th></tr></thead><tbody>
+    <tr><th>Min–Max 縮放</th><td>(x − min) / (max − min)。200～1,000 元中的 800 元為 600 / 800 = 0.75。</td><td>便於指定範圍。只有在訓練範圍內才保證落在 [0, 1]。100、200、300、400、500 再加上 10,000 元，原先的 500 會從 1 變為 400 / 9,900 ≈ 0.0404。</td></tr>
+    <tr><th>Z-score 標準化</th><td>(x − μ) / σ。均值 1,000 元、標準差 200 元時，600 元得 −2，位於平均以下兩個標準差。</td><td>以離均值的距離解讀。正標準差下的線性轉換保留偏態，不能保證常態或固定上下界。</td></tr>
+    <tr><th>Robust Scaling</th><td>(x − 中位數) / (Q3 − Q1)。中位數 450、Q1 = 300、Q3 = 600，則 1,050 換算成 2。</td><td>分位數較不受極端消費影響。仍保留 VIP 的大數值，不能當成自動去除離群值。</td></tr>
+  </tbody></table></div>
+  <div class="lab" id="lab-transform">
+    <h3>實驗 17　新會員超過訓練上限</h3>
+    <p>固定訓練參數為最小 100、最大 500、平均及中位數 300、標準差 100、IQR 200。</p>
+    <label>消費金額　<output id="transform-v" for="transform-x"></output> 元<input id="transform-x" type="range" min="0" max="800" step="50" value="400"></label>
+    <div id="transform-out" class="calc-grid" aria-live="polite"></div>
+    <p id="range-warning"></p>
+  </div>
+  <p><b>邊界題。</b>多數會員從未退貨，即使少數退 1～2 次，Q1 和 Q3 仍可能都為 0。先核對分母與分布，可保留「是否退貨」和次數，或另選尺度。全欄相同時 min = max 且 σ = 0，也要另行處理。不要把零 IQR 當作全欄相同的證據。</p>
+  <p>面對長右尾，可先在非負金額試 log(1+x)，再評估縮放。1,000 與 10,000 的絕對差變小，倍率差異更明顯。退貨造成負淨額時要先分開銷售和退貨，並檢查轉換定義域。截斷到 [0, 1] 會讓不同的超額會員得到相同值，應另記超界率。</p>
+</section>
+<section class="block" id="scale-models">
+  <h3>讀到模型名稱，先想它用什麼比較資料</h3>
+  <div class="table"><table><thead><tr><th>比較機制</th><th>模型</th><th>縮放後要檢查</th></tr></thead><tbody>
+    <tr><th>距離／半徑</th><td>KNN、K-means、DBSCAN、RBF 核 SVM</td><td>鄰居與群中心會變，應重新驗證 k、ε、γ 等參數。</td></tr>
+    <tr><th>變異與梯度</th><td>PCA、神經網路、帶正則化的線性或邏輯迴歸</td><td>單位會左右變異量、梯度步幅與係數受罰的程度。先判斷是否希望各欄起始地位相近。</td></tr>
+    <tr><th>逐欄門檻</th><td>決策樹、隨機森林、樹型 XGBoost</td><td>正比例換單位通常保留排序，分裂點同步換算即可。近似分箱與數值精度仍可能影響實作。</td></tr>
+  </tbody></table></div>
+  <p><b>顧問追問。</b>會員分群希望 R、F、M 同等重要嗎？縮放只能調整數值尺度，門店策略仍須決定權重。若用加權距離 √Σwⱼ(Δzⱼ)²，想將某欄權重設成 4，可先把該欄乘 2。用 <a href="research-aib-20261212.html?topic=mcda#mcda">MCDA</a> 評分還要統一好壞方向，例如 R 天數越少越近期。</p>
+  <p>訓練資料先切好。僅在 1～9 月估計參數，原樣套用到 10 月驗證、11 月測試。若各月重估，模型看到的「1」每月代表不同基準。交叉驗證也要在每一折內重新擬合。</p>
+</section>
+<section class="block" id="quiz-scaling">
+  <div class="kicker">UNIT 04　 /　 8 QUESTIONS</div>
+  <h3>尺度轉換｜情境練習</h3>
+  <p>每題單選。送出後可查看正解、逐題解析與複習連結。</p>
+  <details class="exercise"><summary>展開作答與解析 · 8 題</summary><form id="scaling" autocomplete="off"></form></details>
+  <a class="pill" href="#unit5">接續　類別編碼與特徵工程 ↓</a>
+</section>
+<section class="unit" id="unit5">
+  <div class="kicker">C03　 /　 UNIT 05　 /　 2026.12.27</div>
+  <h2>類別編碼與特徵工程</h2><blockquote>研究追問「請繼續　類別編碼與特徵工程」</blockquote>
+  <a href="../lessons/core/lesson.html?id=C03#s4">回正式課程第 5 節</a>　<a href="#quiz-encoding">本節 10 題 ↓</a>
+</section>
+<section class="block" id="categorical-encoding">
+  <h3>餐飲 1、美妝 2、服飾 3，有什麼問題？</h3>
+  <p>若把代碼直接送入歐氏距離，模型會把餐飲到服飾的距離算成餐飲到美妝的兩倍。調換代碼就能改變鄰居。即使再做標準化，虛構的順序仍在。</p>
+  <div class="lab" id="lab-categories">
+    <h3>實驗 18　一人能同時買幾種品類？</h3>
+    <div id="cat-picks" class="viz-row"><label><input type="checkbox" checked>餐飲</label><label><input type="checkbox" checked>美妝</label><label><input type="checkbox">服飾</label></div>
+    <div id="cat-vector" class="calc-grid"></div><p id="cat-tip" aria-live="polite"></p>
+  </div>
+  <div class="table"><table><thead><tr><th>資料語意</th><th>表示方法</th><th>常見陷阱</th></tr></thead><tbody>
+    <tr><th>單一、無序</th><td>One-Hot 獨熱編碼。註冊通路三選一，完整向量 [1,0,0]、[0,1,0]、[0,0,1] 兩兩距離都為 √2。</td><td>含截距的線性模型可去一個基準欄以處理共線性，距離模型少一欄卻會破壞等距。未知值須有處理策略。</td></tr>
+    <tr><th>有順序</th><td>Ordinal。普、銀、金、鑽會員可依權益編為 0～3。</td><td>若門檻為 0、1 萬、5 萬、20 萬，級距並不相等。預測消費力可另保留實際金額。</td></tr>
+    <tr><th>多重標記</th><td>Multi-Hot。餐飲和美妝皆消費過，記為 [1,1,0]。</td><td>0、1 無法表示次數、金額或新鮮度。要分辨一次試買與忠實顧客可加入占比或頻次。</td></tr>
+    <tr><th>高基數商品</th><td>20 萬個 SKU 可用稀疏欄位、頻率、雜湊至 4,096 欄或嵌入向量。</td><td>雜湊可能碰撞。頻率 500 / 1,000 = 0.5 會合併同頻類別。Embedding 可學到共購相似性，需足夠資料並處理新品冷啟動。</td></tr>
+  </tbody></table></div>
+  <h3>用回購率編碼，如何避免題目裡藏答案？</h3>
+  <p>某通路 800 人有 400 人回購，Target Encoding 以 0.5 表示該通路。新通路只有一人且回購，若直接算成 1，這人的標籤就跑進自己的特徵。對小樣本可用全體回購率平滑。</p>
+  <p class="equation">平滑值 = (類別正例數 + α × 全體回購率) / (類別人數 + α)。若 α = 9、全體 30%，則 (1 + 9 × 0.3) / 10 = 0.37。</p>
+  <p>平滑降低小樣本波動，仍要阻斷標籤洩漏。訓練時使用折外編碼（OOF），每一折用其他訓練折建立對照表。時間任務只取當時已成熟的過去標籤。驗證、測試及上線套用訓練對照表，未見類別可退回訓練先驗。</p>
+</section>
+<section class="block" id="member-features">
+  <h3>把交易流水轉成決策當天看得到的會員快照</h3>
+  <p>定義一列為「會員 × 預測日」，過去 30 天含當日，接下來 30 天判斷有沒有回購。切換日期看看 6/29 的服飾交易何時算進來，再比較 7/3 的那一筆。</p>
+  <div class="lab" id="lab-member"><div class="kicker">實驗 19</div>
+<div id="c305-member" lang="zh-Hant" role="region" aria-label="會員 A 的每日特徵與交易紀錄">
+  <div class="ms-part">
+    <h3>會員 A 的消費紀錄｜預測日</h3>
+    <div class="viz-row" role="group" aria-label="預測日，皆為當天結束時">
+      <button class="btn" type="button" data-day="25" aria-pressed="false">6/25</button>
+      <button class="btn" type="button" data-day="30" aria-pressed="true">6/30</button>
+      <button class="btn" type="button" data-day="31" aria-pressed="false">7/1</button>
+      <button class="btn" type="button" data-day="33" aria-pressed="false">7/3</button>
+    </div>
+    <div class="viz-row text-muted text-small tabular-nums"><span id="ms-from"></span><span id="ms-to"></span></div>
+  </div>
+  <div class="ms-part">
+    <table class="table table-sm" aria-label="一列一筆有效交易，依預測日判斷是否計入">
+      <thead><tr><th scope="col">交易日</th><th scope="col">櫃位</th><th scope="col" class="text-end">元</th><th scope="col" class="text-center">入庫日</th><th scope="col" class="text-end">狀態</th></tr></thead>
+      <tbody id="ms-events"></tbody>
+    </table>
+  </div>
+  <div class="ms-part" aria-live="polite" aria-atomic="true">
+    <h3 id="ms-heading"></h3>
+    <table class="table table-sm" aria-label="會員 A 在預測當下的特徵">
+      <thead><tr><th scope="col">R 距上次</th><th scope="col" class="text-end">F 交易</th><th scope="col" class="text-end">M 總額</th><th scope="col" class="text-end">跨櫃日占比</th></tr></thead>
+      <tbody><tr class="ms-strong tabular-nums"><td id="ms-r"></td><td class="text-end" id="ms-f"></td><td class="text-end" id="ms-m"></td><td class="text-end" id="ms-share"></td></tr></tbody>
+    </table>
+    <div class="viz-row tabular-nums"><span id="ms-bought" class="ms-strong"></span><span class="text-muted text-small" id="ms-days"></span></div>
+  </div>
+</div>
+  </div>
+  <p>6/30 能看見 6/8 的 1,200 元和 6/26 的 500、800 元。R（Recency）= 30 − 26 = 4 天，F（Frequency）= 3 筆有效交易，M（Monetary）= 2,500 元。兩個消費日中只有一天跨櫃，跨櫃消費日占比 = 1 / 2 = 50%。若沒有消費日，這個比率無法定義，可保留缺值與「無消費」旗標。</p>
+  <p>6/29 交易在 7/1 才入庫。重跑 6/30 名單，既要看事件時間，也要看資料當時能否取得。7/3 的交易能當 6/30 的回購標籤，到了 7/3 才能當歷史特徵。POS 交易可證明購買，未消費的回館仍需入館資料。</p>
+  <h3>同樣買了四次，營運意義一樣嗎？</h3>
+  <p>甲從 10 次降為 4 次，變化率 (4 − 10) / 10 = −60%。乙從 2 次升到 4 次，變化率為 +100%。加入同長觀察窗的趨勢，能分開流失預警與成長機會。前期為零時改用新增旗標及絕對差。RFM 描述歷史行為，CLV 還需要未來留存、毛利與期間假設。</p>
+  <p><b>顧問交付。</b>把特徵做成字典，為每欄寫下定義、實體鍵、時區、觀察窗、可用時間、退貨規則、缺值與更新頻率。用一位跨櫃會員的明細驗收，確認 F 到底指交易筆數還是消費日數。</p>
+</section>
+<section class="block" id="quiz-encoding">
+  <div class="kicker">UNIT 05　 /　 10 QUESTIONS</div>
+  <h3>類別編碼與特徵工程｜情境練習</h3>
+  <p>前 8 題單選，最後 2 題各選兩項。送出後可查看正解、逐題解析與複習連結。</p>
+  <details class="exercise"><summary>展開作答與解析 · 10 題</summary><form id="encoding" autocomplete="off"></form></details>
+  <a class="pill" href="#unit6">接續　降維與資料洩漏 ↓</a>
+</section>
+<section class="unit teal" id="unit6">
+  <div class="kicker">C03　 /　 UNIT 06　 /　 2026.12.27</div>
+  <h2>降維與資料洩漏</h2><blockquote>研究追問「請繼續 C03 第六節『降維與資料洩漏』的教學，有什麼重點跟常見考題？」</blockquote>
+  <a href="../lessons/core/lesson.html?id=C03#s5">回正式課程第 6 節</a>　<a href="#quiz-pca-drill">本節 10 題 ↓</a>
+</section>
+<section class="block" id="pca">
+  <h3>保留 96% 的變異，能保留回購線索嗎？</h3>
+  <p>每個維度切成 10 格，兩維有 100 格，十維就有 100 億格。在樣本數固定時，格子迅速變稀，鄰近關係不易判斷。這是理解維度災難的一個例子，實際困難也和有效維度、雜訊及模型有關。</p>
+  <div class="table"><table><thead><tr><th>做法</th><th>保留什麼</th><th>代價與選擇</th></tr></thead><tbody>
+    <tr><th>特徵選擇 Selection</th><td>保留原欄位，例如從 30、60、90 天消費中選幾欄。可用相關篩選、遞迴刪除或 L1 正則化。</td><td>容易解釋給營運。逐欄看可能錯失交互作用。使用標籤選欄也須限定訓練折。</td></tr>
+    <tr><th>特徵萃取 Extraction</th><td>組合出新座標。PCA 將多個相關數值投影到較少方向。</td><td>可壓縮相關資訊，但主成分未必有直觀商業含義。資料量小且需解釋時，先用原欄位當基準。</td></tr>
+  </tbody></table></div>
+  <h3>從六位會員手算主成分</h3>
+  <ol>
+    <li>令 x 為前期筆數，y 為近期筆數。兩欄平均都是 8。先減去各欄平均使資料中心在原點。若一欄是金額、一欄是筆數，還要評估是否先除以各自的標準差。</li>
+    <li>將中心化後的資料記作 X。樣本共變異矩陣 S = XᵀX / (n − 1)。本例對角值為 150 / 5 = 30，交叉項為 138 / 5 = 27.6。</li>
+    <li>尋找長度為 1、令 wᵀSw 最大的方向。解 Sw = λw，得到特徵值 57.6 與 2.4。對應方向 (1,1) / √2 和 (−1,1) / √2 互相垂直。</li>
+    <li>投影分數 PC1 = (x + y − 16) / √2，PC2 = (y − x) / √2。A (7,9) 和 B (9,7) 的 PC1 都是 0，PC2 分別為 +1.414、−1.414。方向整體反號仍是同一條軸。</li>
+  </ol>
+  <div class="lab" id="lab-pc"><div class="kicker">實驗 20</div>
+<div id="c306-pca" role="region" lang="zh-Hant" aria-label="主成分分析，六位會員的消費筆數與投影位置">
+  <h3>把兩期消費筆數投影到一條線上</h3>
+  <div class="viz-row" role="group" aria-label="投影方向">
+    <button type="button" class="btn" aria-pressed="true" data-axis="0">PC1 消費總量</button>
+    <button type="button" class="btn" aria-pressed="false" data-axis="1">PC2 消費增減</button>
+    <span class="tabular-nums pc-summary" id="pc-share" aria-live="polite"></span>
+  </div>
+  <div class="viz-row text-small" aria-label="圖例">
+    <span class="pc-key"><span class="pc-round" aria-hidden="true"></span>下期有回購</span>
+    <span class="pc-key"><span class="pc-square" aria-hidden="true"></span>下期未回購</span>
+    <span class="pc-key"><span class="pc-ring" aria-hidden="true"></span>投影位置</span>
+  </div>
+  <div id="pc-main" class="pc-main">
+    <div id="pc-drawing" class="pc-drawing">
+      <svg class="pc-svg" role="img" aria-labelledby="pc-caption pc-note"></svg>
+      <div id="pc-pop" class="tooltip pc-tip tabular-nums" role="tooltip" hidden></div>
+    </div>
+    <table class="table table-sm" aria-label="每位會員前後兩期的消費次數與主成分分數">
+      <thead><tr><th scope="col">會員</th><th scope="col" class="text-end">前期</th><th scope="col" class="text-end">近期</th><th id="pc-column" scope="col" class="text-end">PC1</th></tr></thead>
+      <tbody id="pc-rows"></tbody>
+    </table>
+  </div>
+  <div id="pc-result" class="pc-summary tabular-nums" aria-live="polite"></div>
+</div>
+  </div>
+  <p>第一軸解釋 57.6 / 60 = 96% 的變異，抓到消費總量。切到第二軸，這 6 人的下期回購剛好可由增減方向分開。圖中結果標記只用於事後比較，PCA 取軸時沒有看下期標籤。這是刻意設計的小樣本，不能據此推論所有會員。</p>
+  <p>主成分分數在線性上互不相關，一般不能推出獨立。PCA 尋找高變異方向，沒有直接最大化分類準確率。若特徵值為 50、25、15、7、3，前兩軸累積 75%，前三軸 90%，前四軸 97%。門檻「至少 90%」取 3 軸，「超過 90%」要 4 軸。仍須用驗證集比較原始特徵、選欄及不同軸數的預測表現。</p>
+</section>
+<section class="block" id="data-leakage">
+  <h3>上線那一天，模型真的看得到這個欄位嗎？</h3>
+  <div class="table"><table><thead><tr><th>問題</th><th>零售情境</th><th>修正</th></tr></thead><tbody>
+    <tr><th>目標洩漏</th><td>預測回購卻使用該次發票、事後核銷或購買後更新的等級。</td><td>追溯欄位來源與更新時間，移除目標的直接與間接結果。</td></tr>
+    <tr><th>時間穿越</th><td>用今天的歷史全表還原 6/30，包含 7/1 才收到的交易。</td><td>限制事件時間與可用時間，按歷史時點連接版本。</td></tr>
+    <tr><th>前處理洩漏</th><td>全量補值、縮放或 PCA 後才切資料。即使沒讀標籤，測試分布也已參與。</td><td>每個訓練折內擬合完整 Pipeline，對驗證折只做轉換與預測。</td></tr>
+    <tr><th>群組混入</th><td>要泛化到全新會員，卻把同一會員不同交易分散到兩邊。</td><td>依會員分組隔離。若要預測既有會員下期，可按時間留後並排除重疊標籤窗。</td></tr>
+    <tr><th>評估洩漏</th><td>反覆看測試分數，挑出表現最好的 PCA 軸數。</td><td>以驗證集選模，保留獨立測試期做最後檢驗。已反覆使用就另留新測試期。</td></tr>
+  </tbody></table></div>
+  <div class="lab" id="lab-maturity">
+    <h3>實驗 21　哪一天的訓練標籤已經完整？</h3>
+    <p>假設交易當天全部入庫，截至 6/30 日終。標籤定義為快照次日起 30 天內是否回購。</p>
+    <label>訓練快照日　<output id="snap-day" for="snap-offset"></output><input type="range" min="-6" max="30" value="1" id="snap-offset"></label>
+    <div class="time-strip"><span id="known-window"></span></div>
+    <p id="window-msg" aria-live="polite"></p>
+    <button id="snap-last" type="button">找出最後一個完整快照</button>
+  </div>
+  <p>5/31 的目標窗涵蓋 6/1～6/30。6/1 的目標窗到 7/1，截至 6/30 還不能把沒有交易的人當成未回購，這叫右設限。若回傳另需兩天，還得再預留兩天。只保留提早回購者也會讓正例比例偏高。</p>
+  <p class="equation">依部署情境切分 → 訓練折擬合填補、編碼、縮放、降維、模型 → 驗證折選設定 → 固定流程 → 獨立測試 → 監測上線差異</p>
+  <p><b>辨別過擬合。</b>使用當時合法的特徵，模型仍可能記住訓練雜訊。過擬合通常靠降低複雜度、正則化或增加樣本改善。若模型讀到未來，必須先修資料與評估流程，單靠正則化無法補救。</p>
+</section>
+<section class="block" id="quiz-pca-drill">
+  <div class="kicker">UNIT 06　 /　 10 QUESTIONS</div>
+  <h3>降維與資料洩漏｜情境練習</h3>
+  <p>前 8 題單選，最後 2 題各選兩項。送出後可查看正解、逐題解析與複習連結。</p>
+  <details class="exercise"><summary>展開作答與解析 · 10 題</summary><form id="pca-drill" autocomplete="off"></form></details>
+  <a class="pill" href="#unit7">接續　零售案例、考點與顧問延伸 ↓</a>
+</section>
+<section class="unit" id="unit7">
+  <div class="kicker">C03　 /　 UNIT 07　 /　 2026.12.27</div>
+  <h2>零售案例、考點與顧問延伸</h2><blockquote>研究追問「請繼續 C03 第七節『零售案例、考點與顧問延伸』的教學，有什麼重點跟常見考題？」</blockquote>
+  <a href="../lessons/core/lesson.html?id=C03#s6">回正式課程第 7 節</a>　<a href="#quiz-retail">本節 10 題 ↓</a>
+</section>
+<section class="block" id="retail-decision">
+  <h3>從「提升回館」寫出一個可以驗收的問題</h3>
+  <p>百貨有 1,000 張券，預計 6/30 日終選名單。先把問題拆成三個任務。上個月有多少人回來？哪些人下個月會回來？把券發給誰能多帶來回館與毛利？三者分別需要報表、預測與干預效果估計。</p>
+  <figure class="pipeline">
+    <svg viewBox="0 0 640 246" role="img" aria-label="會員、入館和交易資料通過口徑核對與時點快照，分流為回館標籤與歷史特徵，進行回測、分組實驗後把增量結果回饋下一期。">
+      <defs><marker id="c03-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#3972a3"/></marker></defs>
+      <g fill="#e1edff"><rect x="6" y="16" width="190" height="52" rx="11"/><rect x="225" y="16" width="190" height="52" rx="11"/><rect x="444" y="16" width="190" height="52" rx="11"/></g>
+      <g fill="#dbf4ee"><rect x="30" y="106" width="264" height="48" rx="11"/><rect x="346" y="106" width="264" height="48" rx="11"/></g>
+      <rect x="104" y="190" width="432" height="48" rx="11" fill="#173d6d"/>
+      <g fill="#14365b" text-anchor="middle" font-size="19" font-weight="600">
+        <text x="101" y="49">會員、入館、交易</text><text x="320" y="49">核對主鍵與口徑</text><text x="539" y="49">重建歷史快照</text>
+        <text x="162" y="137">決策前可得的特徵</text><text x="478" y="137">決策後成熟的標籤</text>
+        <text x="320" y="221" fill="white">時間回測 → 分組實驗 → 增量毛利</text>
+      </g>
+      <g stroke="#3972a3" fill="none" stroke-width="2" marker-end="url(#c03-arrow)">
+        <path d="M196 42H222"/><path d="M415 42H441"/><path d="M539 68V85H162V103"/><path d="M478 85V103"/><path d="M162 154V187"/><path d="M478 154V187"/>
+      </g>
+    </svg>
+    <figcaption>訓練時配對特徵與結果。上線選名單時只能使用左側特徵，等右側結果成熟後再評估。</figcaption>
+  </figure>
+  <h4>先訂分母，再算分子</h4>
+  <p>以 6 月在指定館到訪、可識別且符合條件的 10,000 名不重複會員作固定群體。7/1～7/31 同館再次到訪的有 3,500 人，即使入館 9,000 次，次月回館率仍是 3,500 / 10,000 = 35%。跨館回訪另算。這裡用整個曆月，與第五節 7/1～7/30 的 30 天回購不同。</p>
+  <p>POS 只能觀察購買，APP 開啟只能觀察數位互動。若只有交易資料，將目標明定為「回購」，或補足可識別且兩組一致的到館訊號。領券組若必須掃碼、對照組不必，記錄率差異本身就會造成表面提升。</p>
+  <h3>用 CRISP-DM 串起前六節</h3>
+  <div class="table"><table><thead><tr><th>階段</th><th>顧問需要追問</th><th>可交付的驗收物</th></tr></thead><tbody>
+    <tr><th>商業理解</th><td>要提高自然回訪預測準度，還是增加發券帶來的回訪？</td><td>決策人、名額、成本、成功與停止條件。</td></tr>
+    <tr><th>資料理解</th><td>POS、會員、入館、訊息各自能證明什麼？哪些人從未被追蹤？</td><td>資料來源清冊、分母定義、分店與渠道覆蓋率。</td></tr>
+    <tr><th>資料準備</th><td>明細重複、延遲、退貨、缺值會如何影響名單？</td><td>核對前後總額、特徵字典、資料品質門檻與時點快照。</td></tr>
+    <tr><th>建模</th><td>簡單 RFM 排序已經能做到多少？複雜方法改善多少？</td><td>與基準比較的時間回測、可重現的轉換流程。</td></tr>
+    <tr><th>評估</th><td>是否在名額內找到目標人群？發券有額外價值嗎？</td><td>Precision@K、分組隨機試驗、成本與不確定性。</td></tr>
+    <tr><th>部署</th><td>資料晚到怎麼辦？誰決定暫停？如何持續驗證？</td><td>批次時間、回退名單、監控責任人、長期對照組。</td></tr>
+  </tbody></table></div>
+  <p>這些階段可以回頭迭代。例如發現只有消費紀錄時，先回到商業理解修訂目標。不要用更複雜的演算法掩蓋不可觀測的標籤。</p>
+</section>
+<section class="block" id="feature-store">
+  <h3>離線分數漂亮，上線卻變差，先驗哪裡？</h3>
+  <p>訓練時 F 是 30 天交易筆數，上線系統卻傳入消費天數。兩筆同日購物，訓練為 2、上線為 1。這種訓練與服務不一致（training-serving skew）應先拿大致相同時間的一批會員逐欄比對，再查來源分布和模型。</p>
+  <p>資料倉儲保存整合後的歷史明細與彙總，特徵庫（Feature Store）側重特徵的共用定義、版本、歷史取值與線上供應。兩者可以搭配。導入平台後仍需驗證可用時間與上游定義。</p>
+  <p class="equation">範例資料契約　purchase_txn_30d_v1 ｜ 會員 × 館別 × 快照日 ｜ 當地日終前可見、含當日 30 天 ｜ 排除取消，按有效交易鍵去重 ｜ 成功接收而無交易才記 0。</p>
+  <ul>
+    <li><b>資料導向改善。</b>先看<a href="#data-quality">完整性、唯一性、有效性、一致性、正確性、時效性</a>，依館別與渠道拆解異常。整館斷訊應先暫停該批名單並查來源。</li>
+    <li><b>代表性。</b>只取活躍 APP 會員的高分可能無法外推到全館。比對目標母體與樣本的年齡、館別、渠道、消費層分布，無法涵蓋的族群要標示適用範圍。</li>
+    <li><b>最小化。</b>分群優先使用代碼與必要的行為彙總。移除姓名後，稀少的時間、地點、金額組合仍可能識別個人。識別對照和分析資料分開管理，限制權限與保存期。</li>
+  </ul>
+</section>
+<section class="block" id="incremental-lift">
+  <h3>回館率 80% 的人，為什麼不一定優先拿券？</h3>
+  <p>先依活動前資料定義 A、B 兩群，在各群內隨機分派發券和不發券各 1,000 人。用相同量測方式追蹤全部被分派的人，包括未開信、未領券者。比較同群發券與對照的回館率差，得到平均增量（uplift）。</p>
+  <div class="table"><table><thead><tr><th>群體</th><th>發券</th><th>不發券</th><th>增量</th><th>每千張預估淨貢獻</th></tr></thead><tbody>
+    <tr><th>A 高自然回館</th><td>800 / 1,000</td><td>780 / 1,000</td><td>+2 個百分點</td><td>20 × 300 − 12,000 = −6,000 元</td></tr>
+    <tr><th>B 對活動敏感</th><td>400 / 1,000</td><td>300 / 1,000</td><td>+10 個百分點</td><td>100 × 300 − 12,000 = 18,000 元</td></tr>
+  </tbody></table></div>
+  <p>若目標是多帶回人數，且下期效果相近，這兩群中 B 較有利。把 1,000 張從 A 改給 B，預期增量多 80 人、淨貢獻多 24,000 元。B 的絕對提升為 10 個百分點，相對提升為 10 / 30 ≈ 33.3%。</p>
+  <div class="lab" id="lab-lift"><div class="kicker">實驗 22</div>
+<div id="c307-lift" lang="zh-Hant" role="region" aria-label="一千張回館券的分配情境試算">
+  <div class="cl-lines">
+    <h3>1,000 張回館券要發給誰？</h3>
+    <div class="viz-row text-small text-muted"><span>每人限一張</span><span>每多一人回館，估計貢獻毛利 300 元</span></div>
+  </div>
+  <div class="cl-lines">
+    <label class="form-label" for="cl-b">
+      <span class="cl-pair tabular-nums"><span>A 群　<output id="cl-a" for="cl-b">1,000 張</output></span><span>B 群　<output id="cl-count" for="cl-b">0 張</output></span></span>
+      <input type="range" min="0" max="1000" step="50" value="0" id="cl-b" class="form-range" aria-label="分給 B 群的券數，剩餘分給 A 群">
+    </label>
+    <label class="form-label" for="cl-cost">每張平均活動成本　<output id="cl-price" class="tabular-nums" for="cl-cost">12 元</output>
+      <input type="range" min="0" max="40" step="1" value="12" id="cl-cost" class="form-range">
+    </label>
+  </div>
+  <div class="cl-lines" role="img" aria-label="同一批會員有無發券的預估回館人數" id="cl-compare">
+    <div class="viz-row text-small"><span><span class="cl-mark cl-normal"></span>不發券的回館人數</span><span><span class="cl-mark cl-more"></span>發券後多出的回館人數</span></div>
+    <div class="cl-pair"><span>不發券</span><span class="tabular-nums" id="cl-base-label"></span></div>
+    <div class="cl-track"><span class="cl-normal" id="cl-base" style="width:78%"></span></div>
+    <div class="cl-pair"><span>發券</span><span class="tabular-nums" id="cl-treat-label"></span></div>
+    <div class="cl-track"><span class="cl-normal" id="cl-hold" style="width:78%"></span><span class="cl-more" id="cl-extra" style="width:2%"></span></div>
+  </div>
+  <div class="cl-lines" aria-live="polite" aria-atomic="true">
+    <div class="cl-pair cl-strong"><span>預估多回館</span><span id="cl-diff" class="tabular-nums"></span></div>
+    <div class="cl-pair"><span>新增回館帶來的毛利</span><span id="cl-margin" class="tabular-nums"></span></div>
+    <div class="cl-pair"><span>活動總成本</span><span id="cl-spend" class="tabular-nums"></span></div>
+    <hr>
+    <div class="cl-pair cl-strong"><span>預估淨增益</span><span class="tabular-nums" id="cl-net"></span></div>
+  </div>
+</div>
+  </div>
+  <p class="equation">增量淨貢獻 = 發券數 × (增量率 × 每位新增回館者的預期貢獻毛利 − 每張平均成本)。損益兩平增量率 = 12 / 300 = 4%。</p>
+  <p>先把 B 拉到 1,000 張，再把成本拉到 30 元，淨貢獻歸零。若成本更高，兩群都不一定值得發。實驗為了比較固定以全數發完試算。實務還可不發。若折扣只在核銷時發生，應把原本就會來的核銷者也計入成本，可直接比較兩組每位被分派者的實際淨毛利。</p>
+  <h4>怎麼判斷觀察到的差異穩不穩？</h4>
+  <p>兩組獨立隨機樣本的大樣本近似標準誤 SE = √[p₁(1−p₁)/n₁ + p₀(1−p₀)/n₀]。用差值 ± 1.96 × SE 得約 95% 信賴區間。A 為 2 ± 3.57 個百分點，跨過 0。B 為 10 ± 4.16 個百分點，下界約 5.84 個百分點。依本例固定成本假設，B 的下界仍高於損益門檻。若按門店分派或同人重複入樣，應依實驗單位另估不確定性。</p>
+  <p>預測模型可估計誰會回來。Uplift 模型則用有處置與無處置的可比資料估計條件平均效果，無法同時看見單一會員兩種結果。不要拿自選領券者和未領券者直接相減。若嘗試大量分群，另留新一期實驗驗證，不要以同一批資料挑群又宣稱成功。</p>
+</section>
+<section class="block" id="retail-exam">
+  <h3>考點與顧問結案判斷</h3>
+  <div class="table"><table><thead><tr><th>驗收層次</th><th>適合的指標</th><th>讀題線索</th></tr></thead><tbody>
+    <tr><th>資料</th><td>缺值率、重複率、延遲、入館辨識覆蓋率</td><td>先確認能否觀察真實行為，分母與時點是否一致。</td></tr>
+    <tr><th>模型</th><td>Precision@K = 排名前 K 名的實際正例數 / K。前千名 800 人回館即 80%。</td><td>名額有限，先看前 K 名。評估增量排序則須在獨立可比實驗中估計前 K 名的效果。</td></tr>
+    <tr><th>營運</th><td>增量回館、淨毛利、退訂或客訴</td><td>比較分派組的結果，設停止條件。高點擊率或高命中率無法單獨證明增量。</td></tr>
+  </tbody></table></div>
+  <p>複習時可依題型對照 iPAS 的資料處理與分析（L11201～03）、AWS AI Practitioner 的 AI/ML 基礎、開發生命週期與負責任 AI，以及 AB-731 的商業價值與資料準備。以下皆為自編情境題，考綱以官方版本為準。</p>
+</section>
+<section class="block" id="quiz-retail">
+  <div class="kicker">UNIT 07　 /　 10 QUESTIONS</div>
+  <h3>零售案例、考點與顧問延伸｜情境練習</h3>
+  <p>前 8 題單選，最後 2 題各選兩項。送出後可查看正解、逐題解析與複習連結。</p>
+  <details class="exercise"><summary>展開作答與解析 · 10 題</summary><form id="retail" autocomplete="off"></form></details>
+  <a class="pill" href="#sources">延伸閱讀 ↓</a>
+</section>
+<section class="block" id="sources">
+  <h3>研究歷程與延伸閱讀</h3>
+  <p>12/13 從資料粒度、觀察窗與統計分布起步。12/25 以 POS 對帳、缺失與資料品質銜接尺度轉換。12/27 把類別編碼、特徵工程、降維、洩漏與零售決策串在一起。各節開頭保留研究問題，練習可獨立作答。</p>
+  <ul>
+    <li>scikit-learn · <a href="https://scikit-learn.org/stable/modules/preprocessing.html">尺度轉換與類別編碼</a>、<a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html">目標編碼與交叉擬合</a>、<a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html">PCA</a>、<a href="https://scikit-learn.org/stable/common_pitfalls.html">前處理與洩漏</a>、<a href="https://scikit-learn.org/stable/modules/cross_validation.html">分組與時間切分</a></li>
+    <li>Feast · <a href="https://docs.feast.dev/getting-started/concepts/point-in-time-joins">歷史時點連接</a>，AWS · <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html">特徵庫</a>，NIST · <a href="https://www.nist.gov/publications/de-identification-personal-information">去識別化</a></li>
+    <li>Penn State · <a href="https://online.stat.psu.edu/stat503/Lesson01">實驗設計</a>。站內延伸至<a href="#causal-lift">對照實驗</a>、<a href="research-c02-20261206.html?topic=knn#knn">KNN</a>與<a href="research-aib-20261212.html?topic=value-driver-tree#value-driver-tree">價值驅動樹</a>。</li>
+    <li>證照對照　<a href="https://ipd.nat.gov.tw/ipas/certification/AIAP/exam-info">iPAS</a>、<a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html">AWS AI Practitioner</a>、<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731">Microsoft AB-731</a></li>
+  </ul>
+</section>
   <footer><a href="../index.html#research/C03">← 返回研究中心，查看歷程與匯出至 Obsidian</a>　<a href="#top">回到目錄 ↑</a></footer>
 </main>
 </body>

@@ -166,8 +166,7 @@ AWS 專屬七堂課已整合至 `lessons/aws/lesson.html?id=A01`～`A07`，共 5
 
 - [Day 1 完整互動研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-day01-20261206.html)：機器學習任務、K-means、決策樹、隨機森林、CNN、RNN、Transformer、分類與回歸評估指標等研究內容。
 - [C02 完整互動研究教材](https://evavesun.github.io/ipas-ai-learning/pages/research-c02-20261206.html)：KNN、SVM、DBSCAN、RF Regressor、Logistic Regression；包含可操作實驗與 20 題研究測驗。
-- [C03 第一、二節](https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261213.html) 涵蓋分析粒度、時間窗與統計分布，共 10 個互動實驗、25 題練習。
-- [C03 第三節｜資料清洗與品質](https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261225.html) 包含 POS 對帳、APP 可觀測性、缺失值填補、跨系統核實與完整率 5 個實驗。[6 題百貨情境練習](https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261225.html#quiz-quality) 可交卷後按「存入學習紀錄」或下載 JSON。重複存入同一場次會自動略過。草稿只在目前分頁暫存，研究練習與正式課程分開計分。
+- [C03 完整研究紀錄｜資料科學與特徵工程](https://evavesun.github.io/ipas-ai-learning/pages/research-c03-20261213.html) 共七節，22 個互動實驗、69 題練習。第三節舊網址會轉到合併教材原段落。研究中心與 Obsidian 匯出各保留一筆，內含分節主題、歷程及關係。
 - [研究中心入口](https://evavesun.github.io/ipas-ai-learning/#research)：固定顯示「完整研究教材」入口，不受下方的關鍵字或課程篩選影響。可切換**研究主題／時間軸／知識關聯／待複習**。
 
 公開研究主題的穩定 ID、教材連結、摘要、關聯與歷程維護於 assets/research-catalog.js；研究中心畫面由 assets/research-archive.js 產生。相同主題應沿用原 ID 並增補研究歷程，不應只用新內容覆蓋舊資料。

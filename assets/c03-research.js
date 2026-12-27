@@ -212,8 +212,8 @@
       '<p class="answer">'+(c===0?'對照購買率為零，無法計算相對提升。':'')+(l.extra>0?'購買率差為正，仍要評估不確定性與活動成本。':l.extra===0?'這次兩組的觀測購買率一致，未證明真實效果恰為零。':'此樣本的發券組購買率較低，先調查原因再擴大。')+'</p>';
   });
 
-  root.C03Practice('data',root.C03Quiz.data,{section:'C03-01',title:'資料與分析目標'});
-  root.C03Practice('stats',root.C03Quiz.stats,{section:'C03-02',title:'統計基礎與分布'});
+  root.C03Practice('data',root.C03Quiz.data,{allowSave:true,section:'C03-01',title:'資料與分析目標'});
+  root.C03Practice('stats',root.C03Quiz.stats,{allowSave:true,section:'C03-02',title:'統計基礎與分布'});
   const topic=new URLSearchParams(location.search).get('topic');
   if(!location.hash && topic && $(topic)?.matches('section.block')) location.hash=topic;
 })(globalThis);
